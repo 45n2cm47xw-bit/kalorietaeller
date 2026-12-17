@@ -71,7 +71,9 @@ main{padding:28px 0 40px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .f{display:grid;gap:10px}
-.list{max-height:360px;overflow:auto;margin-top:10px;display:grid;gap:4px}
+.list{margin-top:10px;display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;align-items:end}
+#more{width:100%;margin-top:6px}
 .list button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:start;font-weight:500;background:var(--bg);padding:8px 12px;gap:8px;justify-content:stretch}
 .list button small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -127,7 +129,7 @@ main{padding:28px 0 40px}
 .wlist button{min-height:40px;min-width:40px;padding:0;color:var(--mute)}
 @media(max-width:820px){.mid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.wform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wform button{grid-column:1/-1}.glasses button{min-height:44px}}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ring{max-width:240px;margin:0 auto}.cols,.lower{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ring{max-width:240px;margin:0 auto}.cols,.lower{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1}.cols>section{order:0}}
 @media(max-width:420px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.dnav b{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -175,9 +177,9 @@ main{padding:28px 0 40px}
    </label>
 
    <div id="p-search">
-    <div class="grid2">
-     <label>Søg fødevarer<input id="q" type="search" placeholder="fx rugbrød, skyr, frikadelle"></label>
-     <label>Antal portioner<input id="qty" type="number" min="0.25" step="0.25" value="1" inputmode="decimal"></label>
+    <div class="srow">
+     <label>Søg fødevarer<input id="q" type="search" placeholder="fx rugbrød, skyr"></label>
+     <label>Portioner<input id="qty" type="number" min="0.25" step="0.25" value="1" inputmode="decimal"></label>
     </div>
     <div class="prod" id="pick" hidden style="margin-top:10px">
      <div class="hd"><h3 id="pkn">Vare</h3><button type="button" class="ghost" id="pkx" aria-label="Luk">×</button></div>
@@ -191,6 +193,7 @@ main{padding:28px 0 40px}
      <div class="src" id="pksrc"></div>
     </div>
     <div class="list" id="flist"></div>
+    <button type="button" id="more" hidden>Vis flere</button>
     <div id="online" hidden style="margin-top:10px"><button id="ongo" style="width:100%">Søg efter mærkevarer online</button><div class="list" id="onlist" style="max-height:none"></div></div>
     <p class="note" id="fnote">Søg blandt over 1.400 danske fødevarer. Dine seneste og scannede varer står øverst.</p>
     <p class="note">Generiske fødevarer pr. 100 g fra <a href="https://frida.fooddata.dk" target="_blank" rel="noopener" style="color:inherit">Frida Food Data</a>, DTU Fødevareinstituttet (CC BY 4.0). Portioner uden DTU-mærke er typiske gennemsnitsværdier.</p>
@@ -414,7 +417,7 @@ function recent(){
  [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8)seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest"})});
  return [...seen.values()];
 }
-let shown=[],FRIDA=[],fridaState="loading";
+let showN=15,shown=[],FRIDA=[],fridaState="loading";
 fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>({n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"}));fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
 const norm=s=>s.toLowerCase().normalize("NFC");
 function renderFoods(){
@@ -431,7 +434,9 @@ function renderFoods(){
   const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);
   more=Math.max(0,fr.length-80);shown=shown.concat(fr.slice(0,80));
  }
- $("flist").innerHTML=shown.length?shown.map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}${f.tag?` · ${esc(f.tag)}`:""}<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join(""):`<p class="empty">Ingen match i databasen.${sample?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller tilføje varen under Egen.</p>`;
+ const lim=q?shown.length:showN,rest=shown.length-lim;
+ $("more").hidden=rest<=0;$("more").textContent=`Vis flere (${fmt(rest)})`;
+ $("flist").innerHTML=shown.length?shown.slice(0,lim).map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}${f.tag?` · ${esc(f.tag)}`:""}<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join(""):`<p class="empty">Ingen match i databasen.${sample?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller tilføje varen under Egen.</p>`;
  $("fnote").textContent=more?`Viser de første 80 fra DTU. Skriv flere ord for at indsnævre (${fmt(more)} mere).`:fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes. Viser kun de typiske portioner.":"Søg blandt over 1.400 danske fødevarer. Dine seneste og scannede varer står øverst.";
  $("online").hidden=!(sample&&q.length>=3);
  if(onQ!==q){$("onlist").innerHTML="";onQ=null}
@@ -505,6 +510,8 @@ $("meals").onclick=e=>{
  flash(`Fjernede ${ent.n}`,()=>S().add({...ent}));
 };
 $("q").oninput=renderFoods;
+$("more").onclick=()=>{showN+=30;renderFoods()};
+$("q").addEventListener("input",()=>{if(!$("q").value)showN=15});
 $("flist").onclick=e=>{
  const b=e.target.closest("[data-f]");if(!b)return;
  const f=shown[+b.dataset.f],q=+$("qty").value||1;
