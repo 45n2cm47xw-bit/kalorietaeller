@@ -87,11 +87,11 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .meal{background:var(--card);border-radius:26px;padding:16px 16px 8px}
 .mh{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:4px}
 .mh h3{flex:1;font:600 23px/1.1 var(--fun);letter-spacing:.005em}
-.mh .badge{font:600 16px/1 var(--fun);background:#ffd23f;color:var(--ol);border:2.5px solid var(--ol);border-radius:999px;padding:6px 11px;box-shadow:0 3px 0 var(--ol);white-space:nowrap;font-variant-numeric:tabular-nums}
-.mh .badge small{font-size:13px;opacity:.8;margin-left:3px}
-.addm{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:#ff5247;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);display:grid;place-items:center;flex:none;transition:transform .08s,box-shadow .08s}
-.addm:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
-.addm svg{width:28px;height:28px}
+.mh .mk{font:700 20px/1 var(--fun);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh .mk small{font:600 13px var(--fun);color:var(--mute);margin-left:3px}
+.addm{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:#ff453a;border:2.5px solid var(--ol);display:grid;place-items:center;flex:none;transition:transform .08s}
+.addm:active{transform:scale(.92)}
+.addm svg{width:22px;height:22px}
 .meal ul{list-style:none;margin:0 0 4px;padding:0}
 .meal li button.it{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;background:none;border-radius:0;min-height:0;text-align:start;font-weight:inherit;justify-content:stretch}
 .pic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);flex:none}
@@ -748,7 +748,7 @@ const ICON_RULES=[
 function iconFor(name){const n=" "+String(name).toLowerCase()+" ";for(const [k,re] of ICON_RULES)if(re.test(n))return k;return "plate"}
 function iconSvg(name){const [bg,svg]=ICONS[iconFor(name)];return {bg,svg:`<svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg>`}}
 
-const PLUS_SVG='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18" stroke="#1b1b1f" stroke-width="8" stroke-linecap="round"/><path d="M14 5v18M5 14h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg>';
 // del et gemt navn op i titel, mængde og kæde: "Rugbrød, 1 skive (50 g)" -> Rugbrød / 1 skive · 50 g
 function splitName(n){
  let t=String(n),amt=[],chain="";
@@ -773,7 +773,7 @@ function render(){
  $("arc").style.stroke=left<0?"var(--sun)":"var(--acc)";
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
-  return `<div class="meal"><div class="mh"><h3>${label}</h3><span class="badge">${fmt(mk)}<small>kcal</small></span><button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
+  return `<div class="meal"><div class="mh"><h3>${label}</h3>${es.length?`<span class="mk">${fmt(mk)}<small>kcal</small></span>`:""}<button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
  renderFoods();renderWeek();renderWeight();
 }
 const prodItem=p=>({n:`${p.n} (${fmt(p.g)} g)`,k:p.k*p.g/100,p:p.p*p.g/100,c:p.c*p.g/100,f:p.f*p.g/100,tag:"gemt"});
