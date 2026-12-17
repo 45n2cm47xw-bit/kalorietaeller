@@ -261,6 +261,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <button type="button" data-cat="recent" aria-pressed="false">Seneste</button>
      <button type="button" data-cat="dtu" aria-pressed="false">Fødevarer</button>
      <button type="button" data-cat="mcd" aria-pressed="false">McDonald's</button>
+     <button type="button" data-cat="fg" aria-pressed="false">Five Guys</button>
      <button type="button" data-cat="port" aria-pressed="false">Portioner</button>
     </div>
     <div class="scrim" id="pickscrim" hidden></div>
@@ -455,6 +456,68 @@ const MCD=[
 ["Tasty Cheese Chicken",377,15.2,37.8,18.1,"kylling burger"],
 ["McWrap Crispy Chicken (uden tomat)",478,20.8,49.5,21.2,"kylling wrap"]
 ].map(([n,k,p,c,f,x])=>({n:"McDonald's "+n,k,p,c,f,tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
+
+// Five Guys Danmark, pr. portion, fra Five Guys' danske ernæringsoplysninger (V150626)
+const FGP={bolle:[238,6,37.6,7.5],bof:[195,18,0.1,14],ost:[70.5,3.7,0.6,5.7],bacon:[76,6.2,0.6,5.5],dog:[192,11,2.1,15],dogbolle:[215,5.3,34,6.7]};
+const fgSum=parts=>parts.reduce((a,x)=>a.map((v,i)=>v+FGP[x][i]),[0,0,0,0]);
+const FGB=[
+["Hamburger",["bolle","bof","bof"]],
+["Cheeseburger",["bolle","bof","bof","ost","ost"]],
+["Bacon Burger",["bolle","bof","bof","bacon"]],
+["Bacon Cheeseburger",["bolle","bof","bof","ost","ost","bacon"]],
+["Little Hamburger",["bolle","bof"]],
+["Little Cheeseburger",["bolle","bof","ost"]],
+["Little Bacon Burger",["bolle","bof","bacon"]],
+["Little Bacon Cheeseburger",["bolle","bof","ost","bacon"]],
+["Hot Dog",["dogbolle","dog"]],
+["Cheese Dog",["dogbolle","dog","ost"]],
+["Bacon Dog",["dogbolle","dog","bacon"]],
+["Bacon Cheese Dog",["dogbolle","dog","ost","bacon"]]
+].map(([n,parts])=>{const[k,p,c,f]=fgSum(parts);return{n:"Five Guys "+n+" (uden tilbehør)",k,p,c,f,tag:"Five Guys, beregnet",kw:"burger"}});
+const FG=[...FGB,...[
+["Pommes Frites, lille",694,10,74,41],
+["Pommes Frites, normal",1122,17,120,66],
+["Pommes Frites, stor",1491,23,160,88],
+["Cajun-krydderi",20,0.8,2.9,0.3],
+["Burgerbolle",238,6,37.6,7.5],
+["Burgerbøf af oksekød",195,18,0.1,14],
+["Hotdog-pølse",192,11,2.1,15],
+["Hotdog-bolle",215,5.3,34,6.7],
+["Bacon, 2 stykker",76,6.2,0.6,5.5],
+["Ost, 1 skive",70.5,3.7,0.6,5.7],
+["BBQ-sauce",19.2,0.2,4.3,0],
+["Brun HP-sauce",12.2,0,2.8,0],
+["Grillede løg",11,0.4,2.5,0.1],
+["Grillede svampe",9.3,0.8,1,0.1],
+["Grøn peberfrugt",1.6,0.1,0.4,0],
+["Jalapeños",0.9,0.1,0.5,0],
+["Løg",8,0.3,1.8,0],
+["Mayonnaise",113.1,0.2,0.3,12.3],
+["Pickles",2.4,0.1,0.2,0],
+["Relish",15.4,0,3.5,0],
+["Salat",3,0.1,0.3,0],
+["Sennep",5,0.2,0.2,0.3],
+["Stærk sauce",2.1,0.1,0.2,0],
+["Tomater",6,0,1.3,0],
+["Ketchup",14.3,0.2,3.2,0],
+["Milkshake, base (uden mix-in)",687.7,9.2,81,36.1],
+["Milkshake mix-in: Banan",158,0.4,37,0.1],
+["Milkshake mix-in: Chokolade",218,1.3,47.6,2],
+["Milkshake mix-in: Flødeskum",88.1,0.6,0.8,9.1],
+["Milkshake mix-in: Jordbær",94,0.3,23.2,0.2],
+["Milkshake mix-in: Kaffe",7.8,0.4,1.5,0],
+["Milkshake mix-in: Lotus Biscoff",145.2,1.5,21.8,5.7],
+["Milkshake mix-in: Oreo",118,11.4,16.8,4.8],
+["Milkshake mix-in: Peanutbutter",328.7,12.3,8.4,28],
+["Milkshake mix-in: Salt karamel",213.1,0,49.6,1.4],
+["BLT",652,22,45,41],
+["Grillet ost (sandwich)",434,12,42,24],
+["Grøn sandwich",330,10,52,7.4],
+["Grøn sandwich med ost",428,14,57,14]
+].map(([n,k,p,c,f])=>({n:"Five Guys "+n,k,p,c,f,tag:"Five Guys"})),
+{n:"Five Guys Peanuts uden skal",k:594,p:25,c:25,f:43,per100:true,tag:"Five Guys, pr. 100 g"}
+].map(f=>({...f,kw:"fiveguys five guys 5guys"+(f.kw?" "+f.kw:"")}));
+const CHAIN={mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"]};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -529,12 +592,12 @@ function renderFoods(){
  let more=0,hint="";
  const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
+  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FG),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
   if(!q)hint=fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføj.":"Brug søgefeltet ovenfor til at søge efter mad, eller prøv knapperne "+(sample?"Skøn med AI, ":"")+"Stregkode og Hurtig tilføj."+(shown.length?" Dine seneste står herunder.":"");
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
- }else if(cat==="mcd"){
-  shown=uniq(qf(MCD));if(!shown.length)hint="Ingen McDonald's-varer passer.";
+ }else if(CHAIN[cat]){
+  shown=uniq(qf(CHAIN[cat][0]));if(!shown.length)hint=`Ingen ${CHAIN[cat][1]}-varer passer.`;
  }else if(cat==="dtu"){
   shown=q.length>=2?dtu():[];if(!q)hint="Skriv for at søge blandt 1.381 fødevarer fra DTU's fødevaredatabase. Værdier pr. 100 g.";
  }else{
