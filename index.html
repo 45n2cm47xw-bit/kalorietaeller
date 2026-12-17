@@ -448,9 +448,13 @@ const MCD=[
 ["Pommes Frites, mellem",327,4.1,41.9,15.5],
 ["Pommes Frites, stor",430,5.4,55.2,20.3],
 ["McFlurry Daim",373,6.4,53.2,14.8],
-["Taco Chicken Strips, 4 stk.",159,8.9,13.1,7.5],
-["Taco Chicken Strips, 9 stk.",358,20,29.6,16.9]
-].map(([n,k,p,c,f])=>({n:"McDonald's "+n,k,p,c,f,tag:"McDonald's",kw:"mcdonalds mcd mac"}));
+["Taco Chicken Strips, 4 stk.",159,8.9,13.1,7.5,"kylling"],
+["Taco Chicken Strips, 9 stk.",358,20,29.6,16.9,"kylling"],
+["McChicken",463,21,46.7,20.6,"kylling burger"],
+["McCrispy",588,20.2,61.8,28.1,"kylling burger"],
+["Tasty Cheese Chicken",377,15.2,37.8,18.1,"kylling burger"],
+["McWrap Crispy Chicken (uden tomat)",478,20.8,49.5,21.2,"kylling wrap"]
+].map(([n,k,p,c,f,x])=>({n:"McDonald's "+n,k,p,c,f,tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
