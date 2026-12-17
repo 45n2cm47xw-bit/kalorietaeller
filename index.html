@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med et foto, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
 <style>
 :root{color-scheme:light dark;
@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 h1{font-size:34px;line-height:1.1}h2{font-size:22px}h3{font-size:17px}
 .num{font-variant-numeric:tabular-nums}
@@ -146,6 +146,13 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 #pick .pkbtn{width:100%;min-height:58px;margin-top:18px;border-radius:18px;background:#ff453a;color:#1b1b1f;font:700 21px var(--fun);border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);transition:transform .08s}
 #pick .pkbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
 #pksrc:not(:empty){margin-top:12px}
+/* søgeliste i tegneseriestil */
+.list button{padding:12px 2px;min-height:60px}
+.list button>span{font-weight:600;font-size:17.5px;line-height:1.25}
+.list button small{font-weight:400;font-size:13.5px;margin-top:3px;letter-spacing:.005em}
+.list button b{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list button b i{font-style:normal;font-weight:600;font-size:13px;color:var(--mute);margin-left:3px}
+.filt button{font-weight:600}
 /* week */
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:180px;margin-top:12px;position:relative}
 .week .c{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:12px;gap:4px;background:none;padding:0;border-radius:8px;min-height:0;font-weight:500}
@@ -856,7 +863,7 @@ function renderFoods(){
  if(more)hint=`Viser de første 80 fra DTU. Skriv flere ord for at indsnævre (${fmt(more)} mere).`;
  const lim=cat==="port"&&!q?showN:shown.length,rest=shown.length-lim;
  $("more").hidden=rest<=0;$("more").textContent=`Vis flere (${fmt(rest)})`;
- $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}<small>${f.tag?esc(f.tag)+" · ":""}P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)} kcal</b></button>`).join("");
+ $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}<small>${f.tag?esc(f.tag)+" · ":""}P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}<i>kcal</i></b></button>`).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
  $("online").hidden=!((sample||!window.claude)&&q.length>=3);
@@ -940,7 +947,7 @@ $("ongo").onclick=async()=>{
  onBusy=true;$("ongo").textContent="Søger online…";$("onlist").innerHTML="";
  if(!sample){
   try{onRes=await offSearch(q);onQ=norm(q);
-   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join("")+`<p class="note">Fra Open Food Facts, som brugerne selv udfylder. Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer med næringsindhold. Prøv et andet navn eller scan stregkoden.</p>`;
+   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}<i>kcal</i></b></button>`).join("")+`<p class="note">Fra Open Food Facts, som brugerne selv udfylder. Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer med næringsindhold. Prøv et andet navn eller scan stregkoden.</p>`;
   }catch{$("onlist").innerHTML=`<p class="empty">Søgningen lykkedes ikke. Tjek din internetforbindelse og prøv igen.</p>`}
   finally{onBusy=false;$("ongo").textContent=ONLBL}
   return;
@@ -950,7 +957,7 @@ $("ongo").onclick=async()=>{
 Return JSON only: {"products":[{"name":"Danish product name with brand and size","kcal":per 100 g or ml,"protein":g per 100,"carbs":g per 100,"fat":g per 100,"portion":typical portion g,"url":"https://source page"}]}. Use values from the product's own nutrition table; skip products where you cannot find them.`,{webSearch:true});
   onRes=(Array.isArray(out?.products)?out.products:[]).filter(x=>x&&x.name&&x.kcal!=null).slice(0,6).map(x=>({n:String(x.name).slice(0,100),k:+x.kcal||0,p:+x.protein||0,c:+x.carbs||0,f:+x.fat||0,g:Math.round(+x.portion)||100,url:String(x.url||"")}));
   onQ=norm(q);
-  $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · online, pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
+  $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · online, pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}<i>kcal</i></b></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
  }catch(err){
   $("onlist").innerHTML=`<p class="empty">${err?.code==="rate_limited"?"For mange søgninger lige nu. Vent et minut.":"Søgningen lykkedes ikke. Prøv igen."}</p>`;
  }finally{onBusy=false;$("ongo").textContent=ONLBL}
