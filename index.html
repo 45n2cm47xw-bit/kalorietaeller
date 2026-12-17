@@ -32,7 +32,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
 textarea{min-height:96px;resize:vertical}
 label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 [hidden]{display:none!important}
-.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(96px + env(safe-area-inset-bottom))}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(110px + env(safe-area-inset-bottom))}
 .screen{display:grid;gap:14px;animation:fade .18s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border-radius:16px;padding:16px}
@@ -142,12 +142,15 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .out{margin-top:12px;padding:12px;border-radius:12px;background:var(--fill);font-size:15px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--acc);list-style:none}
 /* tab bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:light-dark(rgba(249,249,249,.92),rgba(22,22,24,.92));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.tabbar div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tabbar button{background:none;flex-direction:column;gap:2px;font-size:10.5px;font-weight:500;color:var(--mute);min-height:50px;padding:0}
-.tabbar svg{width:26px;height:26px}
-.tabbar button[aria-current=page]{color:var(--acc)}
-.tabbar .plus svg{width:34px;height:34px}
+.tabbar{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:10px;align-items:center;max-width:560px;margin:0 auto;padding:0 12px;pointer-events:none}
+.tabbar>*{pointer-events:auto}
+.pill{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;height:68px;padding:5px;border-radius:34px;background:light-dark(rgba(255,255,255,.72),rgba(48,48,52,.72));-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:.5px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.14));box-shadow:0 8px 28px rgba(0,0,0,.18),inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08))}
+.pill button{background:none;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--ink);min-height:0;height:100%;padding:0;border-radius:29px;transition:background .2s}
+.pill svg{width:26px;height:26px}
+.pill button[aria-current=page]{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.14));color:var(--acc)}
+.fab{flex:none;width:68px;height:68px;min-height:68px;padding:0;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 8px 24px light-dark(rgba(229,32,46,.35),rgba(0,0,0,.5))}
+.fab svg{width:30px;height:30px}
+.fab[aria-current=page]{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--acc)}
 /* camera + toast */
 .cam{position:fixed;inset:0;background:#000;z-index:30;display:grid;grid-template-rows:1fr auto}
 .cam video{width:100%;height:100%;object-fit:cover}
@@ -156,7 +159,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 @keyframes sweep{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
 .cam .bar2{padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#000;color:#fff;text-align:center}
 .cam .bar2 button{background:#fff;color:#111}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(rgba(30,30,32,.94),rgba(60,60,64,.96));color:#fff;padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:20;width:max-content;max-width:calc(100% - 32px);font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(rgba(30,30,32,.94),rgba(60,60,64,.96));color:#fff;padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:20;width:max-content;max-width:calc(100% - 32px);font-size:15px}
 .toast button{background:none;color:#64d2ff;min-height:36px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -349,7 +352,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </div>
 </section>
 </div>
-<nav class="tabbar" aria-label="Faner"><div><button data-s="today" class="" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke-width="3.2" stroke-linecap="round"/></svg><span>I dag</span></button><button data-s="add" class="plus"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Tilføj</span></button><button data-s="water" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></svg><span>Vand</span></button><button data-s="weight" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0L12 12z"/></svg><span>Vægt</span></button><button data-s="goal" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Mål</span></button></div></nav>
+<nav class="tabbar" aria-label="Faner"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>I dag</span></button><button data-s="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3" stroke-linecap="round"/></svg><span>Vand</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Vægt</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Mål</span></button></div><button class="fab" data-s="add" aria-label="Tilføj mad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
 <div class="cam" id="cam" hidden><div style="position:relative;overflow:hidden"><video id="vid" playsinline muted></video><div class="frame"></div></div><div class="bar2"><span id="camst">Hold stregkoden inden for rammen</span><button id="camx">Luk kameraet</button></div></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Fortryd</button></div>
 
