@@ -262,6 +262,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <button type="button" data-cat="dtu" aria-pressed="false">Fødevarer</button>
      <button type="button" data-cat="mcd" aria-pressed="false">McDonald's</button>
      <button type="button" data-cat="fg" aria-pressed="false">Five Guys</button>
+     <button type="button" data-cat="max" aria-pressed="false">Max</button>
      <button type="button" data-cat="port" aria-pressed="false">Portioner</button>
     </div>
     <div class="scrim" id="pickscrim" hidden></div>
@@ -517,7 +518,106 @@ const FG=[...FGB,...[
 ].map(([n,k,p,c,f])=>({n:"Five Guys "+n,k,p,c,f,tag:"Five Guys"})),
 {n:"Five Guys Peanuts uden skal",k:594,p:25,c:25,f:43,per100:true,tag:"Five Guys, pr. 100 g"}
 ].map(f=>({...f,kw:"fiveguys five guys 5guys"+(f.kw?" "+f.kw:"")}));
-const CHAIN={mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"]};
+// Max Burgers Danmark, pr. portion, fra Max' næringsværdier (indsat af brugeren)
+const MAX=[
+["Crispy Supreme Sandwich", 635.0, 20.1, 47.3, 40.7, ""],
+["Crispy Supreme Buffalo", 681.0, 20.4, 48.7, 45.1, ""],
+["Crispy Supreme Parmesan", 744.0, 26.2, 47.4, 50.1, ""],
+["Mung Bean Burger", 584.3, 18.16, 62.23, 26.56, "burger"],
+["Crispy Green Nuggets, 9 st", 535.0, 23.8, 27.9, 36.7, ""],
+["Crispy Green Nuggets, 6 st", 357.0, 15.9, 18.6, 24.5, ""],
+["Plant Beef Burger", 610.0, 24.8, 43.7, 37.1, "burger"],
+["Dobbelt Maxoumi", 836.0, 33.9, 37.8, 61.1, "burger"],
+["Maxoumi", 596.0, 20.0, 37.0, 40.6, "burger"],
+["Dobbelt Original Plant Beef", 953.3, 44.6, 46.4, 64.5, ""],
+["Salad Wrap Plant Beef", 755.2, 44.91, 25.36, 53.24, ""],
+["Veggieburger", 433.0, 19.0, 25.0, 29.0, "burger"],
+["Grand Chicken Parmesan", 710.0, 30.9, 56.6, 39.1, "kylling"],
+["Grand Chicken Sandwich", 613.0, 25.0, 56.3, 30.7, "kylling"],
+["Grand Chicken Buffalo", 660.0, 25.2, 57.8, 35.1, "kylling"],
+["Grilled Chicken Sandwich", 497.8, 25.25, 36.24, 27.06, "kylling"],
+["Grilled Chicken Buffalo", 544.1, 25.51, 37.71, 31.41, "kylling"],
+["Grilled Chicken Parmesan", 588.4, 31.25, 35.68, 35.39, "kylling"],
+["Buffalo Hot Wings, 20-pak", 2855.0, 173.0, 76.8, 208.1, "kylling"],
+["Buffalo Hot Wings, 10-pak", 1427.0, 86.5, 38.4, 104.1, "kylling"],
+["Buffalo Hot Wings, 5-pak", 864.0, 44.0, 21.5, 67.8, "kylling"],
+["Chicken Nuggets, 4 stk", 189.0, 11.0, 14.6, 9.5, "kylling"],
+["Chicken Nuggets, 9 stk", 425.0, 24.8, 32.9, 21.4, "kylling"],
+["Chicken Nuggets, 6 stk.", 283.0, 16.6, 22.0, 14.3, "kylling"],
+["Chicken Tenders, 3 st", 346.0, 21.0, 33.0, 14.0, "kylling"],
+["Chicken Tenders, 5 st", 577.0, 36.0, 55.0, 24.0, "kylling"],
+["Chicken Jr.", 294.0, 11.9, 29.2, 14.2, "kylling"],
+["Crispy Chicken 'n' Cheese", 567.8, 22.59, 47.65, 30.86, "kylling"],
+["Green Kale Caesar Bowl", 1010.0, 47.2, 94.5, 50.1, ""],
+["Fish Deluxe Sandwich", 580.0, 21.2, 53.4, 30.7, ""],
+["Fish Deluxe Buffalo", 627.0, 21.4, 54.9, 35.1, ""],
+["Fish Deluxe Parmesan", 678.0, 27.3, 54.1, 39.2, ""],
+["Original", 539.0, 23.2, 35.9, 33.4, "burger"],
+["Original Cheese Dunk", 751.0, 24.0, 46.0, 51.0, ""],
+["Dobbelt Original", 784.0, 40.4, 40.8, 50.9, "burger"],
+["Frisco", 577.0, 27.8, 37.4, 35.0, "burger"],
+["Dobbelt Frisco", 809.0, 44.7, 39.4, 52.5, "burger"],
+["Maxburger", 569.0, 23.2, 35.1, 36.8, "burger"],
+["Cheese 'n' Bacon", 763.0, 39.7, 35.5, 51.4, "burger"],
+["Triple Cheese", 811.0, 42.4, 35.5, 54.4, "burger"],
+["Classic '68 Cheese", 704.0, 38.9, 37.6, 43.0, "burger"],
+["Classic '68 Cheese Jr", 289.0, 14.5, 25.8, 13.8, "burger"],
+["Dobbelt Cheeseburger", 442.0, 23.6, 23.1, 28.3, "burger"],
+["Cheeseburger", 361.4, 13.4, 23.7, 22.8, "burger"],
+["Hamburger", 329.2, 11.1, 23.4, 19.3, "burger"],
+["Salat Wrap burger", 538.0, 30.3, 5.8, 43.1, "burger"],
+["Caesardressing", 153.3, 0.09, 11.6, 10.0, ""],
+["Mayonnaise", 227.5, 0.3, 1.2, 25.2, ""],
+["Umami dip", 195.0, 0.3, 1.0, 20.7, ""],
+["Sweet & Sour", 42.0, 0.1, 9.8, 0.0, ""],
+["Sourcream & Pepper", 157.5, 0.6, 2.4, 16.5, ""],
+["Ranch", 192.5, 0.4, 1.0, 21.0, ""],
+["Plantebaseret mayonnaise", 108.0, 0.2, 3.3, 10.5, ""],
+["Smeltet cheddardip", 42.0, 0.6, 2.4, 3.3, ""],
+["XL Smeltet cheddardip", 182.0, 2.6, 10.0, 14.0, ""],
+["Original dip", 178.5, 0.4, 3.1, 18.6, ""],
+["Hot Creole", 168.0, 0.3, 4.7, 16.8, ""],
+["Green & Garlic", 213.5, 0.4, 1.5, 23.1, ""],
+["Bearnaise", 241.5, 0.3, 0.1, 27.0, ""],
+["Barbeque", 45.5, 0.4, 10.9, 0.2, ""],
+["Aioli", 276.0, 0.4, 0.4, 31.2, ""],
+["Blue Cheese Style dip", 171.0, 1.1, 1.6, 18.5, ""],
+["Buffalo Hot Sauce", 131.0, 0.4, 3.1, 13.1, ""],
+["Chilibearnaise", 260.0, 0.0, 0.0, 28.0, ""],
+["Brooklyn Tribute", 193.3, 0.38, 2.59, 20.16, ""],
+["Love Me Tender Sauce, XXL", 2750.0, 5.5, 126.0, 247.0, ""],
+["Love Me Tender Sauce, XL", 650.0, 1.3, 30.0, 58.0, ""],
+["Love Me Tender Sauce, Regular", 250.0, 0.5, 11.0, 22.0, ""],
+["Raising MAX's Sauce, XXL", 2530.0, 6.0, 49.0, 264.0, ""],
+["Raising MAX's Sauce, XL", 598.0, 1.4, 12.0, 62.0, ""],
+["Raising MAX's Sauce, Regular", 230.0, 0.5, 4.4, 24.0, ""],
+["Crispy fries, Lille", 172.2, 1.9, 25.4, 6.9, "pommes frites"],
+["Crispy fries, Mellem", 360.0, 3.5, 53.0, 14.5, "pommes frites"],
+["Crispy fries, Stor", 516.5, 5.0, 76.1, 20.8, "pommes frites"],
+["Sweet Potato fries", 449.0, 2.8, 62.8, 20.5, "pommes frites"],
+["Cheese fries, stor", 720.3, 5.9, 82.1, 39.9, "pommes frites"],
+["Cheese fries", 576.7, 4.7, 59.9, 33.7, "pommes frites"],
+["Creole fries, Stor", 684.0, 7.6, 84.9, 33.7, "pommes frites"],
+["Creole fries, lille", 516.0, 5.7, 61.1, 26.9, "pommes frites"],
+["Bønnesalat", 195.0, 8.1, 16.0, 11.0, ""],
+["Æblestykker", 51.0, 0.2, 10.9, 0.5, ""],
+["Dirty Potato Bites", 650.0, 7.0, 56.0, 42.0, ""],
+["Potato Bites, Medium", 280.0, 3.7, 33.0, 14.0, ""],
+["Potato Bites, Large", 411.0, 5.5, 48.0, 20.0, ""],
+["Hot Habanero Krydda", 17.0, 0.4, 2.8, 0.3, ""],
+["Honey Chipotle Krydda", 18.0, 0.3, 3.5, 0.2, ""],
+["Sourcream & Jalapeño krydda", 6.4, 0.2, 1.3, 0.03, ""],
+["Chicken wings, 10 stk", 1126.0, 85.1, 33.8, 72.6, "kylling"],
+["Chicken wings, 3 stk", 332.1, 25.09, 7.3, 21.4, "kylling"],
+["Chicken wings, 5 stk", 553.5, 41.8, 16.6, 35.6, "kylling"],
+["Mozzarella Sticks, Lille", 239.5, 10.4, 20.3, 13.0, ""],
+["Mozzarella Sticks, Stor", 388.8, 16.9, 33.0, 21.1, ""],
+["Løgringe, Lille", 383.9, 4.8, 38.3, 22.4, ""],
+["Løgringe, Stor", 600.3, 7.5, 60.0, 35.1, ""],
+["Chilicheese, Lille", 217.6, 7.2, 17.6, 12.8, ""],
+["Chilicheese, Stor", 326.4, 10.8, 26.4, 19.2, ""]
+].map(([n,k,p,c,f,x])=>({n:"Max "+n,k,p,c,f,tag:"Max",kw:"max maxburger burgers"+(x?" "+x:"")}));
+const CHAIN={mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -592,7 +692,7 @@ function renderFoods(){
  let more=0,hint="";
  const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FG),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
+  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FG),...qf(MAX),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
   if(!q)hint=fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføj.":"Brug søgefeltet ovenfor til at søge efter mad, eller prøv knapperne "+(sample?"Skøn med AI, ":"")+"Stregkode og Hurtig tilføj."+(shown.length?" Dine seneste står herunder.":"");
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
