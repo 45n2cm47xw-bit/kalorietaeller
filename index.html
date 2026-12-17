@@ -260,6 +260,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <button type="button" data-cat="all" aria-pressed="true">Alle</button>
      <button type="button" data-cat="recent" aria-pressed="false">Seneste</button>
      <button type="button" data-cat="dtu" aria-pressed="false">Fødevarer</button>
+     <button type="button" data-cat="mcd" aria-pressed="false">McDonald's</button>
      <button type="button" data-cat="port" aria-pressed="false">Portioner</button>
     </div>
     <div class="scrim" id="pickscrim" hidden></div>
@@ -440,6 +441,16 @@ const FOODS=[
 ["Kaffe, sort",2,.3,0,0],["Kaffe med mælk",30,1.5,2,1.5],["Te",1,0,0,0],["Pilsner, 33 cl",140,1.2,10.5,0],["Rødvin, 12,5 cl",106,.1,3,0],["Hvidvin, 12,5 cl",100,.1,3,0],
 ["Sodavand, 33 cl",140,0,35,0],["Appelsinjuice, 25 cl",112,1.7,26,.5]
 ].map(([n,k,p,c,f])=>({n,k,p,c,f}));
+// McDonald's Danmark, pr. portion, aflæst fra McDonald's danske næringsberegner
+const MCD=[
+["Kanelsnegl",274,5.3,42,9],
+["Pommes Frites, lille",229,2.9,29.4,10.8],
+["Pommes Frites, mellem",327,4.1,41.9,15.5],
+["Pommes Frites, stor",430,5.4,55.2,20.3],
+["McFlurry Daim",373,6.4,53.2,14.8],
+["Taco Chicken Strips, 4 stk.",159,8.9,13.1,7.5],
+["Taco Chicken Strips, 9 stk.",358,20,29.6,16.9]
+].map(([n,k,p,c,f])=>({n:"McDonald's "+n,k,p,c,f,tag:"McDonald's",kw:"mcdonalds mcd mac"}));
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -510,14 +521,16 @@ function renderFoods(){
  const score=n=>{const k=norm(n);return (k.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v))).length};
  const mine=[...recent(),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
- const qf=a=>q?a.filter(f=>hit(f.n)).sort((a,b)=>score(b.n)-score(a.n)):a;
+ const qf=a=>q?a.filter(f=>hit(f.n+(f.kw?" "+f.kw:""))).sort((a,b)=>score(b.n)-score(a.n)):a;
  let more=0,hint="";
  const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  shown=q?uniq([...qf(mine),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
+  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
   if(!q)hint=fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføj.":"Brug søgefeltet ovenfor til at søge efter mad, eller prøv knapperne "+(sample?"Skøn med AI, ":"")+"Stregkode og Hurtig tilføj."+(shown.length?" Dine seneste står herunder.":"");
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
+ }else if(cat==="mcd"){
+  shown=uniq(qf(MCD));if(!shown.length)hint="Ingen McDonald's-varer passer.";
  }else if(cat==="dtu"){
   shown=q.length>=2?dtu():[];if(!q)hint="Skriv for at søge blandt 1.381 fødevarer fra DTU's fødevaredatabase. Værdier pr. 100 g.";
  }else{
