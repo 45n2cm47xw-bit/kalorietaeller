@@ -543,7 +543,7 @@ const MAX=[
 ["Buffalo Hot Wings, 5-pak", 864.0, 44.0, 21.5, 67.8, "kylling"],
 ["Chicken Nuggets, 4 stk", 189.0, 11.0, 14.6, 9.5, "kylling"],
 ["Chicken Nuggets, 9 stk", 425.0, 24.8, 32.9, 21.4, "kylling"],
-["Chicken Nuggets, 6 stk.", 283.0, 16.6, 22.0, 14.3, "kylling"],
+["Chicken Nuggets, 6 stk", 283.0, 16.6, 22.0, 14.3, "kylling"],
 ["Chicken Tenders, 3 st", 346.0, 21.0, 33.0, 14.0, "kylling"],
 ["Chicken Tenders, 5 st", 577.0, 36.0, 55.0, 24.0, "kylling"],
 ["Chicken Jr.", 294.0, 11.9, 29.2, 14.2, "kylling"],
@@ -685,14 +685,14 @@ function renderFoods(){
  const alts=w=>ALIAS[w]&&ALIAS[w]!==w?[w,ALIAS[w]]:[w];
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hit=n=>{const k=norm(n);return words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v)))};
- const score=n=>{const k=norm(n);return (k.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v))).length};
+ const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v))).length-b.length/1000};
  const mine=[...recent(),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
  const qf=a=>q?a.filter(f=>hit(f.n+(f.kw?" "+f.kw:""))).sort((a,b)=>score(b.n)-score(a.n)):a;
  let more=0,hint="";
  const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  shown=q?uniq([...qf(mine),...qf(MCD),...qf(FG),...qf(MAX),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
+  shown=q?uniq([...qf(mine),...qf([...MCD,...FG,...MAX]),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
   if(!q)hint=fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføj.":"Brug søgefeltet ovenfor til at søge efter mad, eller prøv knapperne "+(sample?"Skøn med AI, ":"")+"Stregkode og Hurtig tilføj."+(shown.length?" Dine seneste står herunder.":"");
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
