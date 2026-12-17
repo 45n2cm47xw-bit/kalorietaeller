@@ -225,7 +225,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <body>
 <div class="app">
 <section class="screen" id="s-today">
- <div class="top"><button class="round" id="prev" aria-label="Forrige dag">‹</button><div><h2 id="dlabel">I dag</h2><small>Kalorietæller</small></div><button class="round" id="next" aria-label="Næste dag">›</button></div>
+ <div class="top"><button class="round" id="prev" aria-label="Forrige dag">‹</button><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button class="round" id="next" aria-label="Næste dag">›</button></div>
  <div style="text-align:center;margin-top:-6px"><button id="today">Gå til i dag</button></div>
  <div class="card rings">
   <div class="rwrap">
@@ -665,7 +665,9 @@ function dayEntries(k){return [...entries.values()].filter(e=>e.date===k).sort((
 function totals(list){return list.reduce((s,e)=>(s.k+=e.k*e.q,s.p+=e.p*e.q,s.c+=e.c*e.q,s.f+=e.f*e.q,s),{k:0,p:0,c:0,f:0})}
 function render(){
  const today=key(new Date());
- $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":parse(day).toLocaleDateString("da-DK",{weekday:"short",day:"numeric",month:"short"});
+ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),old=day<shift(today,-1);
+ $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
+ $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
  $("next").disabled=day>=today;$("today").hidden=day===today;
  const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
  $("left").textContent=fmt(Math.abs(left));
