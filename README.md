@@ -1,6 +1,6 @@
 # Kalorietæller
 
-Dansk kalorietæller med live stregkodescanner, vand- og vægtlog. Åbn siden i Safari og vælg Del → Føj til hjemmeskærm.
+Dansk kalorietæller med live stregkodescanner og vægtlog. Åbn siden i Safari og vælg Del → Føj til hjemmeskærm.
 
 Data gemmes kun lokalt i browseren på den enhed, du bruger.
 
