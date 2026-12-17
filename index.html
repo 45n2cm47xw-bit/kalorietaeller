@@ -44,6 +44,22 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .top small{display:block;color:var(--mute);font-size:13px}
 .round{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--card);font-size:22px;color:var(--acc)}
 #today{min-height:32px;padding:0 12px;border-radius:16px;font-size:14px;background:var(--card);color:var(--acc)}
+/* dashboard-widgets */
+:root{--kt:light-dark(#ffe4e2,#3a1215);--kring:light-dark(#fbd3d0,#3a1413);--mp:#7d7aff;--mc:light-dark(#f5b800,#ffd60a);--mf:#ff375f;--mw:light-dark(#28a745,#30d158)}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dash .w{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:6px;align-content:start;text-align:start;min-height:0;font-weight:inherit}
+.dash .wk{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px;background:linear-gradient(150deg,var(--kt),var(--card) 70%)}
+.dash .wk svg{width:100%;transform:rotate(-90deg)}
+.dash h4{margin:0;font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:7px}
+.dash h4 i{width:8px;height:8px;border-radius:50%;flex:none}
+.dash .v{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.01em}.dash .v small{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:0}
+.dash .wk .v{font-size:46px}
+.dash .wsub{margin:2px 0 0;font-size:14px;color:var(--mute)}.dash .wsub b{color:var(--ink)}
+.dash .mb{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin-top:8px}.dash .mb i{display:block;height:100%;border-radius:4px;transition:width .5s}
+.dash .msub{font-size:12px;color:var(--mute);margin-top:2px}
+.dash .wwt{color:var(--ink);align-items:stretch;justify-content:stretch;cursor:pointer}
+.dash .spark{width:100%;height:40px;margin-top:4px;display:block}
+@media(max-width:340px){.dash .wk{grid-template-columns:minmax(0,1fr) 84px}.dash .wk .v{font-size:38px}}
 /* ring card */
 .sum{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
 .ring{position:relative;aspect-ratio:1;width:100%}
@@ -210,21 +226,15 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <section class="screen" id="s-today">
  <div class="top"><button class="round" id="prev" aria-label="Forrige dag">‹</button><div><h2 id="dlabel">I dag</h2><small>Kalorietæller</small></div><button class="round" id="next" aria-label="Næste dag">›</button></div>
  <div style="text-align:center;margin-top:-6px"><button id="today">Gå til i dag</button></div>
- <div class="card">
-  <div class="sum">
-   <div class="ring">
-    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--fill)" stroke-width="13"/><circle id="arc" cx="60" cy="60" r="52" fill="none" style="stroke:var(--acc);transition:stroke-dashoffset .5s" stroke-width="13" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-    <div class="in"><span class="big num" id="left">2.000</span><small id="leftlbl">kcal tilbage</small></div>
-   </div>
-   <div class="stats">
-    <div><span class="num" id="eaten">0</span><span>spist</span></div>
-    <div><span class="num" id="goalv">2.000</span><span>mål</span></div>
-    <div><span class="num" id="items">0</span><span>varer</span></div>
-   </div>
+ <div class="dash">
+  <div class="w wk">
+   <div><h4><i style="background:var(--acc)"></i>Kalorier</h4><div class="v num" id="left">2.000</div><p class="wsub"><span id="leftlbl">kcal tilbage</span> · <b class="num" id="eaten">0</b> af <span class="num" id="goalv">2.000</span> spist</p></div>
+   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" style="stroke:var(--kring)" stroke-width="16"/><circle id="arc" cx="60" cy="60" r="50" fill="none" style="stroke:var(--acc);transition:stroke-dashoffset .5s" stroke-width="16" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg>
   </div>
-  <div class="mac" id="mac"></div>
-  <p class="status" id="sync">Henter din log…</p>
+  <div class="w" id="wp"></div><div class="w" id="wc"></div><div class="w" id="wf"></div>
+  <button class="w wwt" id="wwt" type="button" aria-label="Vægt, gå til vægtloggen"></button>
  </div>
+ <p class="status" id="sync" style="margin:-4px 0 0">Henter din log…</p>
  <div id="meals" style="display:grid;gap:12px"></div>
  <p class="cap">Sidste 7 dage</p>
  <div class="card">
@@ -645,10 +655,12 @@ function render(){
  const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
  $("left").textContent=fmt(Math.abs(left));
  $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over målet";
- $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);$("items").textContent=list.length;
- $("arc").style.strokeDashoffset=326.7*(1-Math.min(1,t.k/goal.k||0));
+ $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
+ $("arc").style.strokeDashoffset=314.2*(1-Math.min(1,t.k/goal.k||0));
  $("arc").style.stroke=left<0?"var(--sun)":"var(--acc)";
- $("mac").innerHTML=[["Protein","p"],["Kulhydrat","c"],["Fedt","f"]].map(([l,m])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,goal[m]?t[m]/goal[m]*100:0)}%"></i></div><em>${fmt(t[m])} / ${fmt(goal[m])} g</em></div>`).join("");
+ [["wp","Protein","p","--mp"],["wc","Kulhydrat","c","--mc"],["wf","Fedt","f","--mf"]].forEach(([id,l,m,col])=>{const g=+goal[m]||0,v=t[m],d=g-v;
+  $(id).innerHTML=`<h4><i style="background:var(${col})"></i>${l}</h4><div class="v num">${fmt(v)}<small> / ${fmt(g)} g</small></div><div class="mb"><i style="width:${g?Math.min(100,v/g*100):0}%;background:var(${col})"></i></div><div class="msub">${!g?"Intet mål":d>=0?`${fmt(d)} g tilbage`:`${fmt(-d)} g over`}</div>`});
+ renderDashWeight();
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   return `<div class="meal"><div class="mh"><h3>${label}</h3><span class="k">${fmt(mk)} kcal</span><button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">+</button></div>${es.length?`<ul>${es.map(e=>`<li><span class="n">${esc(e.n)}${e.q!==1?` × ${r1(e.q)}`:""}<small>P ${r1(e.p*e.q)} · K ${r1(e.c*e.q)} · F ${r1(e.f*e.q)} g</small></span><span class="k">${fmt(e.k*e.q)}</span><button data-del="${esc(e.id)}" aria-label="Fjern ${esc(e.n)}">×</button></li>`).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
@@ -1046,6 +1058,14 @@ $("wtform").onsubmit=e=>{
 };
 $("wlist").onclick=e=>{const b=e.target.closest("[data-wd]");if(!b)return;const d=b.dataset.wd,kg=weights.get(d);S().delWeight(d);flash(`Slettede ${r1(kg)} kg`,()=>S().setWeight(d,kg))};
 const sgn=n=>(n>0?"+":n<0?"−":"±")+r1(Math.abs(n));
+function renderDashWeight(){
+ const pts=[...weights.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(-14),last=pts.length?pts[pts.length-1][1]:null;
+ let spark="";
+ if(pts.length>1){const v=pts.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),rg=hi-lo||1;
+  spark=`<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(4+(hi-y)/rg*32).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(--mw)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
+ $("wwt").innerHTML=`<h4><i style="background:var(--mw)"></i>Vægt</h4>${last!=null?`<div class="v num">${r1(last)}<small> kg</small></div>${spark||`<div class="msub">Log flere dage for at se kurven</div>`}`:`<div class="v">–</div><div class="msub">Tryk for at logge din vægt</div>`}`;
+}
+$("wwt").onclick=()=>go("weight");
 function renderWeight(){
  if(!wtTouched)$("wtdate").value=day;
  $("wtdate").max=key(new Date());
