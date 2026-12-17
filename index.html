@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalorier">
+<meta name="theme-color" content="#d4202c">
+<title>Kalorietæller</title>
+<meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med et foto, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også vandregnskab med glas, der fyldes, og en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1416,#f6eeec);--mute:light-dark(#6d5f61,#b3a5a3);
+--line:light-dark(#eee4e2,#2c2224);--card:light-dark(#fbf6f5,#1d1718);
+--tom:light-dark(#d4202c,#b81c26);--tomd:light-dark(#a3131d,#ff7a80);--sun:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:26px;margin-bottom:14px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.pri,.btn.pri{background:var(--tom);color:#fff;border-color:transparent}
+button.ghost{background:none;border:0}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);width:100%}
+textarea{min-height:88px;resize:vertical}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{background:var(--tom);color:#fff;padding:20px 0 28px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;position:relative;z-index:1}
+.top h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+.dnav{display:flex;align-items:center;gap:6px}
+.dnav button{background:rgba(255,255,255,.16);border:0;color:#fff;min-width:44px}
+.dnav b{font-family:Outfit;font-size:18px;min-width:9em;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px;position:relative;z-index:1}
+.ring{position:relative;aspect-ratio:1;max-width:300px;width:100%}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .big{font-size:clamp(44px,8vw,64px);font-weight:800}
+.ring small{font-size:14px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stats div{border-top:2px solid rgba(255,255,255,.5);padding-top:8px}
+.stats .num{font-size:clamp(24px,4vw,34px);font-weight:700;display:block}
+.stats span{font-size:14px;opacity:.9}
+.mac{display:grid;gap:12px}
+.mac .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:#fff;transition:width .4s}
+.mac .row:nth-child(1) i{background:#cfe0ff}.mac .row:nth-child(2) i{background:var(--sun)}.mac .row:nth-child(3) i{background:#ffd3e0}
+.mac em{font-style:normal;text-align:end}
+main{padding:28px 0 40px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.meal{border-bottom:1px solid var(--line);padding:14px 0}
+.meal>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meal ul{list-style:none;margin:8px 0 0;padding:0}
+.meal li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0}
+.meal li .n{overflow-wrap:anywhere}
+.meal li small{display:block;color:var(--mute);font-size:13px}
+.k{font-weight:600;font-variant-numeric:tabular-nums}
+.meal li button{min-height:40px;min-width:40px;padding:0;font-size:18px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;margin:6px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:12px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:14px}
+.tabs button{background:none;padding:0 8px}
+.tabs button[aria-selected=true]{background:var(--tom);color:#fff;border-color:transparent}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.f{display:grid;gap:10px}
+.list{max-height:360px;overflow:auto;margin-top:10px;display:grid;gap:4px}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:start;font-weight:500;background:var(--bg);padding:8px 12px;gap:8px;justify-content:stretch}
+.list button small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.est{display:grid;gap:6px;margin-top:10px}
+.est div{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.scan{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.shot{position:relative;min-height:120px;border-radius:16px;border:2px dashed var(--tom);display:grid;place-items:center;text-align:center;padding:16px;cursor:pointer;background:var(--bg)}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.shot svg{width:120px;height:48px;color:var(--ink)}
+.shot b{display:block;color:var(--tomd);font-size:17px;margin-top:6px}
+.eanrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.prod{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:grid;gap:10px}
+.prod .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.prod .total{font-family:Outfit;font-size:28px;font-weight:700}
+.src a{color:var(--tomd);font-size:13px;display:block;overflow-wrap:anywhere}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:220px;margin-top:8px;position:relative}
+.week .c{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:13px;gap:4px;cursor:pointer;background:none;border:0;padding:0;border-radius:8px;min-height:0;font-weight:400}
+.week .c .b{align-self:end;background:var(--tom);border-radius:8px 8px 3px 3px;min-height:3px}
+.week .c.over .b{background:var(--tomd)}
+.week .c.sel span{font-weight:700;color:var(--tomd)}
+.week .c span{color:var(--mute)}
+.goal{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.5;pointer-events:none}
+.goal b{position:absolute;right:0;top:-22px;font-size:12px;background:var(--bg);padding:0 4px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.out{margin-top:12px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;max-width:calc(100% - 32px)}
+.toast button{background:var(--sun);color:#1d1416;border:0;min-height:36px}
+.status{font-size:13px;opacity:.85}
+[hidden]{display:none!important}
+.cam{position:fixed;inset:0;background:#000;z-index:20;display:grid;grid-template-rows:1fr auto}
+.cam video{width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;left:8%;right:8%;top:35%;height:22%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+.cam .frame::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:#ff3b45;animation:sweep 1.6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+.cam .bar2{padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#000;color:#fff;text-align:center}
+.cam .bar2 button{background:#fff;color:#111;border:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{flex:1;min-width:60px;padding:0 8px}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.h2row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}.h2row h2{margin:0}
+.water{background:#1f6fd1;color:#fff;border-radius:20px;padding:18px;display:grid;gap:14px}
+.water .big{font-family:Outfit;font-size:clamp(36px,6vw,52px);font-weight:800;line-height:1}
+.glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.glasses button{min-height:56px;padding:0;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);border-radius:6px 6px 12px 12px;position:relative;overflow:hidden}
+.glasses button i{position:absolute;left:0;right:0;bottom:0;background:#9fd3ff;transition:height .3s}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap}.wbtn button{white-space:nowrap;padding:0 10px;background:#fff;color:#14457f;border:0;flex:1}
+.wbtn button.minus{flex:0 0 auto;background:rgba(255,255,255,.18);color:#fff}
+.wform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.wkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.wkey div{border-top:2px solid var(--line);padding-top:6px}.wkey .num{font-size:26px;font-weight:700;display:block}.wkey span{font-size:13px;color:var(--mute)}.wkey .num{color:var(--ink)}
+#wchart{width:100%;height:200px;display:block}
+.wlist{list-style:none;margin:10px 0 0;padding:0;max-height:200px;overflow:auto}
+.wlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:2px 0;font-size:14px}
+.wlist button{min-height:40px;min-width:40px;padding:0;color:var(--mute)}
+@media(max-width:820px){.mid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.wform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wform button{grid-column:1/-1}.glasses button{min-height:44px}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ring{max-width:240px;margin:0 auto}.cols,.lower{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:420px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.dnav b{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+ <div class="top">
+  <h1>Kalorietæller</h1>
+  <div class="dnav"><button id="prev" aria-label="Forrige dag">‹</button><b id="dlabel">I dag</b><button id="next" aria-label="Næste dag">›</button><button id="today">I dag</button></div>
+ </div>
+ <div class="hero">
+  <div class="ring">
+   <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/></svg>
+   <div class="in"><span class="big num" id="left">2.000</span><small id="leftlbl">kcal tilbage</small></div>
+  </div>
+  <div>
+   <div class="stats">
+    <div><span class="num" id="eaten">0</span><span>spist</span></div>
+    <div><span class="num" id="goalv">2.000</span><span>dagligt mål</span></div>
+    <div><span class="num" id="items">0</span><span>registreret</span></div>
+   </div>
+   <div class="mac" id="mac"></div>
+   <p class="status" id="sync">Henter din log…</p>
+  </div>
+ </div>
+</div>
+</header>
+
+<main class="wrap">
+ <div class="cols">
+  <section>
+   <h2>Madlog</h2>
+   <div id="meals"></div>
+  </section>
+  <aside class="panel">
+   <div class="tabs" role="tablist">
+    <button role="tab" id="t-search" aria-selected="true">Fødevarer</button>
+    <button role="tab" id="t-scan" aria-selected="false">Stregkode</button>
+    <button role="tab" id="t-custom" aria-selected="false">Egen</button>
+    <button role="tab" id="t-ai" aria-selected="false" hidden>Skøn</button>
+   </div>
+   <label style="margin-bottom:10px">Tilføj til
+    <select id="meal"><option value="Breakfast">Morgenmad</option><option value="Lunch">Frokost</option><option value="Dinner">Aftensmad</option><option value="Snacks">Mellemmåltider</option></select>
+   </label>
+
+   <div id="p-search">
+    <div class="grid2">
+     <label>Søg fødevarer<input id="q" type="search" placeholder="fx rugbrød, skyr, frikadelle"></label>
+     <label>Antal portioner<input id="qty" type="number" min="0.25" step="0.25" value="1" inputmode="decimal"></label>
+    </div>
+    <div class="prod" id="pick" hidden style="margin-top:10px">
+     <div class="hd"><h3 id="pkn">Vare</h3><button type="button" class="ghost" id="pkx" aria-label="Luk">×</button></div>
+     <span class="note" style="margin:0" id="pk100"></span>
+     <div class="grid2" style="align-items:end">
+      <label>Mængde (g / ml)<input id="pkg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+      <div><span class="note" style="margin:0">I alt</span><div class="total" id="pkt">0 kcal</div></div>
+     </div>
+     <div class="chips" id="pkq"></div>
+     <button class="pri" id="pkadd" type="button">Tilføj</button>
+     <div class="src" id="pksrc"></div>
+    </div>
+    <div class="list" id="flist"></div>
+    <div id="online" hidden style="margin-top:10px"><button id="ongo" style="width:100%">Søg efter mærkevarer online</button><div class="list" id="onlist" style="max-height:none"></div></div>
+    <p class="note" id="fnote">Søg blandt over 1.400 danske fødevarer. Dine seneste og scannede varer står øverst.</p>
+    <p class="note">Generiske fødevarer pr. 100 g fra <a href="https://frida.fooddata.dk" target="_blank" rel="noopener" style="color:inherit">Frida Food Data</a>, DTU Fødevareinstituttet (CC BY 4.0). Portioner uden DTU-mærke er typiske gennemsnitsværdier.</p>
+   </div>
+
+   <div id="p-scan" class="scan" hidden>
+    <button type="button" class="pri" id="live" hidden style="min-height:64px;font-size:18px">Live-scan med kameraet</button>
+    <label class="shot" for="bcfile">
+     <span>
+      <svg viewBox="0 0 120 48" aria-hidden="true"><g fill="currentColor"><rect x="4" y="2" width="3" height="40"/><rect x="9" y="2" width="1.5" height="40"/><rect x="13" y="2" width="4" height="40"/><rect x="20" y="2" width="1.5" height="36"/><rect x="24" y="2" width="3" height="36"/><rect x="30" y="2" width="1.5" height="36"/><rect x="34" y="2" width="4" height="36"/><rect x="41" y="2" width="2" height="36"/><rect x="46" y="2" width="1.5" height="36"/><rect x="50" y="2" width="3" height="36"/><rect x="57" y="2" width="1.5" height="40"/><rect x="61" y="2" width="1.5" height="40"/><rect x="66" y="2" width="3" height="36"/><rect x="72" y="2" width="1.5" height="36"/><rect x="76" y="2" width="4" height="36"/><rect x="83" y="2" width="2" height="36"/><rect x="88" y="2" width="1.5" height="36"/><rect x="92" y="2" width="3" height="36"/><rect x="98" y="2" width="1.5" height="36"/><rect x="102" y="2" width="4" height="36"/><rect x="109" y="2" width="1.5" height="40"/><rect x="113" y="2" width="3" height="40"/></g><rect x="0" y="20" width="120" height="2" fill="#d4202c"/></svg>
+      <b>Scan stregkode</b>
+      <small style="color:var(--mute)">Tag et skarpt billede af stregkoden</small>
+     </span>
+     <input id="bcfile" type="file" accept="image/*" capture="environment" aria-label="Tag billede af stregkode">
+    </label>
+    <div class="eanrow">
+     <label>Eller indtast stregkodens tal<input id="ean" inputmode="numeric" autocomplete="off" placeholder="fx 5701234567890"></label>
+     <button id="eango">Find</button>
+    </div>
+    <p class="note" id="bcstat" aria-live="polite"></p>
+    <form id="prod" class="prod" hidden>
+     <div class="hd"><h3 id="ptitle">Vare</h3><span class="note" id="pean"></span></div>
+     <label>Navn<input id="pn" required></label>
+     <div id="phelp" hidden style="display:grid;gap:8px">
+      <label class="btn" id="plabwrap" hidden style="flex:1;color:var(--ink);font-size:15px;position:relative">Tag billede af næringsdeklarationen<input id="plab" type="file" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+      <button type="button" id="pname" style="flex:1">Find værdier ud fra navnet</button>
+     </div>
+     <p class="note" id="phstat" aria-live="polite" style="margin:0"></p>
+     <span class="note" style="margin:0">Næringsindhold pr. 100 g / 100 ml</span>
+     <div class="grid4">
+      <label>kcal<input id="pk" type="number" min="0" step="0.1" required inputmode="decimal"></label>
+      <label>Protein g<input id="pp" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Kulhydrat g<input id="pc" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Fedt g<input id="pf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+     </div>
+     <div class="grid2" style="align-items:end">
+      <label>Mængde du spiser (g / ml)<input id="pg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+      <div><span class="note" style="margin:0">I alt</span><div class="total" id="ptotal">0 kcal</div></div>
+     </div>
+     <button class="pri" type="submit">Gem vare og tilføj</button>
+     <div class="src" id="psrc"></div>
+    </form>
+   </div>
+
+   <form id="p-custom" class="f" hidden>
+    <label>Navn<input id="cname" required placeholder="Hjemmelavet chili con carne"></label>
+    <div class="grid4">
+     <label>kcal<input id="ckcal" type="number" min="0" required inputmode="decimal"></label>
+     <label>Protein g<input id="cp" type="number" min="0" step="0.1" inputmode="decimal"></label>
+     <label>Kulhydrat g<input id="cc" type="number" min="0" step="0.1" inputmode="decimal"></label>
+     <label>Fedt g<input id="cf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+    </div>
+    <button class="pri" type="submit">Tilføj</button>
+   </form>
+
+   <div id="p-ai" hidden>
+    <div class="f">
+     <label>Beskriv hvad du har spist<textarea id="aitext" placeholder="To stykker rugbrød med leverpostej og agurk, et glas letmælk og et æble"></textarea></label>
+     <label id="photowrap" hidden>Eller tilføj et billede af måltidet<input id="photo" type="file" accept="image/*"></label>
+     <button class="pri" id="aigo">Skøn kalorier</button>
+    </div>
+    <div class="est" id="est"></div>
+    <button id="addall" class="pri" style="width:100%;margin-top:10px" hidden>Tilføj alle til loggen</button>
+    <p class="note">Skøn er omtrentlige. Tjek portionsstørrelserne, før du tilføjer.</p>
+   </div>
+  </aside>
+ </div>
+
+ <div class="mid">
+  <section>
+   <div class="h2row"><h2>Vand</h2><span class="note" id="wday" style="margin:0"></span></div>
+   <div class="water">
+    <div><span class="big" id="wl">0,0</span> <span id="wgoal">af 2,0 liter</span></div>
+    <div class="glasses" id="glasses" aria-label="Glas vand, 25 cl hver"></div>
+    <div class="wbtn"><button id="w25">+ Glas 25 cl</button><button id="w50">+ Flaske 50 cl</button><button id="wm" class="minus" aria-label="Fjern 25 cl">−</button></div>
+   </div>
+  </section>
+  <section>
+   <div class="h2row"><h2>Vægt</h2><span class="note" id="wtrend" style="margin:0"></span></div>
+   <form id="wtform" class="wform">
+    <label>Vægt kg<input id="wtkg" type="number" min="30" max="300" step="0.1" required inputmode="decimal" placeholder="fx 72,4"></label>
+    <label>Dato<input id="wtdate" type="date"></label>
+    <button class="pri" type="submit">Gem vægt</button>
+   </form>
+   <div class="wkey">
+    <div><span class="num" id="wnow">–</span><span>seneste</span></div>
+    <div><span class="num" id="wchg">–</span><span>siden start</span></div>
+    <div><span class="num" id="w30">–</span><span>sidste 30 dage</span></div>
+   </div>
+   <svg id="wchart" role="img" aria-label="Vægtkurve"></svg>
+   <ul class="wlist" id="wlist"></ul>
+  </section>
+ </div>
+
+ <div class="lower">
+  <section>
+   <h2>Sidste 7 dage</h2>
+   <div class="week" id="week"></div>
+   <p class="note" id="wavg"></p>
+  </section>
+  <section>
+   <h2>Dit mål</h2>
+   <form id="gform" class="f">
+    <div class="grid2">
+     <label>Kalorier pr. dag<input id="gk" type="number" min="800" max="6000" step="10" value="2000" inputmode="numeric"></label>
+     <label>Protein g<input id="gp" type="number" min="0" value="120" inputmode="numeric"></label>
+     <label>Kulhydrat g<input id="gc" type="number" min="0" value="220" inputmode="numeric"></label>
+     <label>Fedt g<input id="gf" type="number" min="0" value="70" inputmode="numeric"></label>
+     <label>Vand liter<input id="gw" type="number" min="0.5" max="6" step="0.25" value="2" inputmode="decimal"></label>
+     <label>Målvægt kg<input id="gwt" type="number" min="30" max="300" step="0.1" inputmode="decimal" placeholder="valgfri"></label>
+    </div>
+    <button class="pri" type="submit">Gem mål</button>
+   </form>
+   <details style="margin-top:18px">
+    <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Beregn et mål ud fra din krop</summary>
+    <form id="calc" class="f" style="margin-top:8px">
+     <div class="grid2">
+      <label>Køn<select id="sx"><option value="f">Kvinde</option><option value="m">Mand</option></select></label>
+      <label>Alder<input id="age" type="number" min="14" max="100" value="35" inputmode="numeric"></label>
+      <label>Højde cm<input id="hcm" type="number" min="120" max="230" value="170" inputmode="numeric"></label>
+      <label>Vægt kg<input id="wkg" type="number" min="35" max="300" value="70" inputmode="decimal"></label>
+      <label>Aktivitet<select id="act"><option value="1.2">Mest stillesiddende</option><option value="1.375" selected>Let motion 1–3 dage</option><option value="1.55">Moderat 3–5 dage</option><option value="1.725">Hård træning 6–7 dage</option></select></label>
+      <label>Mål<select id="aim"><option value="-500">Tab ca. ½ kg om ugen</option><option value="-250">Tab langsomt</option><option value="0" selected>Hold vægten</option><option value="250">Tag langsomt på</option></select></label>
+     </div>
+     <button type="submit">Beregn</button>
+    </form>
+    <div class="out" id="calcout" hidden></div>
+   </details>
+  </section>
+ </div>
+</main>
+
+<div class="cam" id="cam" hidden><div style="position:relative;overflow:hidden"><video id="vid" playsinline muted></video><div class="frame"></div></div><div class="bar2"><span id="camst">Hold stregkoden inden for rammen</span><button id="camx">Luk kameraet</button></div></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Fortryd</button></div>
+
+<script>
+{
+// [navn, kcal, protein, kulhydrat, fedt] pr. portion — typiske værdier
+const FOODS=[
+["Rugbrød, 1 skive (50 g)",110,3.3,19,1.3],["Franskbrød, 1 skive (30 g)",80,2.6,15,1],["Rundstykke (60 g)",160,5.5,30,1.8],["Grovbolle (70 g)",190,7,30,4.5],
+["Knækbrød, 1 stk (13 g)",45,1.3,8,.3],["Smør, 1 tsk (5 g)",37,0,0,4.1],["Smørbar blanding, 1 tsk (5 g)",35,0,0,3.9],
+["Leverpostej, 1 portion (25 g)",62,3,1.5,5],["Rullepølse, 2 skiver (20 g)",40,3,.4,3],["Spegepølse, 4 skiver (15 g)",70,3,.2,6.3],
+["Hamburgerryg, 2 skiver (20 g)",22,3.6,.4,.7],["Kyllingepålæg, 2 skiver (20 g)",22,4,.4,.5],["Pålægschokolade, 1 plade (8 g)",43,.5,4.8,2.4],
+["Ost 45+, 2 skiver (20 g)",70,5,0,5.4],["Ost 30+, 2 skiver (20 g)",55,6,0,3.4],["Hytteost 4%, 100 g",92,12,2.4,4],["Smøreost, 20 g",55,1.6,.6,5],
+["Makrel i tomat, ½ dåse (60 g)",115,8.5,2.5,8],["Æg, kogt (1 stk)",72,6.3,.4,4.8],["Remoulade, 1 spsk (15 g)",45,.2,2,4],["Ketchup, 1 spsk (15 g)",17,.2,4,0],
+["Smørrebrød m. leverpostej og agurk",220,8,21,12],["Smørrebrød m. æg og rejer",230,13,19,11],["Smørrebrød m. roastbeef og remoulade",260,13,20,14],["Smørrebrød m. fiskefilet og remoulade",330,13,27,19],
+["Skyr naturel, 200 g",126,22,8,.4],["Skyr med frugt, 150 g",105,13,12,.3],["A38 naturel 1,5%, 200 g",92,7,9.6,3],["Letmælk 1,5%, 25 cl",115,8.5,12,3.8],
+["Minimælk 0,4%, 25 cl",88,8.8,12,1],["Sødmælk 3,5%, 25 cl",160,8.5,12,8.8],["Kærnemælk, 25 cl",93,8.5,12,1.3],["Kakaomælk, 25 cl",165,8.5,25,3.8],
+["Havregryn, 50 g",185,6.7,30,3.5],["Havregrød m. letmælk, 1 skål",300,15,42,7.3],["Müsli, 50 g",185,5,32,3.5],["Cornflakes, 30 g",113,2,25,.3],["Øllebrød, 1 skål (250 g)",250,6,45,4],
+["Koldskål, 25 cl",180,8,28,3.5],["Kammerjunkere, 10 stk (25 g)",115,2,17,4.3],
+["Frikadelle, 1 stk (50 g)",125,7.5,3.5,9],["Fiskefrikadelle, 1 stk (60 g)",120,7,7,7],["Medisterpølse, 100 g",270,13,2,23],["Flæskesteg m. svær, 100 g",280,22,0,21],
+["Stegt flæsk, 100 g",500,22,0,45],["Persillesovs, 1 dl",110,3,8,7],["Brun sovs, 1 dl",90,1.5,6,6.5],["Rødkål, 100 g",75,1,15,1],
+["Kartofler, kogte (200 g)",150,3.6,32,.2],["Brune kartofler, 150 g",220,2.7,42,4.5],["Hakkebøf, 125 g stegt",300,30,0,20],
+["Boller i karry, uden ris (300 g)",420,24,15,29],["Biksemad, 1 portion",500,20,40,28],["Lasagne, 1 portion",510,27,42,25],["Spaghetti m. kødsovs, 1 portion",600,30,75,18],
+["Kyllingebryst, stegt (150 g)",240,46,0,5.4],["Laks, bagt (125 g)",260,27,0,16],["Torsk, kogt (150 g)",155,34,0,1.2],["Rejer, 100 g",85,19,0,1],
+["Ris, kogte (150 g)",195,4,43,.4],["Pasta, kogt (150 g)",225,8,45,1.3],
+["Hotdog med det hele",450,14,40,26],["Fransk hotdog",400,12,35,23],["Pommes frites, 150 g",435,5,55,21],["Pizza, ¼ almindelig",330,14,40,12],
+["Wienerbrød / spandauer",380,5,40,22],["Kanelsnegl",400,6,50,19],["Tebirkes",330,7,34,19],["Romkugle",250,3,35,11],["Flødebolle",105,1,17,4],
+["Æbleskiver, 3 stk",210,5,30,8],["Risalamande, 150 g",315,5,27,21],["Kirsebærsauce, 50 g",50,0,12,0],["Rødgrød med fløde, 200 g",220,1.5,35,8],
+["Lakrids, 25 g",90,1,20,.5],["Vingummi, 50 g",170,3,39,.1],["Chips, 50 g",270,3,25,17],["Mælkechokolade, 25 g",135,2,14,8],
+["Æble",95,.5,25,.3],["Banan",105,1.3,27,.4],["Pære",100,.6,27,.2],["Gulerod",30,.7,7,.2],["Agurk, 100 g",12,.6,2,.1],["Tomat",20,1,4,.2],["Jordbær, 100 g",32,.7,7.7,.3],
+["Kaffe, sort",2,.3,0,0],["Kaffe med mælk",30,1.5,2,1.5],["Te",1,0,0,0],["Pilsner, 33 cl",140,1.2,10.5,0],["Rødvin, 12,5 cl",106,.1,3,0],["Hvidvin, 12,5 cl",100,.1,3,0],
+["Sodavand, 33 cl",140,0,35,0],["Appelsinjuice, 25 cl",112,1.7,26,.5]
+].map(([n,k,p,c,f])=>({n,k,p,c,f}));
+const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("da-DK");
+const r1=n=>(Math.round(n*10)/10).toLocaleString("da-DK");
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const shift=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+
+let day=key(new Date());
+let entries=new Map();
+let products=new Map(); // ean -> {ean,n,k,p,c,f,g}
+let water=new Map(); // dato -> ml
+let weights=new Map(); // dato -> kg
+let goal={k:2000,p:120,c:220,f:70};
+let store=null;
+let est=[];
+let sample=null;
+
+// ---------- lokal reserve ----------
+const LS="calorie-tracker-v1";
+const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({e:[...entries.values()],g:goal,pr:[...products.values()],w:Object.fromEntries(water),wt:Object.fromEntries(weights)}))}catch{}};
+const local={
+ add:async e=>{entries.set(e.id,e);lsSave();render()},
+ del:async id=>{entries.delete(id);lsSave();render()},
+ setGoal:async g=>{goal=g;lsSave();render()},
+ saveProd:async p=>{products.set(p.ean,p);lsSave();render()},
+ setWater:async(d,ml)=>{water.set(d,ml);lsSave()},
+ setWeight:async(d,kg)=>{weights.set(d,kg);lsSave();render()},
+ delWeight:async d=>{weights.delete(d);lsSave();render()}
+};
+const S=()=>store||local;
+
+// ---------- visning ----------
+function dayEntries(k){return [...entries.values()].filter(e=>e.date===k).sort((a,b)=>a.t-b.t)}
+function totals(list){return list.reduce((s,e)=>(s.k+=e.k*e.q,s.p+=e.p*e.q,s.c+=e.c*e.q,s.f+=e.f*e.q,s),{k:0,p:0,c:0,f:0})}
+function render(){
+ const today=key(new Date());
+ $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":parse(day).toLocaleDateString("da-DK",{weekday:"short",day:"numeric",month:"short"});
+ $("next").disabled=day>=today;$("today").hidden=day===today;
+ const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
+ $("left").textContent=fmt(Math.abs(left));
+ $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over målet";
+ $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);$("items").textContent=list.length;
+ $("arc").style.strokeDashoffset=326.7*(1-Math.min(1,t.k/goal.k||0));
+ $("arc").setAttribute("stroke",left<0?"#ffc93c":"#fff");
+ $("mac").innerHTML=[["Protein","p"],["Kulhydrat","c"],["Fedt","f"]].map(([l,m])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,goal[m]?t[m]/goal[m]*100:0)}%"></i></div><em>${fmt(t[m])} / ${fmt(goal[m])} g</em></div>`).join("")+`<div class="row"><span>Vand</span><div class="bar"><i style="width:${Math.min(100,(water.get(day)||0)/(gw()*10))}%;background:#9fd3ff"></i></div><em>${r1((water.get(day)||0)/1000)} / ${r1(gw())} l</em></div>`;
+ $("meals").innerHTML=MEALS.map(([m,label])=>{
+  const es=list.filter(e=>e.meal===m),mk=totals(es).k;
+  return `<div class="meal"><div><h3>${label}</h3><span class="k">${fmt(mk)} kcal</span></div>${es.length?`<ul>${es.map(e=>`<li><span class="n">${esc(e.n)}${e.q!==1?` × ${r1(e.q)}`:""}<small>P ${r1(e.p*e.q)} · K ${r1(e.c*e.q)} · F ${r1(e.f*e.q)} g</small></span><span class="k">${fmt(e.k*e.q)}</span><button class="ghost" data-del="${esc(e.id)}" aria-label="Fjern ${esc(e.n)}">×</button></li>`).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
+ renderFoods();renderWeek();renderWater();renderWeight();
+}
+const prodItem=p=>({n:`${p.n} (${fmt(p.g)} g)`,k:p.k*p.g/100,p:p.p*p.g/100,c:p.c*p.g/100,f:p.f*p.g/100,tag:"gemt"});
+function recent(){
+ const seen=new Map();
+ [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8)seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest"})});
+ return [...seen.values()];
+}
+let shown=[],FRIDA=[],fridaState="loading";
+fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>({n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"}));fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
+const norm=s=>s.toLowerCase().normalize("NFC");
+function renderFoods(){
+ const q=norm($("q").value.trim()),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
+ const alts=w=>ALIAS[w]&&ALIAS[w]!==w?[w,ALIAS[w]]:[w];
+ const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
+ const hit=n=>{const k=norm(n);return words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v)))};
+ const score=n=>{const k=norm(n);return (k.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v))).length};
+ const all=[...recent(),...[...products.values()].map(prodItem),...FOODS],names=new Set();
+ shown=all.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return !q||hit(f.n)});
+ if(q)shown.sort((a,b)=>score(b.n)-score(a.n));
+ let more=0;
+ if(q.length>=2){
+  const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);
+  more=Math.max(0,fr.length-80);shown=shown.concat(fr.slice(0,80));
+ }
+ $("flist").innerHTML=shown.length?shown.map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}${f.tag?` · ${esc(f.tag)}`:""}<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join(""):`<p class="empty">Ingen match i databasen.${sample?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller tilføje varen under Egen.</p>`;
+ $("fnote").textContent=more?`Viser de første 80 fra DTU. Skriv flere ord for at indsnævre (${fmt(more)} mere).`:fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes. Viser kun de typiske portioner.":"Søg blandt over 1.400 danske fødevarer. Dine seneste og scannede varer står øverst.";
+ $("online").hidden=!(sample&&q.length>=3);
+ if(onQ!==q){$("onlist").innerHTML="";onQ=null}
+}
+let picked=null,onQ=null;
+function openPick(f,sources){
+ picked=f;$("pick").hidden=false;$("pkn").textContent=f.n;
+ $("pk100").textContent=`Pr. 100 g: ${fmt(f.k)} kcal · protein ${r1(f.p)} g · kulhydrat ${r1(f.c)} g · fedt ${r1(f.f)} g`;
+ $("pkg").value=f.g||100;
+ $("pkq").innerHTML=[25,50,100,150,200,250].map(g=>`<button type="button" data-g="${g}">${g} g</button>`).join("");
+ $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
+ pkTot();$("pick").scrollIntoView({block:"nearest"});$("pkg").focus();
+}
+const pkTot=()=>$("pkt").textContent=picked?fmt(picked.k*(+$("pkg").value||0)/100)+" kcal":"";
+$("pkg").addEventListener("input",pkTot);
+$("pkq").onclick=e=>{const b=e.target.closest("[data-g]");if(b){$("pkg").value=b.dataset.g;pkTot()}};
+$("pkx").onclick=()=>{$("pick").hidden=true;picked=null};
+$("pkadd").onclick=()=>{
+ if(!picked)return;const g=+$("pkg").value||100,f=picked;
+ if(f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g}).catch(()=>{});
+ const ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1);
+ flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
+ $("pick").hidden=true;picked=null;
+};
+let onBusy=false,onRes=[];
+$("ongo").onclick=async()=>{
+ const q=$("q").value.trim();if(!sample||onBusy||q.length<3)return;
+ onBusy=true;$("ongo").textContent="Søger online…";$("onlist").innerHTML="";
+ try{
+  const out=await sample.json(`Find up to 6 grocery products sold in Denmark (Netto, Føtex, Bilka, Rema 1000, Lidl, Coop, Lidl, nemlig.com, Open Food Facts) that match the search "${q.replace(/"/g,"'")}". Prefer exact brand matches.
+Return JSON only: {"products":[{"name":"Danish product name with brand and size","kcal":per 100 g or ml,"protein":g per 100,"carbs":g per 100,"fat":g per 100,"portion":typical portion g,"url":"https://source page"}]}. Use values from the product's own nutrition table; skip products where you cannot find them.`,{webSearch:true});
+  onRes=(Array.isArray(out?.products)?out.products:[]).filter(x=>x&&x.name&&x.kcal!=null).slice(0,6).map(x=>({n:String(x.name).slice(0,100),k:+x.kcal||0,p:+x.protein||0,c:+x.carbs||0,f:+x.fat||0,g:Math.round(+x.portion)||100,url:String(x.url||"")}));
+  onQ=norm(q);
+  $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · online, pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
+ }catch(err){
+  $("onlist").innerHTML=`<p class="empty">${err?.code==="rate_limited"?"For mange søgninger lige nu. Vent et minut.":"Søgningen lykkedes ikke. Prøv igen."}</p>`;
+ }finally{onBusy=false;$("ongo").textContent="Søg efter mærkevarer online"}
+};
+$("onlist").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;const f=onRes[+b.dataset.o];openPick({...f,save:"s-"+norm(f.n).replace(/[^a-z0-9]+/g,"-").slice(0,60)},f.url?[{url:f.url,title:"Kilde"}]:[])};
+function renderWeek(){
+ const days=[...Array(7)].map((_,i)=>shift(key(new Date()),i-6));
+ const tot=days.map(d=>totals(dayEntries(d)).k);
+ const max=Math.max(goal.k*1.25,...tot);
+ const logged=tot.filter(x=>x>0);
+ $("week").innerHTML=days.map((d,i)=>`<button class="c${tot[i]>goal.k?" over":""}${d===day?" sel":""}" data-day="${d}" aria-label="${d}: ${fmt(tot[i])} kcal"><div class="b" style="height:${tot[i]/max*100}%"></div><b>${tot[i]?fmt(tot[i]):"–"}</b><span>${parse(d).toLocaleDateString("da-DK",{weekday:"short"})}</span></button>`).join("")+`<div class="goal" style="bottom:calc(${goal.k/max} * (100% - 44px) + 44px)"><b>Mål ${fmt(goal.k)}</b></div>`;
+ $("wavg").textContent=logged.length?`Gennemsnit ${fmt(logged.reduce((a,b)=>a+b,0)/logged.length)} kcal på de ${logged.length} dag${logged.length>1?"e":""}, du har registreret. Tryk på en dag for at åbne den.`:"De dage, du registrerer, vises her.";
+}
+
+// ---------- handlinger ----------
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const mealName=()=>MEALS.find(m=>m[0]===$("meal").value)[1].toLowerCase();
+function addFood(f,q){
+ const e={id:uid(),date:day,meal:$("meal").value,n:String(f.n).slice(0,120),k:+f.k||0,p:+f.p||0,c:+f.c||0,f:+f.f||0,q:q>0?q:1,t:Date.now()};
+ S().add(e).catch(err=>flash(err?.code==="quota_exceeded"?"Lageret er fuldt. Slet gamle registreringer først.":"Kunne ikke gemme. Prøv igen."));
+ return e;
+}
+let undoFn=null,tt;
+function flash(msg,undo){
+ $("tmsg").textContent=msg;$("undo").hidden=!undo;undoFn=undo;$("toast").hidden=false;
+ clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,5000);
+}
+$("undo").onclick=()=>{undoFn?.();$("toast").hidden=true};
+$("prev").onclick=()=>{day=shift(day,-1);render()};
+$("next").onclick=()=>{day=shift(day,1);render()};
+$("today").onclick=()=>{day=key(new Date());render()};
+$("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render()}};
+$("meals").onclick=e=>{
+ const b=e.target.closest("[data-del]");if(!b)return;
+ const ent=entries.get(b.dataset.del);if(!ent)return;
+ S().del(ent.id);
+ flash(`Fjernede ${ent.n}`,()=>S().add({...ent}));
+};
+$("q").oninput=renderFoods;
+$("flist").onclick=e=>{
+ const b=e.target.closest("[data-f]");if(!b)return;
+ const f=shown[+b.dataset.f],q=+$("qty").value||1;
+ if(f.per100){openPick(f);return}
+ const ent=addFood(f,q);
+ flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
+};
+const tabs=["search","scan","custom","ai"];
+tabs.forEach(t=>$("t-"+t).onclick=()=>tabs.forEach(x=>{$("t-"+x).setAttribute("aria-selected",x===t);$("p-"+x).hidden=x!==t}));
+$("p-custom").onsubmit=e=>{
+ e.preventDefault();
+ const f={n:$("cname").value.trim(),k:+$("ckcal").value,p:+$("cp").value,c:+$("cc").value,f:+$("cf").value};
+ if(!f.n)return;
+ const ent=addFood(f,1);
+ flash(`Tilføjede ${f.n}`,()=>S().del(ent.id));
+ e.target.reset();
+};
+$("gform").onsubmit=e=>{
+ e.preventDefault();
+ const g={k:Math.max(800,+$("gk").value||2000),p:+$("gp").value||0,c:+$("gc").value||0,f:+$("gf").value||0,w:Math.max(.5,+$("gw").value||2),wt:+$("gwt").value||null};
+ S().setGoal(g).then(()=>flash("Mål gemt")).catch(()=>flash("Kunne ikke gemme målet."));
+ goal=g;render();
+};
+$("calc").onsubmit=e=>{
+ e.preventDefault();
+ const w=+$("wkg").value,h=+$("hcm").value,a=+$("age").value;
+ const bmr=10*w+6.25*h-5*a+($("sx").value==="m"?5:-161);
+ const tdee=bmr*+$("act").value,target=Math.round((tdee+ +$("aim").value)/10)*10;
+ const p=Math.round(w*1.6),f=Math.round(target*.28/9),c=Math.max(0,Math.round((target-p*4-f*9)/4));
+ const o=$("calcout");o.hidden=false;
+ o.innerHTML=`Hvileforbrænding ca. <b>${fmt(bmr)}</b> kcal, samlet forbrænding ca. <b>${fmt(tdee)}</b> kcal om dagen.<br>Forslag til mål: <b>${fmt(target)} kcal</b> · protein ${p} g · kulhydrat ${c} g · fedt ${f} g.<br><button class="pri" id="usecalc" style="margin-top:10px">Brug dette mål</button>`;
+ $("usecalc").onclick=()=>{$("gk").value=target;$("gp").value=p;$("gc").value=c;$("gf").value=f;$("gform").requestSubmit()};
+};
+
+// ---------- stregkode ----------
+const ZX="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+let zxP=null;
+const loadZX=()=>zxP||(zxP=new Promise((ok,no)=>{const s=document.createElement("script");s.src=ZX;s.onload=()=>ok(window.ZXing);s.onerror=()=>{zxP=null;no()};document.head.append(s)}));
+const validEAN=c=>{if(!/^\d{8}$|^\d{12,14}$/.test(c))return false;const d=[...c].map(Number),chk=d.pop();const s=d.reverse().reduce((a,x,i)=>a+x*(i%2?1:3),0);return (10-s%10)%10===chk};
+function shrink(file,max){
+ return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv)};img.onerror=()=>{URL.revokeObjectURL(u);no()};img.src=u});
+}
+async function decode(file){
+ if("BarcodeDetector" in window){
+  try{const bd=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});const r=await bd.detect(await createImageBitmap(file));if(r[0])return r[0].rawValue}catch{}
+ }
+ const Z=await loadZX();
+ const hints=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]],[Z.DecodeHintType.TRY_HARDER,true]]);
+ const reader=new Z.BrowserMultiFormatReader(hints);
+ for(const size of[1400,900,2000]){
+  try{const cv=await shrink(file,size);const img=new Image();img.src=cv.toDataURL("image/jpeg",.92);await img.decode();const r=await reader.decodeFromImageElement(img);if(r)return r.getText()}catch{}
+ }
+ return null;
+}
+const stat=t=>$("bcstat").textContent=t;
+// ---------- live-scan (kun uden for Claude, hvor kameraet er tilladt) ----------
+let camTimer=null,camOn=false;
+if(!window.claude&&navigator.mediaDevices?.getUserMedia&&window.isSecureContext)$("live").hidden=false;
+function camStop(){camOn=false;clearTimeout(camTimer);const v=$("vid");v.srcObject?.getTracks?.().forEach(t=>t.stop());v.srcObject=null;$("cam").hidden=true}
+$("camx").onclick=camStop;
+$("live").onclick=async()=>{
+ $("cam").hidden=false;$("camst").textContent="Starter kameraet…";
+ try{
+  const v=$("vid");
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+  v.srcObject=stream;await v.play();camOn=true;
+  $("camst").textContent="Hold stregkoden inden for rammen";
+  let det=null;
+  if("BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]})}catch{}}
+  let Z=null,mr=null;
+  if(!det){Z=await loadZX();mr=new Z.MultiFormatReader();mr.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]],[Z.DecodeHintType.TRY_HARDER,true]]))}
+  const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+  let last="",same=0;
+  const tick=async()=>{
+   if(!camOn)return;
+   let code=null;
+   try{
+    const W=v.videoWidth,H=v.videoHeight;
+    if(W&&H){
+     if(det){const r=await det.detect(v);code=r[0]?.rawValue||null}
+     else{
+      // midterste bånd af billedet, hvor rammen er
+      const sw=W,sh=Math.round(H*.5),sy=Math.round((H-sh)/2),sc=Math.min(1,1000/sw);
+      cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);cx.drawImage(v,0,sy,sw,sh,0,0,cv.width,cv.height);
+      try{code=mr.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch{}
+      if(!code){cv.width=Math.round(W*Math.min(1,1000/W));cv.height=Math.round(H*cv.width/W);cx.drawImage(v,0,0,cv.width,cv.height);try{code=mr.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch{}}
+     }
+    }
+   }catch{}
+   if(code&&validEAN(code)){
+    // kræv to ens aflæsninger i træk for at undgå fejllæsning
+    same=code===last?same+1:1;last=code;
+    if(same>=2){try{navigator.vibrate?.(80)}catch{}camStop();$("ean").value=code;lookup(code);return}
+   }
+   camTimer=setTimeout(tick,120);
+  };
+  tick();
+ }catch(err){
+  camStop();
+  stat(err?.name==="NotAllowedError"?"Kameraet blev ikke tilladt. Giv Safari adgang til kameraet under Indstillinger, eller brug foto-scan herunder.":"Kameraet kunne ikke startes. Brug foto-scan herunder.");
+ }
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("cam").hidden)camStop()});
+
+// ---------- Open Food Facts (virker uden for Claude) ----------
+async function offLookup(code){
+ const forms=[code];if(code.length===12)forms.unshift("0"+code);if(code.length===13&&code[0]==="0")forms.push(code.slice(1));
+ for(const c of forms){
+  try{
+   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+   const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=product_name,product_name_da,brands,quantity,nutriments,serving_quantity`,{signal:ac.signal});
+   clearTimeout(t);if(!r.ok)continue;
+   const j=await r.json();const pr=j?.product;if(!(j?.status===1&&pr))continue;
+   const nu=pr.nutriments||{},n=[pr.brands?.split(",")[0],pr.product_name_da||pr.product_name,pr.quantity].filter(Boolean).join(" ").trim();
+   let k=nu["energy-kcal_100g"];if(k==null&&nu["energy-kj_100g"]!=null)k=nu["energy-kj_100g"]/4.184;
+   return {n:String(n||"").slice(0,100),k:k!=null?Math.round(+k*10)/10:null,p:nu.proteins_100g,c:nu.carbohydrates_100g,f:nu.fat_100g,g:Math.round(+pr.serving_quantity)||100,url:`https://world.openfoodfacts.org/product/${c}`};
+  }catch{}
+ }
+ return null;
+}
+
+$("bcfile").onchange=async()=>{
+ const file=$("bcfile").files?.[0];if(!file)return;
+ $("prod").hidden=true;stat("Læser stregkoden…");
+ let code=null;
+ try{code=await decode(file)}catch{}
+ if(!code&&sample){
+  try{
+   stat("Kunne ikke aflæse stregerne. Prøver at læse tallene under stregkoden…");
+   const out=await sample.json(`Read the barcode number (EAN/UPC digits printed under the bars) in this photo. Return JSON only: {"ean":"digits or empty string"}.`,{images:[file]});
+   const c=String(out?.ean||"").replace(/\D/g,"");if(validEAN(c))code=c;
+  }catch{}
+ }
+ $("bcfile").value="";
+ if(!code){stat("Stregkoden kunne ikke læses. Tag et skarpere billede tæt på, med god belysning, eller indtast tallene.");return}
+ $("ean").value=code;lookup(code);
+};
+$("eango").onclick=()=>{const c=$("ean").value.replace(/\D/g,"");if(!c){$("ean").focus();return}lookup(c)};
+$("ean").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("eango").click()}};
+let cur=null;
+function showProd(p,title,sources){
+ cur=p;
+ $("ptitle").textContent=title;$("pean").textContent="Stregkode "+p.ean;
+ $("pn").value=p.n||"";$("pk").value=p.k??"";$("pp").value=p.p??"";$("pc").value=p.c??"";$("pf").value=p.f??"";$("pg").value=p.g||100;
+ $("psrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||s)).slice(0,4).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||s.url||s)}</a>`).join("");
+ $("prod").hidden=false;$("phstat").textContent="";ptotal();
+}
+async function fillFrom(promise,label){
+ $("phstat").textContent=label;
+ try{
+  const out=await promise;
+  if(out&&out.kcal!=null&&+out.kcal>=0){
+   if(out.name&&!$("pn").value.trim())$("pn").value=String(out.name).slice(0,100);
+   $("pk").value=r1n(out.kcal);$("pp").value=r1n(out.protein);$("pc").value=r1n(out.carbs);$("pf").value=r1n(out.fat);
+   if(+out.portion>0&&$("pg").value==="100")$("pg").value=Math.round(+out.portion);
+   ptotal();$("phstat").textContent="Udfyldt. Tjek tallene mod pakken, før du gemmer.";
+   if(Array.isArray(out.sources))$("psrc").innerHTML=out.sources.filter(s=>/^https:\/\//.test(s?.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
+  }else $("phstat").textContent=out?.reason?String(out.reason).slice(0,160):"Kunne ikke finde tallene. Udfyld dem selv.";
+ }catch(err){$("phstat").textContent=err?.code==="rate_limited"?"For mange forespørgsler lige nu. Vent et minut.":"Det lykkedes ikke. Prøv igen, eller udfyld tallene selv."}
+}
+const r1n=v=>v==null||isNaN(+v)?"":Math.round(+v*10)/10;
+$("plab").onchange=()=>{
+ const f=$("plab").files?.[0];if(!f||!sample)return;
+ fillFrom(sample.json(`This photo shows a food package. Read the nutrition declaration (Næringsdeklaration / Nutrition facts) and return the values PER 100 g or 100 ml (convert from per serving only if no per-100 column exists, using the stated serving size). Also read the product name if visible.
+Return JSON only: {"name":"product name or empty","kcal":number or null,"protein":number or null,"carbs":number or null,"fat":number or null,"reason":"short Danish explanation if the table cannot be read"}. kcal is the kcal figure, not kJ.`,{images:[f]}),"Læser næringsdeklarationen…").finally(()=>$("plab").value="");
+};
+$("pname").onclick=()=>{
+ const n=$("pn").value.trim();if(!sample)return;if(!n){$("pn").focus();$("phstat").textContent="Skriv varens navn først.";return}
+ fillFrom(sample.json(`Find the nutrition values for the grocery product "${n.replace(/"/g,"'")}"${cur?.ean?` (barcode ${cur.ean})`:""}. Use the product's own nutrition table from the maker, a shop, or Open Food Facts.
+Return JSON only: {"name":"exact product name","kcal":per 100 g or ml or null,"protein":g or null,"carbs":g or null,"fat":g or null,"portion":typical portion g or null,"sources":[{"title":"...","url":"https://..."}],"reason":"short Danish explanation if not found"}. Never use values from a different product.`,{webSearch:true}),"Søger efter værdier…");
+};
+const ptotal=()=>$("ptotal").textContent=fmt((+$("pk").value||0)*(+$("pg").value||0)/100)+" kcal";
+["pk","pg"].forEach(i=>$(i).addEventListener("input",ptotal));
+let looking=false;
+async function lookup(code){
+ if(looking)return;
+ if(!validEAN(code)){stat("Det ligner ikke en gyldig stregkode. Tjek tallene.");return}
+ const mine=products.get(code);
+ if(mine){stat("Fundet blandt dine gemte varer.");showProd(mine,mine.n);return}
+ if(!window.claude){
+  looking=true;$("eango").disabled=true;stat("Slår varen op i Open Food Facts…");
+  const o=await offLookup(code);looking=false;$("eango").disabled=false;
+  if(o&&o.n&&o.k!=null){stat("Fundet i Open Food Facts. Tjek værdierne mod pakken.");showProd({ean:code,n:o.n,k:o.k,p:+o.p||0,c:+o.c||0,f:+o.f||0,g:o.g},"Fundet vare",[{url:o.url,title:"Open Food Facts"}]);return}
+  if(o&&o.n){stat("Fundet, men uden næringsindhold. Udfyld tallene fra pakken.");showProd({ean:code,n:o.n,g:o.g},"Fundet vare",[{url:o.url,title:"Open Food Facts"}]);return}
+ }
+ if(!sample){stat("Varen er ny. Udfyld næringsindholdet fra pakken, så husker appen den næste gang.");showProd({ean:code,g:100},"Ny vare");return}
+ looking=true;$("eango").disabled=true;stat("Slår varen op…");
+ try{
+  const forms=[code];
+  if(code.length===12)forms.push("0"+code);
+  if(code.length===13&&code[0]==="0")forms.push(code.slice(1));
+  const out=await sample.json(`Identify the grocery product with barcode ${forms.join(" (also written ")}${forms.length>1?")":""}. ${code.length===12||code[0]==="0"?"This is a UPC code, so the product may be American or imported; it can still be sold in Denmark. ":"Codes starting with 57 are Danish. "}
+Search for the barcode number itself, e.g. Open Food Facts (world.openfoodfacts.org/product/${forms.at(-1)} and /product/${forms[0]}), UPC/EAN lookup sites, and shops (Netto, Føtex, Bilka, Rema 1000, Lidl, Coop, nemlig.com, Amazon). Then, if needed, search the product name to find its nutrition table.
+Return JSON only:
+{"name":"product name incl. brand and size, or empty string if the barcode cannot be identified","kcal":number per 100 g or 100 ml or null,"protein":g per 100 or null,"carbs":g per 100 or null,"fat":g per 100 or null,"portion":typical portion in grams or ml or null,"sources":[{"title":"...","url":"https://..."}]}
+Only name a product if a source ties it to this barcode. Only give nutrition values found for that product, never for a different one.`,{webSearch:true});
+  const nm=String(out?.name||"").trim().slice(0,100);
+  if(nm&&out.kcal==null){
+   stat("Fandt varen, men ikke næringsindholdet. Fotografér næringsdeklarationen, eller tryk på Find værdier ud fra navnet.");
+   showProd({ean:code,n:nm,g:100},"Fundet vare",Array.isArray(out.sources)?out.sources:[]);
+  }else if(nm){
+   stat("Fundet. Tjek værdierne mod pakken, og ret dem hvis nødvendigt.");
+   showProd({ean:code,n:nm,k:+out.kcal||0,p:+out.protein||0,c:+out.carbs||0,f:+out.fat||0,g:Math.round(+out.portion)||100},"Fundet vare",Array.isArray(out.sources)?out.sources:[]);
+  }else{
+   stat("Varen blev ikke fundet. Udfyld næringsindholdet fra pakken, så husker appen den næste gang.");
+   showProd({ean:code,g:100},"Ny vare");
+  }
+ }catch(err){
+  stat(err?.code==="rate_limited"?"For mange opslag lige nu. Vent et minut, eller udfyld værdierne selv.":"Opslaget lykkedes ikke. Udfyld værdierne fra pakken.");
+  showProd({ean:code,g:100},"Ny vare");
+ }finally{looking=false;$("eango").disabled=false}
+}
+$("prod").onsubmit=e=>{
+ e.preventDefault();if(!cur)return;
+ const p={ean:cur.ean,n:$("pn").value.trim(),k:+$("pk").value||0,p:+$("pp").value||0,c:+$("pc").value||0,f:+$("pf").value||0,g:+$("pg").value||100};
+ if(!p.n)return;
+ S().saveProd(p).catch(()=>{});
+ const ent=addFood(prodItem(p),1);
+ flash(`Tilføjede ${p.n} til ${mealName()}`,()=>S().del(ent.id));
+ $("prod").hidden=true;$("ean").value="";stat("Gemt. Varen findes nu også under Fødevarer.");cur=null;
+};
+
+// ---------- vand ----------
+const gw=()=>+goal.w||2;
+const pendingW=new Map();
+function addWater(ml){
+ const d=day,v=Math.max(0,(water.get(d)||0)+ml);
+ water.set(d,v);render();
+ clearTimeout(pendingW.get(d));
+ pendingW.set(d,setTimeout(()=>{pendingW.delete(d);S().setWater(d,water.get(d)||0).catch(()=>flash("Kunne ikke gemme vand. Prøv igen."))},700));
+}
+function renderWater(){
+ const ml=water.get(day)||0,n=Math.max(8,Math.ceil(gw()*4));
+ $("wl").textContent=r1(ml/1000);$("wgoal").textContent=`af ${r1(gw())} liter`;
+ $("wday").textContent=ml>=gw()*1000?"Dagens mål er nået":`${Math.ceil((gw()*1000-ml)/250)} glas tilbage`;
+ $("glasses").style.gridTemplateColumns=`repeat(${Math.min(n,12)},minmax(0,1fr))`;
+ $("glasses").innerHTML=[...Array(n)].map((_,i)=>{const fill=Math.max(0,Math.min(1,(ml-i*250)/250));return `<button data-g="${i}" aria-label="Glas ${i+1}${fill>=1?", drukket":""}"><i style="height:${fill*100}%"></i></button>`}).join("");
+}
+$("w25").onclick=()=>addWater(250);$("w50").onclick=()=>addWater(500);$("wm").onclick=()=>addWater(-250);
+$("glasses").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const i=+b.dataset.g,ml=water.get(day)||0;addWater(((ml>=(i+1)*250)?i*250:(i+1)*250)-ml)};
+
+// ---------- vægt ----------
+let wtTouched=false;
+$("wtdate").addEventListener("input",()=>wtTouched=true);
+$("wtform").onsubmit=e=>{
+ e.preventDefault();
+ const kg=Math.round(+$("wtkg").value*10)/10,d=$("wtdate").value||day;
+ if(!(kg>=30&&kg<=300))return;
+ const prev=weights.get(d);
+ S().setWeight(d,kg).catch(()=>flash("Kunne ikke gemme vægten."));
+ flash(`Gemte ${r1(kg)} kg`,()=>prev!=null?S().setWeight(d,prev):S().delWeight(d));
+ $("wtkg").value="";
+};
+$("wlist").onclick=e=>{const b=e.target.closest("[data-wd]");if(!b)return;const d=b.dataset.wd,kg=weights.get(d);S().delWeight(d);flash(`Slettede ${r1(kg)} kg`,()=>S().setWeight(d,kg))};
+const sgn=n=>(n>0?"+":n<0?"−":"±")+r1(Math.abs(n));
+function renderWeight(){
+ if(!wtTouched)$("wtdate").value=day;
+ $("wtdate").max=key(new Date());
+ const pts=[...weights.entries()].filter(([,k])=>k>0).sort((a,b)=>a[0]<b[0]?-1:1);
+ const last=pts.at(-1);
+ $("wnow").textContent=last?r1(last[1])+" kg":"–";
+ $("wchg").textContent=pts.length>1?sgn(last[1]-pts[0][1])+" kg":"–";
+ const cut=shift(key(new Date()),-30),p30=pts.filter(([d])=>d>=cut);
+ $("w30").textContent=p30.length>1?sgn(p30.at(-1)[1]-p30[0][1])+" kg":"–";
+ $("wtrend").textContent=goal.wt&&last?(Math.abs(last[1]-goal.wt)<.05?"Du har nået din målvægt":`${r1(Math.abs(last[1]-goal.wt))} kg til målvægt ${r1(goal.wt)} kg`):"";
+ $("wlist").innerHTML=pts.slice().reverse().slice(0,60).map(([d,k])=>`<li><span>${parse(d).toLocaleDateString("da-DK",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span><span><b>${r1(k)} kg</b> <button class="ghost" data-wd="${d}" aria-label="Slet vægt ${d}">×</button></span></li>`).join("")||`<li class="empty" style="border:0">Ingen vægt registreret endnu.</li>`;
+ drawWeight(pts);
+}
+function drawWeight(pts){
+ const svg=$("wchart"),W=svg.clientWidth||600,H=200,pad={l:40,r:12,t:12,b:26};
+ pts=pts.slice(-90);
+ if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".55" font-size="14">Registrér mindst to vægte for at se kurven</text>`;return}
+ const t=pts.map(([d])=>parse(d).getTime()),v=pts.map(p=>p[1]);
+ if(goal.wt)v.push(goal.wt);
+ let lo=Math.floor(Math.min(...v)-1),hi=Math.ceil(Math.max(...v)+1);
+ const x=ms=>pad.l+(ms-t[0])/((t.at(-1)-t[0])||1)*(W-pad.l-pad.r),y=k=>pad.t+(hi-k)/(hi-lo)*(H-pad.t-pad.b);
+ const step=Math.max(1,Math.ceil((hi-lo)/4));
+ let g="";for(let k=Math.ceil(lo);k<=hi;k+=step)g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" opacity=".1"/><text x="${pad.l-6}" y="${y(k)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${k}</text>`;
+ const line=pts.map(([d,k],i)=>`${i?"L":"M"}${x(t[i]).toFixed(1)},${y(k).toFixed(1)}`).join("");
+ const lab=i=>parse(pts[i][0]).toLocaleDateString("da-DK",{day:"numeric",month:"short"});
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ svg.innerHTML=g+(goal.wt?`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(goal.wt)}" y2="${y(goal.wt)}" stroke="var(--tom)" stroke-dasharray="5 5"/><text x="${W-pad.r}" y="${y(goal.wt)-6}" text-anchor="end" font-size="12" fill="var(--tomd)">Mål ${r1(goal.wt)}</text>`:"")+
+  `<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`+
+  pts.map(([d,k],i)=>`<circle cx="${x(t[i])}" cy="${y(k)}" r="${pts.length>40?2:4}" fill="var(--tom)"/>`).join("")+
+  `<text x="${pad.l}" y="${H-6}" font-size="12" fill="currentColor" opacity=".6">${lab(0)}</text><text x="${W-pad.r}" y="${H-6}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${lab(pts.length-1)}</text>`;
+}
+const wro=new ResizeObserver(()=>drawWeight([...weights.entries()].filter(([,k])=>k>0).sort((a,b)=>a[0]<b[0]?-1:1)));
+wro.observe($("wchart"));
+
+// ---------- skøn med Claude ----------
+(async()=>{
+ sample=await window.claude?.use?.("sample").catch(()=>null);
+ if(!sample)return;
+ renderFoods();
+ $("t-ai").hidden=false;$("phelp").hidden=false;
+ try{if((await sample.limits())?.images){$("photowrap").hidden=false;$("plabwrap").hidden=false}}catch{}
+ let busy=false;
+ $("aigo").onclick=async()=>{
+  if(busy)return;
+  const text=$("aitext").value.trim(),file=$("photo").files?.[0];
+  if(!text&&!file){$("aitext").focus();return}
+  busy=true;$("aigo").textContent="Skønner…";$("est").innerHTML="";$("addall").hidden=true;
+  try{
+   const prompt=`Du skønner næringsindhold til en dansk madlog. ${file?"Se på det vedhæftede billede af måltidet. ":""}${text?`Personen skriver, at de har spist: """${text}"""`:""}
+Del det op i separate fødevarer med realistiske danske portionsstørrelser, og brug danske navne. Returnér kun JSON: {"items":[{"n":"fødevare med portion","k":kcal,"p":protein_g,"c":kulhydrat_g,"f":fedt_g}]}. Kun tal, afrundet. Hvis der ikke er beskrevet mad, returnér {"items":[]}.`;
+   const out=await sample.json(prompt,file?{images:[file]}:{});
+   est=(Array.isArray(out?.items)?out.items:[]).filter(x=>x&&x.n).slice(0,20).map(x=>({n:String(x.n),k:+x.k||0,p:+x.p||0,c:+x.c||0,f:+x.f||0}));
+   if(!est.length){$("est").innerHTML=`<p class="empty">Kunne ikke finde noget mad i det. Prøv at beskrive det anderledes.</p>`}
+   else{
+    const t=totals(est.map(x=>({...x,q:1})));
+    $("est").innerHTML=est.map(x=>`<div><span>${esc(x.n)}</span><b>${fmt(x.k)}</b></div>`).join("")+`<div><b>I alt</b><b>${fmt(t.k)} kcal</b></div>`;
+    $("addall").hidden=false;
+   }
+  }catch(err){
+   $("est").innerHTML=`<p class="empty">${err?.code==="rate_limited"?"For mange forespørgsler lige nu. Vent et minut og prøv igen.":err?.code==="not_granted"?"Skøn er ikke tilgængelige her.":"Skønnet kom ikke igennem. Prøv igen."}</p>`;
+  }finally{busy=false;$("aigo").textContent="Skøn kalorier"}
+ };
+ $("addall").onclick=()=>{
+  const ids=est.map(x=>addFood(x,1).id);
+  flash(`Tilføjede ${ids.length} ${ids.length>1?"varer":"vare"}`,()=>ids.forEach(id=>S().del(id)));
+  est=[];$("est").innerHTML="";$("addall").hidden=true;$("aitext").value="";$("photo").value="";
+ };
+})();
+
+// ---------- lagring ----------
+const saved=lsLoad();
+(saved.e||[]).forEach(e=>entries.set(e.id,e));
+(saved.pr||[]).forEach(p=>products.set(p.ean,p));
+Object.entries(saved.w||{}).forEach(([d,ml])=>water.set(d,ml));
+Object.entries(saved.wt||{}).forEach(([d,kg])=>weights.set(d,kg));
+if(saved.g)goal=saved.g;
+const fillGoal=()=>{$("gk").value=goal.k;$("gp").value=goal.p;$("gc").value=goal.c;$("gf").value=goal.f;$("gw").value=gw();$("gwt").value=goal.wt||""};
+fillGoal();render();
+
+(async()=>{
+ const [db,user]=await Promise.all([window.claude?.use?.("db").catch(()=>null),window.claude?.use?.("user").catch(()=>null)]);
+ const id=db&&user?await user.id().catch(()=>null):null;
+ if(!db||!id){$("sync").textContent="Gemmes kun i denne browser.";return}
+ const prof=db.doc(`data/users/${id}/profile`);
+ const food=prof.collection("food"),prods=prof.collection("products"),wat=prof.collection("water"),wgt=prof.collection("weight");
+ let timer=setTimeout(()=>$("sync").textContent="Kan ikke nå din gemte log endnu. Viser det, der ligger på denne enhed.",10000);
+ store={
+  add:async e=>{entries.set(e.id,e);render();await food.doc(e.id).set(e)},
+  del:async id=>{entries.delete(id);render();await food.doc(id).delete()},
+  setGoal:async g=>{goal=g;render();await prof.set({goal:g})},
+  saveProd:async p=>{products.set(p.ean,p);render();await prods.doc(p.ean).set(p)},
+  setWater:async(d,ml)=>{water.set(d,ml);await wat.doc(d).set({date:d,ml})},
+  setWeight:async(d,kg)=>{weights.set(d,kg);render();await wgt.doc(d).set({date:d,kg})},
+  delWeight:async d=>{weights.delete(d);render();await wgt.doc(d).delete()}
+ };
+ prof.onSnapshot(s=>{const g=s.exists&&s.data().goal;if(g&&g.k){goal={...g};fillGoal();render()}},()=>{});
+ wat.onSnapshot(s=>{if(pendingW.size)return;water=new Map(s.docs.map(d=>[d.id,+d.data().ml||0]));lsSave();render()},()=>{});
+ wgt.onSnapshot(s=>{weights=new Map(s.docs.map(d=>[d.id,+d.data().kg]));lsSave();render()},()=>{});
+ prods.onSnapshot(s=>{products=new Map(s.docs.map(d=>[d.id,{...d.data(),ean:d.id}]));lsSave();render()},()=>{});
+ food.onSnapshot(s=>{
+  entries=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));
+  lsSave();render();
+  if(!s.metadata.fromCache){clearTimeout(timer);$("sync").textContent="Gemt på din konto. Kun synlig for dig."}
+ },()=>{clearTimeout(timer);$("sync").textContent="Din gemte log er ikke tilgængelig lige nu.";store=null});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
