@@ -44,22 +44,20 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .top small{display:block;color:var(--mute);font-size:13px}
 .round{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--card);font-size:22px;color:var(--acc)}
 #today{min-height:32px;padding:0 12px;border-radius:16px;font-size:14px;background:var(--card);color:var(--acc)}
-/* dashboard-widgets */
-:root{--kt:light-dark(#ffe4e2,#3a1215);--kring:light-dark(#fbd3d0,#3a1413);--mp:#7d7aff;--mc:light-dark(#f5b800,#ffd60a);--mf:#ff375f;--mw:light-dark(#28a745,#30d158)}
-.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dash .w{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:6px;align-content:start;text-align:start;min-height:0;font-weight:inherit}
-.dash .wk{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px;background:linear-gradient(150deg,var(--kt),var(--card) 70%)}
-.dash .wk svg{width:100%;transform:rotate(-90deg)}
-.dash h4{margin:0;font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:7px}
-.dash h4 i{width:8px;height:8px;border-radius:50%;flex:none}
-.dash .v{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.01em}.dash .v small{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:0}
-.dash .wk .v{font-size:46px}
-.dash .wsub{margin:2px 0 0;font-size:14px;color:var(--mute)}.dash .wsub b{color:var(--ink)}
-.dash .mb{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin-top:8px}.dash .mb i{display:block;height:100%;border-radius:4px;transition:width .5s}
-.dash .msub{font-size:12px;color:var(--mute);margin-top:2px}
-.dash .wwt{color:var(--ink);align-items:stretch;justify-content:stretch;cursor:pointer}
-.dash .spark{width:100%;height:40px;margin-top:4px;display:block}
-@media(max-width:340px){.dash .wk{grid-template-columns:minmax(0,1fr) 84px}.dash .wk .v{font-size:38px}}
+/* dashboard: ringe */
+:root{--kring:light-dark(#fbd3d0,#3a1413);--pring:light-dark(#e0dfff,#24234a);--cring:light-dark(#fbefb5,#3b3510);--mp:#7d7aff;--mc:light-dark(#f2b600,#ffd60a)}
+.rings{border-radius:22px;padding:20px 18px 16px}
+.rwrap{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:20px;align-items:center}
+.rwrap svg{width:100%;transform:rotate(-90deg);display:block}
+.rwrap svg circle[id]{transition:stroke-dashoffset .6s ease}
+.leg{display:grid;gap:14px}
+.leg div{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:10px}
+.leg i{width:10px;height:10px;border-radius:50%;margin-top:8px}
+.leg b{font-size:22px;line-height:1.15;font-weight:700}.leg b small{font-size:15px;color:var(--mute);font-weight:600}
+.leg div>span{grid-column:2;color:var(--mute);font-size:13px}
+.rfoot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:.5px solid var(--line);font-size:14px;color:var(--mute);flex-wrap:wrap}
+.rfoot b{color:var(--ink)}
+@media(max-width:360px){.rwrap{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px}.leg b{font-size:19px}}
 /* ring card */
 .sum{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
 .ring{position:relative;aspect-ratio:1;width:100%}
@@ -229,13 +227,20 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <section class="screen" id="s-today">
  <div class="top"><button class="round" id="prev" aria-label="Forrige dag">‹</button><div><h2 id="dlabel">I dag</h2><small>Kalorietæller</small></div><button class="round" id="next" aria-label="Næste dag">›</button></div>
  <div style="text-align:center;margin-top:-6px"><button id="today">Gå til i dag</button></div>
- <div class="dash">
-  <div class="w wk">
-   <div><h4><i style="background:var(--acc)"></i>Kalorier</h4><div class="v num" id="left">2.000</div><p class="wsub"><span id="leftlbl">kcal tilbage</span> · <b class="num" id="eaten">0</b> af <span class="num" id="goalv">2.000</span> spist</p></div>
-   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" style="stroke:var(--kring)" stroke-width="16"/><circle id="arc" cx="60" cy="60" r="50" fill="none" style="stroke:var(--acc);transition:stroke-dashoffset .5s" stroke-width="16" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg>
+ <div class="card rings">
+  <div class="rwrap">
+   <svg viewBox="0 0 120 120" role="img" aria-label="Ringe for kalorier, protein og kulhydrat">
+    <circle cx="60" cy="60" r="53" fill="none" style="stroke:var(--kring)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="53" fill="none" style="stroke:var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="333" stroke-dashoffset="333"/>
+    <circle cx="60" cy="60" r="39" fill="none" style="stroke:var(--pring)" stroke-width="12"/><circle id="arcp" cx="60" cy="60" r="39" fill="none" style="stroke:var(--mp)" stroke-width="12" stroke-linecap="round" stroke-dasharray="245" stroke-dashoffset="245"/>
+    <circle cx="60" cy="60" r="25" fill="none" style="stroke:var(--cring)" stroke-width="12"/><circle id="arcc" cx="60" cy="60" r="25" fill="none" style="stroke:var(--mc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1"/>
+   </svg>
+   <div class="leg">
+    <div><i style="background:var(--acc)"></i><b class="num"><span id="eaten">0</span><small> / <span id="goalv">2.000</span></small></b><span>kcal spist</span></div>
+    <div><i style="background:var(--mp)"></i><b class="num"><span id="rp">0</span><small> / <span id="rpg">120</span> g</small></b><span>protein</span></div>
+    <div><i style="background:var(--mc)"></i><b class="num"><span id="rc">0</span><small> / <span id="rcg">220</span> g</small></b><span>kulhydrat</span></div>
+   </div>
   </div>
-  <div class="w" id="wp"></div><div class="w" id="wc"></div><div class="w" id="wf"></div>
-  <button class="w wwt" id="wwt" type="button" aria-label="Vægt, gå til vægtloggen"></button>
+  <div class="rfoot"><span><b class="num" id="left">2.000</b> <span id="leftlbl">kcal tilbage</span></span><span><b class="num" id="rf">0</b> / <span class="num" id="rfg">70</span> g fedt</span><span><b class="num" id="items">0</b> varer</span></div>
  </div>
  <p class="status" id="sync" style="margin:-4px 0 0">Henter din log…</p>
  <div id="meals" style="display:grid;gap:12px"></div>
@@ -664,13 +669,13 @@ function render(){
  $("next").disabled=day>=today;$("today").hidden=day===today;
  const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
  $("left").textContent=fmt(Math.abs(left));
- $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over målet";
- $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
- $("arc").style.strokeDashoffset=314.2*(1-Math.min(1,t.k/goal.k||0));
+ $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over";
+ $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);$("items").textContent=list.length;
+ const frac=(v,g)=>Math.min(1,g?v/g:0);
+ $("arc").style.strokeDashoffset=333*(1-frac(t.k,goal.k));
+ $("arcp").style.strokeDashoffset=245*(1-frac(t.p,+goal.p));$("arcc").style.strokeDashoffset=157.1*(1-frac(t.c,+goal.c));
+ $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("arc").style.stroke=left<0?"var(--sun)":"var(--acc)";
- [["wp","Protein","p","--mp"],["wc","Kulhydrat","c","--mc"],["wf","Fedt","f","--mf"]].forEach(([id,l,m,col])=>{const g=+goal[m]||0,v=t[m],d=g-v;
-  $(id).innerHTML=`<h4><i style="background:var(${col})"></i>${l}</h4><div class="v num">${fmt(v)}<small> / ${fmt(g)} g</small></div><div class="mb"><i style="width:${g?Math.min(100,v/g*100):0}%;background:var(${col})"></i></div><div class="msub">${!g?"Intet mål":d>=0?`${fmt(d)} g tilbage`:`${fmt(-d)} g over`}</div>`});
- renderDashWeight();
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   return `<div class="meal"><div class="mh"><h3>${label}</h3><span class="k">${fmt(mk)} kcal</span><button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">+</button></div>${es.length?`<ul>${es.map(e=>`<li><span class="n">${esc(e.n)}${e.q!==1?` × ${r1(e.q)}`:""}<small>P ${r1(e.p*e.q)} · K ${r1(e.c*e.q)} · F ${r1(e.f*e.q)} g</small></span><span class="k">${fmt(e.k*e.q)}</span><button data-del="${esc(e.id)}" aria-label="Fjern ${esc(e.n)}">×</button></li>`).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
@@ -1103,14 +1108,6 @@ $("wtform").onsubmit=e=>{
 };
 $("wlist").onclick=e=>{const b=e.target.closest("[data-wd]");if(!b)return;const d=b.dataset.wd,kg=weights.get(d);S().delWeight(d);flash(`Slettede ${r1(kg)} kg`,()=>S().setWeight(d,kg))};
 const sgn=n=>(n>0?"+":n<0?"−":"±")+r1(Math.abs(n));
-function renderDashWeight(){
- const pts=[...weights.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(-14),last=pts.length?pts[pts.length-1][1]:null;
- let spark="";
- if(pts.length>1){const v=pts.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),rg=hi-lo||1;
-  spark=`<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(4+(hi-y)/rg*32).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(--mw)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
- $("wwt").innerHTML=`<h4><i style="background:var(--mw)"></i>Vægt</h4>${last!=null?`<div class="v num">${r1(last)}<small> kg</small></div>${spark||`<div class="msub">Log flere dage for at se kurven</div>`}`:`<div class="v">–</div><div class="msub">Tryk for at logge din vægt</div>`}`;
-}
-$("wwt").onclick=()=>go("weight");
 function renderWeight(){
  if(!wtTouched)$("wtdate").value=day;
  $("wtdate").max=key(new Date());
