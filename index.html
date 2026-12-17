@@ -834,9 +834,10 @@ function render(){
  renderFoods();renderWeek();renderWeight();
 }
 const prodItem=p=>({n:`${p.n} (${fmt(p.g)} g)`,k:p.k*p.g/100,p:p.p*p.g/100,c:p.c*p.g/100,f:p.f*p.g/100,tag:"gemt"});
+const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
- [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8)seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest"})});
+ [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(g?{g,ge:b?.ge}:{})})}});
  return [...seen.values()];
 }
 let showN=15,shown=[],FRIDA=[],fridaState="loading";
