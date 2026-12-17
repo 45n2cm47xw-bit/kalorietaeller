@@ -203,6 +203,9 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 @keyframes sweep{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
 .cam .bar2{padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#000;color:#fff;text-align:center}
 .cam .bar2 button{background:#fff;color:#111}
+.cbtn{display:flex;gap:10px}.cbtn button{flex:1}
+#torch{background:rgba(255,255,255,.16);color:#fff}#torch svg{width:22px;height:22px}
+#torch[aria-pressed=true]{background:#ffd60a;color:#111}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(rgba(30,30,32,.94),rgba(60,60,64,.96));color:#fff;padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:20;width:max-content;max-width:calc(100% - 32px);font-size:15px}
 .toast button{background:none;color:#64d2ff;min-height:36px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -405,7 +408,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 </div>
 <div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:#e5202e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 1.400 danske fødevarer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="water"><i style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></svg></i><span>Tilføj et glas vand<small>25 cl til i dag</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
 <nav class="tabbar" aria-label="Faner"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>I dag</span></button><button data-s="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3" stroke-linecap="round"/></svg><span>Vand</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Vægt</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Mål</span></button></div><button class="fab" id="fab" aria-label="Tilføj" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
-<div class="cam" id="cam" hidden><div style="position:relative;overflow:hidden"><video id="vid" playsinline muted></video><div class="frame"></div></div><div class="bar2"><span id="camst">Hold stregkoden inden for rammen</span><button id="camx">Luk kameraet</button></div></div>
+<div class="cam" id="cam" hidden><div style="position:relative;overflow:hidden"><video id="vid" playsinline muted></video><div class="frame"></div></div><div class="bar2"><span id="camst">Hold stregkoden inden for rammen</span><div class="cbtn"><button id="torch" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 6H9z"/><path d="M9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9"/><path d="M12 13v2"/></svg><span>Lommelygte</span></button><button id="camx">Luk kameraet</button></div></div></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Fortryd</button></div>
 
 <script>
@@ -692,7 +695,14 @@ const stat=t=>$("bcstat").textContent=t;
 // ---------- live-scan (kun uden for Claude, hvor kameraet er tilladt) ----------
 let camTimer=null,camOn=false;
 if(!window.claude&&navigator.mediaDevices?.getUserMedia&&window.isSecureContext)$("live").hidden=false;
-function camStop(){camOn=false;clearTimeout(camTimer);const v=$("vid");v.srcObject?.getTracks?.().forEach(t=>t.stop());v.srcObject=null;$("cam").hidden=true}
+let camTrack=null;
+async function setTorch(on){
+ if(!camTrack)return;
+ try{await camTrack.applyConstraints({advanced:[{torch:on}]});$("torch").setAttribute("aria-pressed",on)}
+ catch{$("torch").hidden=true;$("camst").textContent="Lommelygten kan ikke styres på denne telefon."}
+}
+$("torch").onclick=()=>setTorch($("torch").getAttribute("aria-pressed")!=="true");
+function camStop(){camOn=false;if(camTrack&&$("torch").getAttribute("aria-pressed")==="true"){try{camTrack.applyConstraints({advanced:[{torch:false}]})}catch{}}camTrack=null;$("torch").hidden=true;$("torch").setAttribute("aria-pressed","false");clearTimeout(camTimer);const v=$("vid");v.srcObject?.getTracks?.().forEach(t=>t.stop());v.srcObject=null;$("cam").hidden=true}
 $("camx").onclick=camStop;
 $("live").onclick=async()=>{
  $("cam").hidden=false;$("camst").textContent="Starter kameraet…";
@@ -700,6 +710,10 @@ $("live").onclick=async()=>{
   const v=$("vid");
   const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
   v.srcObject=stream;await v.play();camOn=true;
+  camTrack=stream.getVideoTracks()[0]||null;
+  try{const cap=camTrack?.getCapabilities?.();if(cap&&(cap.torch===true||Array.isArray(cap.torch)&&cap.torch.includes(true)))$("torch").hidden=false}catch{}
+  // nogle telefoner melder først muligheden lidt efter start
+  setTimeout(()=>{try{const cap=camTrack?.getCapabilities?.();if(camOn&&cap?.torch)$("torch").hidden=false}catch{}},600);
   $("camst").textContent="Hold stregkoden inden for rammen";
   let det=null;
   if("BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]})}catch{}}
