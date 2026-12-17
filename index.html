@@ -125,6 +125,9 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .prod{border-radius:14px;padding:14px;background:var(--fill);display:grid;gap:10px}
 .prod input,.prod select{background:var(--card)}
 .prod .chips button{background:var(--card)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:12px;background:var(--fill)}
+.seg button{min-height:34px;border-radius:9px;background:none;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .prod .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .prod .total{font-size:28px;font-weight:700}
 .src a{color:var(--blue);font-size:13px;display:block;overflow-wrap:anywhere}
@@ -274,6 +277,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <div class="grab"></div>
      <div class="hd"><h3 id="pkn">Vare</h3><button type="button" class="iconb" id="pkx" aria-label="Luk">×</button></div>
      <span class="note" style="margin:0" id="pk100"></span>
+     <div class="seg" id="pkmode" role="group" aria-label="Enhed" hidden><button type="button" data-m="p" aria-pressed="true">Portioner</button><button type="button" data-m="g" aria-pressed="false">Gram</button></div>
      <div class="grid2" style="align-items:end">
       <label><span id="pkl">Mængde (g / ml)</span><input id="pkg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
       <div><span class="note" style="margin:0">I alt</span><div class="total" id="pkt">0 kcal</div></div>
@@ -411,6 +415,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <script>
 {
 // [navn, kcal, protein, kulhydrat, fedt] pr. portion — typiske værdier
+// portionens vægt aflæst fra navnet, fx "(150 g)" eller "25 cl"
+function nameG(n){const m=[...n.matchAll(/(\d+(?:[.,]\d+)?)\s*(g|cl|ml|l)\b/gi)].pop();if(!m)return undefined;const v=+m[1].replace(",","."),u=m[2].toLowerCase();return Math.round(u==="cl"?v*10:u==="l"?v*1000:v)}
 const FOODS=[
 ["Rugbrød, 1 skive (50 g)",110,3.3,19,1.3],["Franskbrød, 1 skive (30 g)",80,2.6,15,1],["Rundstykke (60 g)",160,5.5,30,1.8],["Grovbolle (70 g)",190,7,30,4.5],
 ["Knækbrød, 1 stk (13 g)",45,1.3,8,.3],["Smør, 1 tsk (5 g)",37,0,0,4.1],["Smørbar blanding, 1 tsk (5 g)",35,0,0,3.9],
@@ -436,7 +442,9 @@ const FOODS=[
 ["Æble",95,.5,25,.3],["Banan",105,1.3,27,.4],["Pære",100,.6,27,.2],["Gulerod",30,.7,7,.2],["Agurk, 100 g",12,.6,2,.1],["Tomat",20,1,4,.2],["Jordbær, 100 g",32,.7,7.7,.3],
 ["Kaffe, sort",2,.3,0,0],["Kaffe med mælk",30,1.5,2,1.5],["Te",1,0,0,0],["Pilsner, 33 cl",140,1.2,10.5,0],["Rødvin, 12,5 cl",106,.1,3,0],["Hvidvin, 12,5 cl",100,.1,3,0],
 ["Sodavand, 33 cl",140,0,35,0],["Appelsinjuice, 25 cl",112,1.7,26,.5]
-].map(([n,k,p,c,f])=>({n,k,p,c,f}));
+].map(([n,k,p,c,f])=>({n,k,p,c,f,g:nameG(n)}));
+// portionsvægt beregnet som kcal pr. portion / kcal pr. 100 g fra næringsberegneren
+const MCDG={"Taco Chicken Strips, 4 stk.":66,"Taco Chicken Strips, 9 stk.":149,"McChicken":196,"McCrispy":238,"Tasty Cheese Chicken":145,"McWrap Crispy Chicken (uden tomat)":201};
 // McDonald's Danmark, pr. portion, aflæst fra McDonald's danske næringsberegner
 const MCD=[
 ["Kanelsnegl",274,5.3,42,9],
@@ -450,11 +458,12 @@ const MCD=[
 ["McCrispy",588,20.2,61.8,28.1,"kylling burger"],
 ["Tasty Cheese Chicken",377,15.2,37.8,18.1,"kylling burger"],
 ["McWrap Crispy Chicken (uden tomat)",478,20.8,49.5,21.2,"kylling wrap"]
-].map(([n,k,p,c,f,x])=>({n:"McDonald's "+n,k,p,c,f,tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
+].map(([n,k,p,c,f,x])=>({n:"McDonald's "+n,k,p,c,f,g:MCDG[n],tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
 
 // Five Guys Danmark, pr. portion, fra Five Guys' danske ernæringsoplysninger (V150626)
-const FGP={bolle:[238,6,37.6,7.5],bof:[195,18,0.1,14],ost:[70.5,3.7,0.6,5.7],bacon:[76,6.2,0.6,5.5],dog:[192,11,2.1,15],dogbolle:[215,5.3,34,6.7]};
-const fgSum=parts=>parts.reduce((a,x)=>a.map((v,i)=>v+FGP[x][i]),[0,0,0,0]);
+const FGW={"Pommes Frites, lille": 256, "Pommes Frites, normal": 414, "Pommes Frites, stor": 550, "Cajun-krydderi": 7, "Burgerbolle": 77, "Burgerbøf af oksekød": 67, "Hotdog-pølse": 76, "Hotdog-bolle": 70, "Bacon, 2 stykker": 14, "Ost, 1 skive": 19, "BBQ-sauce": 15, "Brun HP-sauce": 10, "Grillede løg": 27, "Grillede svampe": 32, "Grøn peberfrugt": 8, "Jalapeños": 7, "Løg": 25, "Mayonnaise": 15, "Pickles": 20, "Relish": 10, "Salat": 16, "Sennep": 6, "Stærk sauce": 8, "Tomater": 43, "Ketchup": 14, "Milkshake, base (uden mix-in)": 401, "Milkshake mix-in: Banan": 80, "Milkshake mix-in: Chokolade": 69, "Milkshake mix-in: Flødeskum": 26, "Milkshake mix-in: Jordbær": 80, "Milkshake mix-in: Kaffe": 30, "Milkshake mix-in: Lotus Biscoff": 30, "Milkshake mix-in: Oreo": 25, "Milkshake mix-in: Peanutbutter": 56, "Milkshake mix-in: Salt karamel": 67};
+const FGP={bolle:[238,6,37.6,7.5,77],bof:[195,18,0.1,14,67],ost:[70.5,3.7,0.6,5.7,19],bacon:[76,6.2,0.6,5.5,14],dog:[192,11,2.1,15,76],dogbolle:[215,5.3,34,6.7,70]};
+const fgSum=parts=>parts.reduce((a,x)=>a.map((v,i)=>v+FGP[x][i]),[0,0,0,0,0]);
 const FGB=[
 ["Hamburger",["bolle","bof","bof"]],
 ["Cheeseburger",["bolle","bof","bof","ost","ost"]],
@@ -468,7 +477,7 @@ const FGB=[
 ["Cheese Dog",["dogbolle","dog","ost"]],
 ["Bacon Dog",["dogbolle","dog","bacon"]],
 ["Bacon Cheese Dog",["dogbolle","dog","ost","bacon"]]
-].map(([n,parts])=>{const[k,p,c,f]=fgSum(parts);return{n:"Five Guys "+n+" (uden tilbehør)",k,p,c,f,tag:"Five Guys, beregnet",kw:"burger"}});
+].map(([n,parts])=>{const[k,p,c,f,g]=fgSum(parts);return{n:"Five Guys "+n+" (uden tilbehør)",k,p,c,f,g,tag:"Five Guys, beregnet",kw:"burger"}});
 const FG=[...FGB,...[
 ["Pommes Frites, lille",694,10,74,41],
 ["Pommes Frites, normal",1122,17,120,66],
@@ -509,9 +518,10 @@ const FG=[...FGB,...[
 ["Grillet ost (sandwich)",434,12,42,24],
 ["Grøn sandwich",330,10,52,7.4],
 ["Grøn sandwich med ost",428,14,57,14]
-].map(([n,k,p,c,f])=>({n:"Five Guys "+n,k,p,c,f,tag:"Five Guys"})),
+].map(([n,k,p,c,f])=>({n:"Five Guys "+n,k,p,c,f,g:FGW[n],tag:"Five Guys"})),
 {n:"Five Guys Peanuts uden skal",k:594,p:25,c:25,f:43,per100:true,tag:"Five Guys, pr. 100 g"}
 ].map(f=>({...f,kw:"fiveguys five guys 5guys"+(f.kw?" "+f.kw:"")}));
+const MAXG={"Crispy Supreme Sandwich": 209.0, "Crispy Supreme Buffalo": 244.0, "Crispy Supreme Parmesan": 253.2, "Mung Bean Burger": 262.2, "Crispy Green Nuggets, 9 st": 138.6, "Crispy Green Nuggets, 6 st": 92.4, "Plant Beef Burger": 252.5, "Dobbelt Maxoumi": 270.0, "Maxoumi": 210.0, "Dobbelt Original Plant Beef": 365.0, "Salad Wrap Plant Beef": 306.0, "Veggieburger": 152.0, "Grand Chicken Parmesan": 294.2, "Grand Chicken Sandwich": 253.5, "Grand Chicken Buffalo": 288.5, "Grilled Chicken Sandwich": 232.0, "Grilled Chicken Buffalo": 267.0, "Grilled Chicken Parmesan": 267.0, "Buffalo Hot Wings, 20-pak": 1014.0, "Buffalo Hot Wings, 10-pak": 507.0, "Buffalo Hot Wings, 5-pak": 298.5, "Chicken Nuggets, 4 stk": 80.0, "Chicken Nuggets, 9 stk": 180.0, "Chicken Nuggets, 6 stk": 120.0, "Chicken Tenders, 3 st": 165.0, "Chicken Tenders, 5 st": 275.0, "Chicken Jr.": 124.5, "Crispy Chicken 'n' Cheese": 246.0, "Green Kale Caesar Bowl": 430.0, "Fish Deluxe Sandwich": 237.0, "Fish Deluxe Buffalo": 272.0, "Fish Deluxe Parmesan": 289.2, "Original": 225.0, "Original Cheese Dunk": 225.0, "Dobbelt Original": 325.0, "Frisco": 235.0, "Dobbelt Frisco": 303.0, "Maxburger": 225.0, "Dobbelt Maxburger": 225.0, "Cheese 'n' Bacon": 298.0, "Triple Cheese": 291.9, "Classic '68 Cheese": 292.0, "Classic '68 Cheese Jr": 128.8, "Dobbelt Cheeseburger": 158.6, "Cheeseburger": 122.5, "Hamburger": 119.0, "Salat Wrap burger": 293.0, "Caesardressing": 30.0, "Mayonnaise": 35.0, "Umami dip": 30.0, "Sweet & Sour": 35.0, "Sourcream & Pepper": 35.0, "Ranch": 35.0, "Plantebaseret mayonnaise": 30.0, "Smeltet cheddardip": 30.0, "XL Smeltet cheddardip": 130.0, "Original dip": 35.0, "Hot Creole": 35.0, "Green & Garlic": 35.0, "Bearnaise": 35.0, "Barbeque": 35.0, "Aioli": 40.0, "Blue Cheese Style dip": 45.0, "Buffalo Hot Sauce": 45.0, "Chilibearnaise": 40.0, "Brooklyn Tribute": 32.0, "Love Me Tender Sauce, XXL": 550.0, "Love Me Tender Sauce, XL": 130.0, "Love Me Tender Sauce, Regular": 50.0, "Raising MAX's Sauce, XXL": 550.0, "Raising MAX's Sauce, XL": 130.0, "Raising MAX's Sauce, Regular": 50.0, "Crispy fries, Lille": 55.0, "Crispy fries, Mellem": 115.0, "Crispy fries, Stor": 165.0, "Sweet Potato fries": 130.0, "Cheese fries, stor": 260.0, "Cheese fries": 212.0, "Creole fries, Stor": 251.2, "Creole fries, lille": 201.2, "Bønnesalat": 100.0, "Æblestykker": 100.0, "Dirty Potato Bites": 325.0, "Potato Bites, Medium": 150.0, "Potato Bites, Large": 220.0, "Hot Habanero Krydda": 6.0, "Honey Chipotle Krydda": 6.0, "Sourcream & Jalapeño krydda": 3.0, "Chicken wings, 10 stk": 417.0, "Chicken wings, 3 stk": 123.0, "Chicken wings, 5 stk": 205.0, "Mozzarella Sticks, Lille": 77.0, "Mozzarella Sticks, Stor": 125.0, "Løgringe, Lille": 110.0, "Løgringe, Stor": 172.0, "Chilicheese, Lille": 83.0, "Chilicheese, Stor": 124.0};
 // Max Burgers Danmark, pr. portion, fra Max' næringsværdier (indsat af brugeren)
 const MAX=[
 ["Crispy Supreme Sandwich", 635.0, 20.1, 47.3, 40.7, ""],
@@ -610,7 +620,7 @@ const MAX=[
 ["Løgringe, Stor", 600.3, 7.5, 60.0, 35.1, ""],
 ["Chilicheese, Lille", 217.6, 7.2, 17.6, 12.8, ""],
 ["Chilicheese, Stor", 326.4, 10.8, 26.4, 19.2, ""]
-].map(([n,k,p,c,f,x])=>({n:"Max "+n,k,p,c,f,tag:"Max",kw:"max maxburger burgers"+(x?" "+x:"")}));
+].map(([n,k,p,c,f,x])=>({n:"Max "+n,k,p,c,f,g:MAXG[n],tag:"Max",kw:"max maxburger burgers"+(x?" "+x:"")}));
 const CHAIN={mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
@@ -676,7 +686,8 @@ let showN=15,shown=[],FRIDA=[],fridaState="loading";
 fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>({n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"}));fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
 const norm=s=>s.toLowerCase().normalize("NFC");
 function renderFoods(){
- const q=norm($("q").value.trim()),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
+ const COMP={"kyllingebryst":"kylling bryst","kyllingefilet":"kylling bryst","kyllingebrystfilet":"kylling bryst","kyllingelår":"kylling lår","kyllingevinge":"kylling vinge","kyllingevinger":"kylling vinge","kalkunbryst":"kalkun bryst","kalkunfilet":"kalkun bryst","hakket oksekød":"oksekød hakket","hakket svinekød":"svinekød hakket","hakket kylling":"kyllingekød hakket"};
+ const q0=norm($("q").value.trim()),q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
  const alts=w=>ALIAS[w]&&ALIAS[w]!==w?[w,ALIAS[w]]:[w];
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hit=n=>{const k=norm(n);return words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v)))};
@@ -687,7 +698,8 @@ function renderFoods(){
  let more=0,hint="";
  const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  shown=q?uniq([...qf(mine),...qf([...MCD,...FG,...MAX]),...qf(FOODS),...(q.length>=2?dtu():[])]):uniq(mine);
+  const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys)(\s|$)/.test(q),rest=qf([...MCD,...FG,...MAX]);
+  shown=q?uniq(chainQ?[...qf(mine),...rest,...qf(FOODS),...(q.length>=2?dtu():[])]:[...qf(mine),...qf(FOODS),...(q.length>=2?dtu():[]),...rest]):uniq(mine);
   if(!q)hint=fridaState==="fail"?"Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføj.":"Brug søgefeltet ovenfor til at søge efter mad, eller prøv knapperne "+(sample?"Skøn med AI, ":"")+"Stregkode og Hurtig tilføj."+(shown.length?" Dine seneste står herunder.":"");
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
@@ -698,14 +710,14 @@ function renderFoods(){
  }else{
   shown=uniq(qf(FOODS));
  }
- if(q&&!shown.length)hint=`Ingen match for "${$("q").value.trim()}".${sample?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller bruge Hurtig tilføj.`;
+ if(q&&!shown.length)hint=`Ingen match for "${$("q").value.trim()}".${sample||!window.claude?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller bruge Hurtig tilføj.`;
  if(more)hint=`Viser de første 80 fra DTU. Skriv flere ord for at indsnævre (${fmt(more)} mere).`;
  const lim=cat==="port"&&!q?showN:shown.length,rest=shown.length-lim;
  $("more").hidden=rest<=0;$("more").textContent=`Vis flere (${fmt(rest)})`;
  $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>`<button data-f="${i}"><span>${esc(f.n)}<small>${f.tag?esc(f.tag)+" · ":""}P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)} kcal</b></button>`).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
- $("online").hidden=!(sample&&q.length>=3);
+ $("online").hidden=!((sample||!window.claude)&&q.length>=3);
  if(onQ!==q){$("onlist").innerHTML="";onQ=null}
 }
 let cat="all";
@@ -714,16 +726,27 @@ $("qx").onclick=()=>{$("q").value="";showN=15;renderFoods();$("q").focus()};
 let picked=null,onQ=null;
 function openPick(f,sources){
  picked=f;$("pick").hidden=$("pickscrim").hidden=false;$("pkn").textContent=f.n;
- const per=!!f.per100;
- $("pk100").textContent=`${per?"Pr. 100 g":"Pr. portion"}: ${fmt(f.k)} kcal · protein ${r1(f.p)} g · kulhydrat ${r1(f.c)} g · fedt ${r1(f.f)} g`;
- $("pkl").textContent=per?"Mængde (g / ml)":"Antal portioner";
- $("pkg").step=per?1:.25;$("pkg").min=per?1:.25;
- $("pkg").value=per?(f.g||100):1;
- $("pkq").innerHTML=(per?[25,50,100,150,200,250].map(g=>[g,g+" g"]):[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]).map(([g,l])=>`<button type="button" data-g="${g}">${l}</button>`).join("");
+ $("pk100").textContent=f.per100?`Pr. 100 g: ${fmt(f.k)} kcal · protein ${r1(f.p)} g · kulhydrat ${r1(f.c)} g · fedt ${r1(f.f)} g`:`Pr. portion${f.g?` (${fmt(f.g)} g)`:""}: ${fmt(f.k)} kcal · protein ${r1(f.p)} g · kulhydrat ${r1(f.c)} g · fedt ${r1(f.f)} g`;
+ $("pkmode").hidden=!!f.per100||!f.g;
+ setPkMode(f.per100?"g":"p",true);
  $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
  pkTot();
 }
-const pkTot=()=>$("pkt").textContent=picked?fmt(picked.k*(+$("pkg").value||0)/(picked.per100?100:1))+" kcal":"";
+let pkMode="p";
+// gram-tilstand: per100-varer regner pr. 100 g, portionsvarer med kendt vægt regner pr. portionens gram
+const pkDiv=()=>pkMode==="g"?(picked.per100?100:picked.g):1;
+function setPkMode(m,first){
+ const f=picked;if(!f)return;if(m==="g"&&!f.per100&&!f.g)m="p";
+ const prev=+$("pkg").value||0,was=pkMode;pkMode=m;
+ $("pkmode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+ $("pkl").textContent=m==="g"?"Mængde (g / ml)":"Antal portioner";
+ $("pkg").step=m==="g"?1:.25;$("pkg").min=m==="g"?1:.25;
+ $("pkg").value=first?(m==="g"?(f.g||100):1):(m==="g"?Math.round((was==="p"?prev:1)*f.g):Math.round(prev/f.g*4)/4||1);
+ $("pkq").innerHTML=(m==="g"?[50,100,150,200,250].map(g=>[g,g+" g"]):[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]).map(([g,l])=>`<button type="button" data-g="${g}">${l}</button>`).join("");
+ pkTot();
+}
+$("pkmode").onclick=e=>{const b=e.target.closest("[data-m]");if(b&&b.dataset.m!==pkMode)setPkMode(b.dataset.m)};
+const pkTot=()=>$("pkt").textContent=picked?fmt(picked.k*(+$("pkg").value||0)/pkDiv())+" kcal":"";
 const pickClose=()=>{$("pick").hidden=$("pickscrim").hidden=true;picked=null};
 $("pickscrim").onclick=()=>pickClose();
 $("pkg").addEventListener("input",pkTot);
@@ -731,7 +754,8 @@ $("pkq").onclick=e=>{const b=e.target.closest("[data-g]");if(b){$("pkg").value=b
 $("pkx").onclick=pickClose;
 $("pkadd").onclick=()=>{
  if(!picked)return;const f=picked;
- if(!f.per100){const q=+$("pkg").value||1,ent=addFood(f,q);flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));pickClose();return}
+ if(pkMode==="p"){const q=+$("pkg").value||1,ent=addFood(f,q);flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));pickClose();return}
+ if(!f.per100){const g=+$("pkg").value||f.g,r=g/f.g,ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*r,p:f.p*r,c:f.c*r,f:f.f*r},1);flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));pickClose();return}
  const g=+$("pkg").value||100;
  if(f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g}).catch(()=>{});
  const ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1);
@@ -739,9 +763,30 @@ $("pkadd").onclick=()=>{
  pickClose();
 };
 let onBusy=false,onRes=[];
+const ONLBL="Søg efter mærkevarer online";
+// Open Food Facts-søgning (uden for Claude): først varer solgt i Danmark, ellers hele verden
+async function offSearch(q){
+ const F="code,product_name,product_name_da,brands,quantity,nutriments,serving_quantity";
+ const get=async host=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
+  try{const r=await fetch(`https://${host}.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=40&fields=${F}`,{signal:ac.signal});if(!r.ok)throw 0;return (await r.json()).products||[]}finally{clearTimeout(t)}};
+ const map=x=>{const nu=x.nutriments||{},k=nu["energy-kcal_100g"]??(nu.energy_100g!=null?nu.energy_100g/4.184:null),nm=x.product_name_da||x.product_name;
+  if(!nm||k==null||isNaN(+k))return null;const b=String(x.brands||"").split(",")[0].trim();
+  return {n:`${b&&!norm(nm).includes(norm(b))?b+" ":""}${nm}${x.quantity?`, ${x.quantity}`:""}`.slice(0,100),k:Math.round(+k*10)/10,p:+nu.proteins_100g||0,c:+nu.carbohydrates_100g||0,f:+nu.fat_100g||0,g:Math.round(+x.serving_quantity)||100,url:x.code?`https://world.openfoodfacts.org/product/${x.code}`:""}};
+ let out=(await get("dk")).map(map).filter(Boolean);
+ if(out.length<4)out=out.concat((await get("world").catch(()=>[])).map(map).filter(Boolean));
+ const seen=new Set();return out.filter(f=>{const k=norm(f.n);if(seen.has(k))return false;seen.add(k);return true}).slice(0,15);
+}
 $("ongo").onclick=async()=>{
- const q=$("q").value.trim();if(!sample||onBusy||q.length<3)return;
+ const q=$("q").value.trim();if(onBusy||q.length<3)return;
+ if(!sample&&window.claude)return;
  onBusy=true;$("ongo").textContent="Søger online…";$("onlist").innerHTML="";
+ if(!sample){
+  try{onRes=await offSearch(q);onQ=norm(q);
+   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join("")+`<p class="note">Fra Open Food Facts, som brugerne selv udfylder. Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer med næringsindhold. Prøv et andet navn eller scan stregkoden.</p>`;
+  }catch{$("onlist").innerHTML=`<p class="empty">Søgningen lykkedes ikke. Tjek din internetforbindelse og prøv igen.</p>`}
+  finally{onBusy=false;$("ongo").textContent=ONLBL}
+  return;
+ }
  try{
   const out=await sample.json(`Find up to 6 grocery products sold in Denmark (Netto, Føtex, Bilka, Rema 1000, Lidl, Coop, Lidl, nemlig.com, Open Food Facts) that match the search "${q.replace(/"/g,"'")}". Prefer exact brand matches.
 Return JSON only: {"products":[{"name":"Danish product name with brand and size","kcal":per 100 g or ml,"protein":g per 100,"carbs":g per 100,"fat":g per 100,"portion":typical portion g,"url":"https://source page"}]}. Use values from the product's own nutrition table; skip products where you cannot find them.`,{webSearch:true});
@@ -750,9 +795,9 @@ Return JSON only: {"products":[{"name":"Danish product name with brand and size"
   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span>${esc(f.n)} · online, pr. 100 g<small>P ${r1(f.p)} · K ${r1(f.c)} · F ${r1(f.f)} g</small></span><b>${fmt(f.k)}</b></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
  }catch(err){
   $("onlist").innerHTML=`<p class="empty">${err?.code==="rate_limited"?"For mange søgninger lige nu. Vent et minut.":"Søgningen lykkedes ikke. Prøv igen."}</p>`;
- }finally{onBusy=false;$("ongo").textContent="Søg efter mærkevarer online"}
+ }finally{onBusy=false;$("ongo").textContent=ONLBL}
 };
-$("onlist").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;const f=onRes[+b.dataset.o];openPick({...f,save:"s-"+norm(f.n).replace(/[^a-z0-9]+/g,"-").slice(0,60)},f.url?[{url:f.url,title:"Kilde"}]:[])};
+$("onlist").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;const f=onRes[+b.dataset.o];openPick({...f,per100:true,save:"s-"+norm(f.n).replace(/[^a-z0-9]+/g,"-").slice(0,60)},f.url?[{url:f.url,title:"Kilde"}]:[])};
 function renderWeek(){
  const days=[...Array(7)].map((_,i)=>shift(key(new Date()),i-6));
  const tot=days.map(d=>totals(dayEntries(d)).k);
