@@ -459,6 +459,40 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .qadd{width:36px;height:36px;min-height:36px}.qadd svg{width:18px;height:18px}
 .meal .logb{width:auto;height:34px;min-height:34px;padding:0 16px;border-radius:17px;background:light-dark(#e1ecff,#26375c);color:var(--acc);font-size:15px;font-weight:600}
 .meal .mh{min-height:40px;padding-left:4px}
+/* toppen som MyFitnessPal: ugedage med cirkler, kalorie- og makrokort */
+.hero .wk{margin-top:12px;gap:6px}
+.hero .wk button,.hero .wk [aria-selected=true]{background:none;color:var(--ink);padding:0 0 2px;gap:3px;border-radius:10px;position:relative}
+.wk i{width:4px;height:4px;border-radius:50%;background:var(--ink);visibility:hidden}
+.wk .td i{visibility:visible}
+.wk span{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+.hero .wk [aria-selected=true] span{color:var(--ink);font-weight:700}
+.wk .cir{position:relative;width:34px;height:34px;display:block;font-style:normal}
+.wk svg{width:34px;height:34px;transform:rotate(-90deg);display:block}
+.wk circle{fill:none;stroke-width:2.4}
+.wk .t{stroke:color-mix(in srgb,var(--ink) 30%,transparent)}
+.wk .td .t{stroke-dasharray:5.5 4.5;stroke:color-mix(in srgb,var(--ink) 75%,transparent)}
+.wk .p{stroke:var(--acc);stroke-linecap:round}
+.wk .cir b{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-weight:500;color:var(--mute)}
+.hero .wk [aria-selected=true] .cir{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:50%}
+.hero .wk [aria-selected=true] .cir b{color:var(--ink);font-weight:700}
+.kcard{background:var(--card);border-radius:16px;padding:14px 16px 16px;margin-top:12px}
+.hero .kcard:first-of-type{margin-top:20px}
+.kt{font-size:15px;font-weight:500}
+.krow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px}
+.krow b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.krow small{font-size:14px;color:var(--mute);font-weight:400}
+.kl b{font-size:20px}
+.kbar{display:block;height:8px;border-radius:4px;background:var(--fill);margin-top:12px;overflow:hidden}
+.kbar em{display:block;height:100%;width:0;border-radius:4px;background:var(--acc);transition:width .5s}
+.kburn{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
+.kburn[hidden]{display:none}
+.macs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.macs2 span{font-size:14.5px;font-weight:500}
+.macs2 b{display:block;font-size:18px;font-weight:700;margin-top:2px;white-space:nowrap}
+.macs2 b small{font-size:13px;font-weight:400;color:var(--mute)}
+.macs2 i{display:block;height:6px;border-radius:3px;background:var(--fill);margin-top:10px;overflow:hidden}
+.macs2 em{display:block;height:100%;width:0;border-radius:3px;transition:width .5s}
+.hero{padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -467,19 +501,17 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  <div class="hero">
   <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
   <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
-  <div class="gauge">
-   <div class="gside"><span>Spist</span><b class="num" id="eaten">0</b></div>
-   <div class="gmid">
-    <svg viewBox="0 0 200 172" aria-hidden="true"><path d="M25.5 143A86 86 0 1 1 174.5 143" pathLength="100" class="gtrack"/><path id="arc" d="M25.5 143A86 86 0 1 1 174.5 143" pathLength="100" class="gbar" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-    <div class="gin"><span id="leftlbl">Tilbage i dag</span><b class="num" id="left">2.000</b><small>Mål <span class="num" id="goalv">2.000</span> kcal</small></div>
-   </div>
-   <div class="gside"><span>Forbrændt</span><b class="num" id="burnv">0</b></div>
+  <div class="kcard" id="kcal">
+   <span class="kt">Kalorier</span>
+   <div class="krow"><span><b class="num" id="eaten">0</b> <small>kcal / <span class="num" id="goalv">2.000</span></small></span><span class="kl"><b class="num" id="left">2.000</b> <small id="leftlbl">tilbage</small></span></div>
+   <i class="kbar"><em id="arc"></em></i>
+   <small class="kburn" id="kburn" hidden>Inkl. <span class="num" id="burnv">0</span> kcal forbrændt</small>
   </div>
- </div>
- <div class="macs">
-  <div><span>Kulhydrater</span><b class="num"><span id="rc">0</span>/<span id="rcg">220</span> g</b><i><em id="bc" style="background:var(--mc)"></em></i></div>
-  <div><span>Protein</span><b class="num"><span id="rp">0</span>/<span id="rpg">120</span> g</b><i><em id="bp" style="background:var(--mp)"></em></i></div>
-  <div><span>Fedt</span><b class="num"><span id="rf">0</span>/<span id="rfg">70</span> g</b><i><em id="bf" style="background:var(--mf)"></em></i></div>
+  <div class="kcard macs2">
+   <div><span>Kulhydrater</span><b class="num"><span id="rc">0</span> g <small>/ <span id="rcg">220</span></small></b><i><em id="bc" style="background:var(--mc)"></em></i></div>
+   <div><span>Fedt</span><b class="num"><span id="rf">0</span> g <small>/ <span id="rfg">70</span></small></b><i><em id="bf" style="background:var(--mf)"></em></i></div>
+   <div><span>Protein</span><b class="num"><span id="rp">0</span> g <small>/ <span id="rpg">120</span></small></b><i><em id="bp" style="background:var(--mp)"></em></i></div>
+  </div>
  </div>
  <p class="status" id="sync" style="margin:-4px 0 0">Henter din log…</p>
  <p class="sec">Madlog</p>
@@ -1026,11 +1058,11 @@ function render(){
  $("today").hidden=day===today;renderStrip(today);
  const list=dayEntries(day),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0),left=goal.k+burn-t.k;
  $("left").textContent=fmt(Math.abs(left));
- $("leftlbl").textContent=left>=0?(day===today?"Tilbage i dag":"Tilbage"):"Over målet";
+ $("leftlbl").textContent=left>=0?"tilbage":"over";
  $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
  const frac=(v,g)=>Math.min(1,g?v/g:0);
- $("arc").style.strokeDashoffset=100*(1-frac(t.k,goal.k+burn));$("burnv").textContent=fmt(burn);$("arc").style.opacity=t.k>0?1:0;
- $("arc").style.stroke=left<0?"var(--sun)":"var(--acc)";
+ $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
+ $("arc").style.background=left<0?"var(--sun)":"var(--acc)";
  $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
  // sunde vaner, vægt og note for den viste dag
@@ -1268,14 +1300,14 @@ let noteT=null;
 $("dnote").addEventListener("input",()=>{clearTimeout(noteT);const d=day,v=$("dnote").value;noteT=setTimeout(()=>S().setNote(d,v.trim()).catch(()=>{}),600)});
 $("dnote").addEventListener("blur",()=>{clearTimeout(noteT);const v=$("dnote").value.trim();if(v!==(notes.get(day)||""))S().setNote(day,v).catch(()=>{})});
 // ugestrimmel: de sidste 60 dage, kan rulles tilbage; prik = dage med registreret mad
-const WD=["SØN","MAN","TIR","ONS","TOR","FRE","LØR"];
+const WD=["S","M","T","O","T","F","L"];
 let wkSig="";
 function renderStrip(today){
- const has=new Set([...entries.values()].map(e=>e.date)),days=[];
+ const kd=new Map();for(const e of entries.values())kd.set(e.date,(kd.get(e.date)||0)+e.k*e.q);const has=new Set(kd.keys()),days=[];
  for(let i=59;i>=0;i--)days.push(shift(today,-i));
- const sig=today+day+days.filter(d=>has.has(d)).join();if(sig===wkSig)return;wkSig=sig;
+ const sig=today+day+goal.k+days.filter(d=>has.has(d)).map(d=>d+":"+Math.round(kd.get(d))).join();if(sig===wkSig)return;wkSig=sig;
  const el=$("wk"),keep=el.scrollLeft,same=el.dataset.day===day;el.dataset.day=day;
- el.innerHTML=days.map(d=>{const dt=parse(d);return `<button type="button" role="tab" data-day="${d}" aria-selected="${d===day}" class="${has.has(d)?"has":""}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i></i></button>`}).join("");
+ el.innerHTML=days.map(d=>{const dt=parse(d);return `<button type="button" role="tab" data-day="${d}" aria-selected="${d===day}" class="${has.has(d)?"has":""}${d===today?" td":""}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"><i></i><span>${WD[dt.getDay()]}</span><em class="cir"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.5" pathLength="100"/>${kd.get(d)>0?`<circle class="p" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${Math.max(2,Math.min(100,kd.get(d)/goal.k*100)).toFixed(1)} 100"${kd.get(d)>goal.k?' style="stroke:var(--sun)"':""}/>`:""}</svg><b>${dt.getDate()}</b></em></button>`}).join("");
  const sel=el.querySelector('[aria-selected="true"]');
  // samme dag: behold rulningen; ny dag: vis den valgte dag yderst til højre (eller så langt som muligt)
  el.scrollLeft=keep;
