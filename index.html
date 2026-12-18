@@ -122,53 +122,68 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 #ed .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #eddel{background:none;color:var(--acc)}
 #ed select{background-color:var(--fill)}
-/* indtastningsark: tegneseriestil, kun rød/sort/hvid/grå */
-#pick{gap:0;padding-left:20px;padding-right:20px}
-.pkhd{display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:14px;align-items:center;margin-top:10px}
-.pkpic{width:64px;height:64px;display:grid;place-items:center}
-.pkpic svg{width:60px;height:60px}
+:root{--halo:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
+/* tilføj fødevare: fuld side */
+.pkpage{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(30px + env(safe-area-inset-bottom));animation:pgIn .44s cubic-bezier(.32,.72,0,1) both;--pkbox:light-dark(#c7c7cc,#48484a)}
+.pkpage.out{animation:pgOut .28s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes pgIn{from{transform:translateX(100%)}}
+@keyframes pgOut{to{transform:translateX(100%)}}
+.pkpage>*{max-width:600px;margin-left:auto;margin-right:auto}
+.pkbar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;min-height:58px;background:var(--bg);border-bottom:.5px solid var(--line);max-width:none}
+.pkbar h2{text-align:center;font-size:19px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkback{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:none;color:var(--ink)}
+.pkback svg{width:26px;height:26px}
+.pkgo{justify-self:end;background:none;padding:0 10px;min-height:44px;color:var(--acc);font-size:18px;font-weight:600}
+.pkgo:active,.pkback:active{opacity:.5}
+.pkhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:22px 20px 20px;border-bottom:.5px solid var(--line)}
+.pkhd h3{font-size:24px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.pks{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.pkpic{width:52px;height:52px;display:grid;place-items:center}
+.pkpic svg{width:48px;height:48px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pkpic svg{filter:var(--halo)}}
 :root[data-theme=dark] .pkpic svg{filter:var(--halo)}
-:root{--halo:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
-.pkhd h3{font:600 23px/1.15 var(--fun);overflow-wrap:anywhere}
-.pks{display:block;font-size:14px;color:var(--mute);margin-top:3px}
-.pkx{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--fill);color:var(--ink)}
-.pkx svg{width:16px;height:16px}
-#pick .seg{margin-top:18px;border-radius:14px;padding:4px}
-#pick .seg button{font:600 16px var(--fun);min-height:36px;border-radius:11px}
-#pick .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
-.pkamt{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:20px}
-.pkamt .st{width:62px;height:62px;min-height:62px;padding:0;border-radius:20px;display:grid;place-items:center;transition:transform .08s}
-.pkamt .st:active{transform:scale(.94)}
-.pkamt .st svg{width:26px;height:26px}
-.pkamt .m{background:var(--fill);color:var(--ink)}
-.pkamt .p{background:var(--acc);color:#fff}
-.pkamt .val{display:flex;align-items:baseline;justify-content:center;gap:3px;background:var(--fill);border-radius:20px;min-height:62px;padding:0 10px;cursor:text}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#pick .val input{background:none;border:0;padding:0;min-height:62px;width:3ch;max-width:100%;text-align:center;font:700 34px/1 var(--fun);color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
-#pick .val input::-webkit-inner-spin-button,#pick .val input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-#pku{font:700 18px var(--fun);color:var(--mute)}
-#pick .val input:focus{outline:none}
-.pkamt .val:focus-within{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.pkmz{position:absolute;left:-999px;top:0;visibility:hidden;white-space:pre;font:700 34px/1 var(--fun);font-variant-numeric:tabular-nums}
-.pkchips{margin-top:14px;gap:8px;flex-wrap:nowrap}
-#pick .pkchips button{flex:1;min-width:0;min-height:42px;padding:0 4px;border-radius:14px;font:600 16px var(--fun);background:var(--fill);color:var(--ink)}
-#pick .pkchips button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.pktot{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:22px}
-.pktot b{font:700 54px/1 var(--fun);font-variant-numeric:tabular-nums}
-.pktot span{font:600 20px var(--fun);color:var(--mute)}
-.pkmac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.pkmac div{border-radius:16px;padding:10px 4px;text-align:center;background:var(--fill)}
-.pkmac b{display:block;font:700 20px/1.1 var(--fun);font-variant-numeric:tabular-nums}
-.pkmac span{font:600 12px var(--fun);letter-spacing:.03em;color:var(--mute)}
-#pick .pkbtn{width:100%;min-height:56px;margin-top:18px;border-radius:16px;background:var(--acc);color:#fff;font:600 18px var(--fun);transition:transform .08s}
-#pick .pkbtn:active{transform:scale(.98)}
+.pkrows{padding:6px 20px 10px}
+.pkr>span{color:var(--ink)}
+.pkr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:66px;font-size:17.5px;cursor:pointer}
+.pkr select,.pkr input{width:auto;min-width:96px;max-width:62vw;min-height:48px;padding:0 14px;border:1px solid var(--pkbox);border-radius:8px;background:none;color:var(--acc);font-size:17.5px;text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+.pkr input#pkg{width:130px}
+.pkr input#pktime{width:130px;color:var(--acc);display:flex;justify-content:flex-end}
+.pkr input::-webkit-date-and-time-value{text-align:right}
+.pkr select:focus-visible,.pkr input:focus-visible{outline:none;border-color:var(--acc)}
+.pksum{display:grid;grid-template-columns:132px repeat(3,minmax(0,1fr));align-items:center;gap:4px;padding:18px 16px 26px 20px;border-bottom:.5px solid var(--line)}
+.pkring{position:relative;width:118px;height:118px}
+.pkring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pkring circle{fill:none;stroke-width:9}
+.pkring .trk{stroke:var(--fill)}
+.pkring .seg{stroke-dasharray:0 100;transition:stroke-dasharray .35s ease,stroke-dashoffset .35s ease}
+.pkring .mcx,.pkm.mcx em{stroke:var(--mc);color:var(--mc)}
+.pkring .mfx,.pkm.mfx em{stroke:var(--mf);color:var(--mf)}
+.pkring .mpx,.pkm.mpx em{stroke:var(--mp);color:var(--mp)}
+.pkring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pkring b{font-size:32px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.pkring span{font-size:16px;margin-top:2px}
+.pkm{text-align:center;display:grid;gap:4px}
+.pkm em{font-style:normal;font-size:15px;font-weight:500}
+.pkm b{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
+.pkm span{font-size:15px;color:var(--ink)}
+.pkgoal{padding:24px 20px 8px}
+.pkgoal h4{font-size:19px;font-weight:500}
+.pkbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.pkbars div{display:grid;gap:6px;text-align:center}
+.pkbars i{display:block;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.pkbars i::after{content:"";display:block;height:100%;width:var(--w);min-width:8px;border-radius:4px;background:var(--bc);transition:width .35s ease}
+.pkbars b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:4px}
+.pkbars span{font-size:14px;color:var(--mute)}
+.pkpage .pkedit{display:block;width:calc(100% - 40px);margin:18px auto 0;min-height:50px;border-radius:12px;background:var(--card);color:var(--ink);font-size:16.5px;font-weight:500}
+.pkpage .pkedit[hidden]{display:none}
+#pksrc{padding:0 20px}
 #pksrc:not(:empty){margin-top:12px}
+@media (prefers-reduced-motion:reduce){.pkpage,.pkpage.out{animation-duration:.01s!important}}
+@media (max-width:370px){.pksum{grid-template-columns:104px repeat(3,minmax(0,1fr));padding-left:14px;padding-right:10px}.pkring{width:98px;height:98px}.pkring b{font-size:26px}.pkm b{font-size:18px}.pkm span{font-size:13.5px}}
 .psheet{max-height:88vh;overflow:auto;overscroll-behavior:contain;padding-left:20px;padding-right:20px}
 .phd{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:12px;align-items:start;margin-top:6px}
 .phd h3{font:600 23px/1.15 var(--fun)}
 .psheet .pri{min-height:54px;border-radius:16px;font:600 18px var(--fun)}
-#pick .pkedit{background:none;color:var(--mute);font:600 15px var(--fun);min-height:40px;margin-top:8px;width:100%;text-decoration:underline;text-underline-offset:3px}
 /* søgeliste i tegneseriestil */
 .list button{padding:12px 2px;min-height:60px}
 .list button>span{font-weight:600;font-size:17.5px;line-height:1.25}
@@ -240,6 +255,8 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .lcard{background:var(--card);border-radius:16px;overflow:hidden}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;background:none;border-radius:0;padding:16px 16px 16px 18px;min-height:76px;text-align:start;font-weight:inherit}
 .lrow+.lrow{border-top:.5px solid var(--line)}
+.lrow[hidden]{display:none}
+.stv{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .lrow b{display:block;font-size:19px;font-weight:500}
 .lrow small{display:block;font-size:15px;color:var(--mute);margin-top:3px}
 .chev{width:22px;height:22px;color:var(--mute)}
@@ -425,7 +442,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  <p class="sec">Madlog</p>
  <div id="meals" style="display:grid;gap:12px;margin-top:-4px"></div>
  <p class="sec">Sunde vaner</p>
- <div class="lcard"><button type="button" class="lrow" id="exrow"><span><b>Motion</b><small id="exsub">Ingen motion i dag</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ <div class="lcard"><button type="button" class="lrow" id="exrow"><span><b>Motion</b><small id="exsub">Ingen motion i dag</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lrow" id="strow" hidden><span><b>Skridt</b><small id="stsub"></small></span><b id="stv" class="stv"></b></div></div>
  <p class="sec">Vægt</p>
  <div class="lcard"><button type="button" class="lrow" id="wtrow"><span><b id="wtv">Ingen vægt endnu</b><small id="wtsub">Tryk for at logge din vægt</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <p class="sec">Noter</p>
@@ -562,20 +579,22 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 </section>
 </div>
 <div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:#e5202e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 1.400 danske fødevarer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
-    <div class="scrim" id="pickscrim" hidden></div>
-    <div class="prod sheet pk" id="pick" role="dialog" aria-labelledby="pkn" hidden>
-     <div class="grab"></div>
-     <div class="pkhd"><span class="pkpic" id="pkpic"></span><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><button type="button" class="pkx" id="pkx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>
-     <div class="seg" id="pkmode" role="group" aria-label="Enhed" hidden><button type="button" data-m="p" aria-pressed="true">Portioner</button><button type="button" data-m="g" aria-pressed="false">Gram</button></div>
-     <div class="pkamt">
-      <button type="button" class="st m" id="pkminus" aria-label="Mindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-      <label class="val"><span class="vh" id="pkl">Mængde (g / ml)</span><input id="pkg" type="text" value="100" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="pku">g</span></label>
-      <button type="button" class="st p" id="pkplus" aria-label="Mere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <div class="pkpage" id="pick" role="dialog" aria-labelledby="pkttl" hidden>
+     <header class="pkbar"><button type="button" class="pkback" id="pkx" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="pkttl">Tilføj fødevare</h2><button type="button" class="pkgo" id="pkadd">Indfør</button></header>
+     <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" id="pkpic"></span></div>
+     <div class="pkrows">
+      <label class="pkr"><span>Portionsstørrelse</span><select id="pkunit"></select></label>
+      <label class="pkr"><span>Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"></label>
+      <label class="pkr"><span>Tid</span><input id="pktime" type="time"></label>
+      <label class="pkr"><span>Måltid</span><select id="pkmeal"></select></label>
      </div>
-     <div class="chips pkchips" id="pkq"></div>
-     <div class="pktot" aria-live="polite"><b id="pkt">0</b><span>kcal</span></div>
-     <div class="pkmac"><div><b id="pkp">0 g</b><span>PROTEIN</span></div><div><b id="pkc">0 g</b><span>KULHYDRAT</span></div><div><b id="pkf">0 g</b><span>FEDT</span></div></div>
-     <button class="pri pkbtn" id="pkadd" type="button">Tilføj</button>
+     <div class="pksum" aria-live="polite">
+      <div class="pkring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52" pathLength="100"/><circle id="rgc" class="seg mcx" cx="60" cy="60" r="52" pathLength="100"/><circle id="rgf" class="seg mfx" cx="60" cy="60" r="52" pathLength="100"/><circle id="rgp" class="seg mpx" cx="60" cy="60" r="52" pathLength="100"/></svg><div><b id="pkt">0</b><span>kal</span></div></div>
+      <div class="pkm mcx"><em id="pcc">0%</em><b id="pkc">0 g</b><span>Kulhydrater</span></div>
+      <div class="pkm mfx"><em id="pcf">0%</em><b id="pkf">0 g</b><span>Fedt</span></div>
+      <div class="pkm mpx"><em id="pcp">0%</em><b id="pkp">0 g</b><span>Protein</span></div>
+     </div>
+     <div class="pkgoal"><h4>Procentdel af daglige mål</h4><div class="pkbars" id="pkbars"></div></div>
      <button type="button" class="pkedit" id="pkedit" hidden>Ret næringsværdier</button>
      <div class="src" id="pksrc"></div>
     </div>
@@ -863,6 +882,7 @@ let water=new Map(); // dato -> ml
 let weights=new Map(); // dato -> kg
 let exercise=new Map(); // id -> {id,date,a,min,k,t}
 let notes=new Map(); // dato -> tekst
+let steps=new Map(); // dato -> skridt (fra Apple Health)
 let goal={k:2000,p:120,c:220,f:70};
 let store=null;
 let est=[];
@@ -871,7 +891,7 @@ let sample=null;
 // ---------- lokal reserve ----------
 const LS="calorie-tracker-v1";
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
-const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({e:[...entries.values()],g:goal,pr:[...products.values()],w:Object.fromEntries(water),wt:Object.fromEntries(weights),x:[...exercise.values()],nt:Object.fromEntries(notes)}))}catch{}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({e:[...entries.values()],g:goal,pr:[...products.values()],w:Object.fromEntries(water),wt:Object.fromEntries(weights),x:[...exercise.values()],nt:Object.fromEntries(notes),st:Object.fromEntries(steps)}))}catch{}};
 const local={
  add:async e=>{entries.set(e.id,e);lsSave();render()},
  del:async id=>{entries.delete(id);lsSave();render()},
@@ -881,7 +901,8 @@ const local={
  delWeight:async d=>{weights.delete(d);lsSave();render()},
  addEx:async x=>{exercise.set(x.id,x);lsSave();render()},
  delEx:async id=>{exercise.delete(id);lsSave();render()},
- setNote:async(d,t)=>{t?notes.set(d,t):notes.delete(d);lsSave();render()}
+ setNote:async(d,t)=>{t?notes.set(d,t):notes.delete(d);lsSave();render()},
+ setSteps:async(d,n)=>{steps.set(d,n);lsSave();render()}
 };
 const S=()=>store||local;
 
@@ -970,12 +991,13 @@ function render(){
  $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
  // sunde vaner, vægt og note for den viste dag
- $("exsub").textContent=xs.length?`${fmt(burn)} kcal · ${xs.map(x=>`${x.a} ${fmt(x.min)} min`).join(", ")}`:(day===today?"Ingen motion i dag":"Ingen motion denne dag");
+ $("exsub").textContent=xs.length?`${fmt(burn)} kcal · ${xs.map(x=>x.min?`${x.a} ${fmt(x.min)} min`:x.a).join(", ")}`:(day===today?"Ingen motion i dag":"Ingen motion denne dag");
  const lw=[...weights.entries()].filter(([d,kg])=>kg>0&&d<=day).sort((a,b)=>a[0]<b[0]?1:-1)[0];
  $("wtv").textContent=lw?`${r1(lw[1])} kg`:"Ingen vægt endnu";
  $("wtsub").textContent=lw?"Logget "+parse(lw[0]).toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"short"}):"Tryk for at logge din vægt";
  if(document.activeElement!==$("dnote"))$("dnote").value=notes.get(day)||"";
  if(!$("exs").hidden&&!$("exs").classList.contains("out"))renderEx();
+ {const sn=steps.get(day);$("strow").hidden=!(sn>0);if(sn>0){$("stv").textContent=fmt(sn);$("stsub").textContent="Fra Apple Health"}}
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10),mi=ICONS[MEALICO[m]];
@@ -1049,62 +1071,63 @@ function quickAdd(f){
 $("filt").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;showN=15;$("filt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFoods()};
 $("qx").onclick=()=>{$("q").value="";showN=15;renderFoods();$("q").focus()};
 let picked=null,onQ=null;
-function openPick(f,sources){
- picked=f;showA("pick","pickscrim");$("pkn").textContent=f.n;
- $("pkpic").innerHTML=iconSvg(f.n).svg;
- $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g${f.serv?` · 1 portion = ${fmt(f.serv)} g`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
- $("pkmode").hidden=!pkPG(f);
- $("pkedit").hidden=!f.ean;
- pkMode="";setPkMode(f.per100&&!f.serv?"g":"p",true);
- $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
- pkTot();
-}
-let pkMode="p";
-const pkV=()=>+String($("pkg").value).replace(",",".")||0,pkSet=n=>$("pkg").value=String(n).replace(".",",");
+// enheder: p = portion, g100 = 100 g, g1 = 1 g
+let pkUnit="p";
+const pkV=()=>+String($("pkg").value).replace(",",".")||0,pkSet=n=>$("pkg").value=String(Math.round(n*100)/100).replace(".",",");
 // portionens vægt i gram (0 = ukendt). per100-varer har kun portioner, når serveringsstørrelsen er kendt (serv)
 const pkPG=f=>f.per100?(f.serv||0):(f.g||0);
-// faktor på varens k/p/c/f for mængden v i den valgte enhed
-const pkMul=v=>pkMode==="g"?v/(picked.per100?100:picked.g):(picked.per100?v*picked.serv/100:v);
-function setPkMode(m,first){
- const f=picked;if(!f)return;const PG=pkPG(f);if(m==="g"&&!f.per100&&!f.g)m="p";if(m==="p"&&!PG&&f.per100)m="g";
- const prev=pkV(),was=pkMode;pkMode=m;
- $("pkmode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
- $("pkl").textContent=m==="g"?"Mængde (g / ml)":"Antal portioner";
- $("pkg").step=m==="g"?1:.25;$("pkg").min=m==="g"?1:.25;
- pkSet(first?(m==="g"?(PG||f.g||100):1):(m==="g"?Math.round((was==="p"?prev:1)*PG):Math.round(prev/PG*4)/4||1));
- $("pkq").innerHTML=(m==="g"?[50,100,150,200,250].map(g=>[g,g+" g"]):[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]).map(([g,l])=>`<button type="button" data-g="${g}" aria-pressed="false">${l}</button>`).join("");
- pkTot();
+const pkUnits=f=>{const PG=pkPG(f),o=[];if(PG||!f.per100)o.push(["p",PG?`1 portion (${!f.per100&&f.ge?"ca. ":""}${fmt(PG)} g)`:"1 portion"]);if(f.per100||f.g)o.push(["g100","100 g"],["g1","1 g"]);return o};
+const pkUnitG=u=>u==="g1"?1:u==="g100"?100:pkPG(picked);
+const pkGrams=()=>pkV()*pkUnitG(pkUnit);
+// faktor på varens k/p/c/f
+const pkMul=()=>pkUnit==="p"&&!picked.per100?pkV():pkGrams()/(picked.per100?100:picked.g);
+const hhmm=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+function openPick(f,sources){
+ picked=f;$("pkn").textContent=f.n;
+ $("pkpic").innerHTML=iconSvg(f.n).svg;
+ $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g${f.serv?` · 1 portion = ${fmt(f.serv)} g`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
+ const us=pkUnits(f);pkUnit=f.per100&&!f.serv?"g100":"p";
+ $("pkunit").innerHTML=us.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");$("pkunit").value=pkUnit;$("pkunit").disabled=us.length<2;
+ $("pkmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");$("pkmeal").value=$("meal").value;
+ $("pktime").value=hhmm(new Date());
+ pkSet(1);
+ $("pkedit").hidden=!f.ean;
+ $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
+ pkTot();$("pick").scrollTop=0;showA("pick");
 }
-$("pkmode").onclick=e=>{const b=e.target.closest("[data-m]");if(b&&b.dataset.m!==pkMode)setPkMode(b.dataset.m)};
+$("pkunit").onchange=()=>{const g=pkGrams(),u=$("pkunit").value,ug=pkUnitG(u);pkUnit=u;if(g&&ug)pkSet(u==="g1"?Math.round(g):g/ug);pkTot()};
+$("pkmeal").onchange=()=>{$("meal").value=$("pkmeal").value};
+const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 function pkTot(){
- if(!picked)return;const v=pkV(),r=pkMul(v),g=x=>fmt(Math.round(x*r))+" g";
- $("pkt").textContent=fmt(picked.k*r);$("pkp").textContent=g(picked.p);$("pkc").textContent=g(picked.c);$("pkf").textContent=g(picked.f);
- $("pku").textContent=pkMode==="g"?"g":v===1?"portion":"portioner";
- const mz=$("pkmz")||document.body.appendChild(Object.assign(document.createElement("span"),{id:"pkmz",className:"pkmz"}));mz.textContent=$("pkg").value||"0";$("pkg").style.width=mz.offsetWidth+4+"px";
- $("pkq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===v));
- $("pkadd").textContent="Tilføj til "+mealName();
+ if(!picked)return;const r=pkMul(),k=picked.k*r,P=picked.p*r,C=picked.c*r,F=picked.f*r,g1=x=>fmt(Math.round(x*10)/10)+" g";
+ $("pkt").textContent=fmt(k);$("pkp").textContent=g1(P);$("pkc").textContent=g1(C);$("pkf").textContent=g1(F);
+ const ce=C*4,fe=F*9,pe=P*4,sum=ce+fe+pe;
+ const sh=sum>0?[ce/sum*100,fe/sum*100,pe/sum*100]:[0,0,0];
+ let pc=sh.map(Math.round);if(sum>0){const d=100-pc.reduce((a,b)=>a+b,0);pc[sh.indexOf(Math.max(...sh))]+=d}
+ $("pcc").textContent=pc[0]+"%";$("pcf").textContent=pc[1]+"%";$("pcp").textContent=pc[2]+"%";
+ const n=sh.filter(x=>x>0).length,gap=n>1?1.2:0;let at=0;
+ [["rgc",sh[0]],["rgf",sh[1]],["rgp",sh[2]]].forEach(([id,v])=>{const el=$(id),len=Math.max(0,v-gap);el.style.strokeDasharray=v>0?`${len} ${100-len}`:"0 100";el.style.strokeDashoffset=-at;at+=v});
+ $("pkbars").innerHTML=[["Kalorier",k,goal.k,"var(--acc)"],["Kulhydrater",C,goal.c,"var(--mc)"],["Fedt",F,goal.f,"var(--mf)"],["Protein",P,goal.p,"var(--mp)"]].map(([l,v,gl,c])=>{const q=pct(v,+gl);return `<div><i style="--w:${Math.min(100,q)}%;--bc:${c}"></i><b>${q}%</b><span>${l}</span></div>`}).join("");
 }
-// − / +: gram i trin af 10, portioner i halve
-function pkStep(d){
- const v=pkV();let n;
- if(pkMode==="g")n=Math.max(1,d>0?Math.floor(v/10)*10+10:Math.ceil(v/10)*10-10);
- else n=Math.max(.25,d>0?Math.floor(v*2)/2+.5:Math.ceil(v*2)/2-.5);
- pkSet(n);pkTot();
-}
-$("pkminus").onclick=()=>pkStep(-1);$("pkplus").onclick=()=>pkStep(1);
-const pickClose=()=>{hideA("pick","pickscrim");picked=null};
-$("pickscrim").onclick=()=>pickClose();
+const pickClose=()=>{hideA("pick");picked=null};
 $("pkg").addEventListener("input",pkTot);
-$("pkq").onclick=e=>{const b=e.target.closest("[data-g]");if(b){pkSet(b.dataset.g);pkTot()}};
+$("pkg").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("pkx").onclick=pickClose;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&picked&&!$("pick").hidden)pickClose()});
 $("pkadd").onclick=()=>{
- if(!picked)return;const f=picked,v=pkV();let ent;
- if(f.per100){
-  if(pkMode==="p"){const sv=f.serv;ent=addFood({n:`${f.n} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v||1)}
-  else{const g=v||100;ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
-  if(f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||v||100}).catch(()=>{});
- }else if(pkMode==="p")ent=addFood(f,v||1);
- else{const g=v||f.g,r=g/f.g;ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*r,p:f.p*r,c:f.c*r,f:f.f*r},1)}
+ if(!picked)return;const f=picked,v=pkV()||1;let ent;
+ $("meal").value=$("pkmeal").value;
+ const [hh,mm]=($("pktime").value||hhmm(new Date())).split(":").map(Number),d=parse(day);d.setHours(hh||0,mm||0,0,0);const t=d.getTime();
+ const base=f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"");
+ if(pkUnit==="p"){
+  if(f.per100){const sv=f.serv;ent=addFood({n:`${f.n} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
+  else ent=addFood(f,v,t);
+ }else{
+  const g=Math.round(pkGrams()*10)/10||100;
+  if(f.per100)ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1,t);
+  else{const rr=g/f.g;ent=addFood({n:`${base} (${fmt(g)} g)`,k:f.k*rr,p:f.p*rr,c:f.c*rr,f:f.f*rr},1,t)}
+ }
+ if(f.per100&&f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||Math.round(pkGrams())||100}).catch(()=>{});
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
  pickClose();f.onAdd?.();
 };
@@ -1157,8 +1180,8 @@ function renderWeek(){
 // ---------- handlinger ----------
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const mealName=()=>MEALS.find(m=>m[0]===$("meal").value)[1].toLowerCase();
-function addFood(f,q){
- const e={id:uid(),date:day,meal:$("meal").value,n:String(f.n).slice(0,120),k:+f.k||0,p:+f.p||0,c:+f.c||0,f:+f.f||0,q:q>0?q:1,t:Date.now()};
+function addFood(f,q,t){
+ const e={id:uid(),date:day,meal:$("meal").value,n:String(f.n).slice(0,120),k:+f.k||0,p:+f.p||0,c:+f.c||0,f:+f.f||0,q:q>0?q:1,t:t||Date.now()};
  S().add(e).catch(err=>flash(err?.code==="quota_exceeded"?"Lageret er fuldt. Slet gamle registreringer først.":"Kunne ikke gemme. Prøv igen."));
  return e;
 }
@@ -1179,7 +1202,7 @@ function renderEx(){
  $("exday").textContent=day===key(new Date())?"I dag":cap1(parse(day).toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"}));
  $("exact").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===exA));
  const xs=dayEx(day);
- $("exlist").innerHTML=xs.map(x=>`<li><span>${esc(x.a)}<small>${fmt(x.min)} min</small></span><b>${fmt(x.k)} kcal</b><button type="button" data-xdel="${esc(x.id)}" aria-label="Slet ${esc(x.a)}">×</button></li>`).join("");
+ $("exlist").innerHTML=xs.map(x=>`<li><span>${esc(x.a)}<small>${x.min?fmt(x.min)+" min":"Aktive kalorier"}</small></span><b>${fmt(x.k)} kcal</b><button type="button" data-xdel="${esc(x.id)}" aria-label="Slet ${esc(x.a)}">×</button></li>`).join("");
 }
 const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
 $("exact").innerHTML=ACTS.map(([a])=>`<button type="button" data-a="${a}" aria-pressed="false">${a}</button>`).join("");
@@ -1636,16 +1659,41 @@ Object.entries(saved.w||{}).forEach(([d,ml])=>water.set(d,ml));
 Object.entries(saved.wt||{}).forEach(([d,kg])=>weights.set(d,kg));
 (saved.x||[]).forEach(x=>x&&x.id&&exercise.set(x.id,x));
 Object.entries(saved.nt||{}).forEach(([d,t])=>notes.set(d,String(t)));
+Object.entries(saved.st||{}).forEach(([d,n])=>steps.set(d,+n));
 if(saved.g)goal=saved.g;
 const fillGoal=()=>{$("gk").value=goal.k;$("gp").value=goal.p;$("gc").value=goal.c;$("gf").value=goal.f;$("gwt").value=goal.wt||""};
 fillGoal();render();
+// ---------- Apple Health via Genveje: ?steps=8400&kcal=420&kg=79,5 ----------
+// tal kan komme med dansk formatering (1.234,5) eller enheder ("79,5 kg")
+function healthNum(x){
+ if(x==null)return NaN;let t=String(x).replace(/[^\d.,-]/g,"");if(!t)return NaN;
+ if(t.includes(",")&&t.includes("."))t=t.lastIndexOf(",")>t.lastIndexOf(".")?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,"");
+ else if(t.includes(","))t=/^\d{1,3}(,\d{3})+$/.test(t)?t.replace(/,/g,""):t.replace(",",".");
+ else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");
+ return parseFloat(t);
+}
+function healthImport(){
+ const u=new URLSearchParams(location.search);if(!["steps","kcal","kg"].some(k=>u.has(k)))return;
+ const d=/^\d{4}-\d{2}-\d{2}$/.test(u.get("date")||"")?u.get("date"):key(new Date()),got=[];
+ const st=Math.round(healthNum(u.get("steps"))),kc=Math.round(healthNum(u.get("kcal"))),kg=Math.round(healthNum(u.get("kg"))*10)/10;
+ if(st>=0&&st<200000){S().setSteps(d,st);got.push(fmt(st)+" skridt")}
+ if(kc>=0&&kc<10000){
+  const id="health-"+d;
+  if(kc>0){S().addEx({id,date:d,a:"Apple Health",min:0,k:kc,t:parse(d).getTime()+86399000});got.push(fmt(kc)+" kcal")}
+  else if(exercise.has(id))S().delEx(id);
+ }
+ if(kg>=25&&kg<400){S().setWeight(d,kg);got.push(String(kg).replace(".",",")+" kg")}
+ history.replaceState(null,"",location.pathname+location.hash);
+ if(got.length){day=d;render();setTimeout(()=>flash("Hentet fra Apple Health: "+got.join(", ")),300)}
+}
+healthImport();
 
 (async()=>{
  const [db,user]=await Promise.all([window.claude?.use?.("db").catch(()=>null),window.claude?.use?.("user").catch(()=>null)]);
  const id=db&&user?await user.id().catch(()=>null):null;
  if(!db||!id){$("sync").textContent="Gemmes kun i denne browser.";return}
  const prof=db.doc(`data/users/${id}/profile`);
- const food=prof.collection("food"),prods=prof.collection("products"),wgt=prof.collection("weight"),exc=prof.collection("exercise"),nts=prof.collection("notes");
+ const food=prof.collection("food"),prods=prof.collection("products"),wgt=prof.collection("weight"),exc=prof.collection("exercise"),nts=prof.collection("notes"),stp=prof.collection("steps");
  let timer=setTimeout(()=>$("sync").textContent="Kan ikke nå din gemte log endnu. Viser det, der ligger på denne enhed.",10000);
  store={
   add:async e=>{entries.set(e.id,e);render();await food.doc(e.id).set(e)},
@@ -1656,8 +1704,10 @@ fillGoal();render();
   delWeight:async d=>{weights.delete(d);render();await wgt.doc(d).delete()},
   addEx:async x=>{exercise.set(x.id,x);render();await exc.doc(x.id).set(x)},
   delEx:async id=>{exercise.delete(id);render();await exc.doc(id).delete()},
-  setNote:async(d,t)=>{t?notes.set(d,t):notes.delete(d);render();await (t?nts.doc(d).set({date:d,t}):nts.doc(d).delete())}
+  setNote:async(d,t)=>{t?notes.set(d,t):notes.delete(d);render();await (t?nts.doc(d).set({date:d,t}):nts.doc(d).delete())},
+  setSteps:async(d,n)=>{steps.set(d,n);render();await stp.doc(d).set({date:d,n})}
  };
+ stp.onSnapshot(s=>{steps=new Map(s.docs.map(d=>[d.id,+d.data().n]));lsSave();render()},()=>{});
  exc.onSnapshot(s=>{exercise=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));lsSave();render()},()=>{});
  nts.onSnapshot(s=>{notes=new Map(s.docs.map(d=>[d.id,String(d.data().t||"")]));lsSave();render()},()=>{});
  prof.onSnapshot(s=>{const g=s.exists&&s.data().goal;if(g&&g.k){goal={...g};fillGoal();render()}},()=>{});
