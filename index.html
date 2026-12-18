@@ -1832,11 +1832,19 @@ function healthImport(){
 healthImport();
 
 // ---------- sikkerhedskopi (fil) ----------
-$("bkout").onclick=()=>{
- lsSave();const j=localStorage.getItem(LS)||"{}",a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download=`kalorietaeller-${key(new Date())}.json`;
+$("bkout").onclick=async()=>{
+ lsSave();const j=localStorage.getItem(LS)||"{}",filename=`kalorietaeller-${key(new Date())}.json`,ok=`Kopi gemt med ${fmt(entries.size)} måltidsposter.`;
+ if(window.claude?.use){
+  // inde i Claude må siden kun gemme filer via downloads
+  const dl=await window.claude.use("downloads").catch(()=>null);
+  if(!dl){$("bkst").textContent="Kopier kan ikke gemmes her. Din log er gemt på din konto.";return}
+  try{await dl.save({filename,data:j});$("bkst").textContent=ok}catch{$("bkst").textContent="Kopien blev ikke gemt."}
+  return;
+ }
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download=filename;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- $("bkst").textContent=`Kopi gemt med ${fmt(entries.size)} måltidsposter.`;
+ $("bkst").textContent=ok;
 };
 $("bkin").onclick=()=>$("bkfile").click();
 $("bkfile").onchange=async()=>{
