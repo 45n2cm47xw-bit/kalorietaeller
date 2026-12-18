@@ -8,8 +8,6 @@
 <meta name="apple-mobile-web-app-title" content="Kalorier">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med et foto, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
 <style>
 :root{color-scheme:light dark;
@@ -19,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 h1{font-size:34px;line-height:1.1}h2{font-size:22px}h3{font-size:17px}
 .num{font-variant-numeric:tabular-nums}
@@ -42,10 +40,23 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .empty{color:var(--mute);font-size:15px;margin:4px 0 0}
 .top{display:flex;align-items:center;gap:8px;padding-top:8px}
+.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 4px 0}
+.dhead h2{font:700 34px/1.05 var(--fun);letter-spacing:-.01em;margin:0}
+.dhead small{display:block;color:var(--mute);font-size:16px;margin-top:4px}
+.wk{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -16px 0;padding:0 16px 2px;scroll-padding:0 16px}
+.wk::-webkit-scrollbar{display:none}
+.wk button{flex:0 0 calc((100% - 36px) / 7);scroll-snap-align:start;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;min-height:0;border-radius:14px;background:var(--card);font-weight:400}
+.wk span{font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.03em}
+.wk b{font-size:19px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.wk i{width:5px;height:5px;border-radius:50%;background:var(--acc);visibility:hidden}
+.wk .has i{visibility:visible}
+.wk [aria-selected=true]{background:var(--acc);color:#fff}
+.wk [aria-selected=true] span{color:rgba(255,255,255,.85)}
+.wk [aria-selected=true] i{background:#fff}
 .top>div{flex:1;text-align:center}
 .top small{display:block;color:var(--mute);font-size:13px}
 .round{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--card);font-size:22px;color:var(--acc)}
-#today{min-height:32px;padding:0 12px;border-radius:16px;font-size:14px;background:var(--card);color:var(--acc)}
+#today{min-height:34px;padding:0 14px;border-radius:17px;font-size:15px;background:var(--card);color:var(--acc);margin-bottom:2px}
 /* dashboard: ringe */
 :root{--kring:light-dark(#fbd3d0,#3a1413);--pring:light-dark(#e0dfff,#24234a);--cring:light-dark(#fbefb5,#3b3510);--mp:#7d7aff;--mc:light-dark(#f2b600,#ffd60a)}
 .rings{border-radius:22px;padding:20px 18px 16px}
@@ -83,18 +94,18 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 /* meals */
 .k{font-weight:600;font-variant-numeric:tabular-nums}
 /* måltider: tegneseriestil */
-:root{--fun:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;--ol:#1b1b1f}
+:root{--fun:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
 .meal{background:var(--card);border-radius:26px;padding:16px 16px 8px}
 .mh{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:4px}
 .mh h3{flex:1;font:600 23px/1.1 var(--fun);letter-spacing:.005em}
 .mh .mk{font:700 20px/1 var(--fun);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mh .mk small{font:600 13px var(--fun);color:var(--mute);margin-left:3px}
-.addm{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:#ff453a;border:2.5px solid var(--ol);display:grid;place-items:center;flex:none;transition:transform .08s}
+.addm{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--acc);border:0;display:grid;place-items:center;flex:none;transition:transform .08s}
 .addm:active{transform:scale(.92)}
 .addm svg{width:22px;height:22px}
 .meal ul{list-style:none;margin:0 0 4px;padding:0}
 .meal li button.it{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;background:none;border-radius:0;min-height:0;text-align:start;font-weight:inherit;justify-content:stretch}
-.pic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);flex:none}
+.pic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
 .pic svg{width:42px;height:42px}
 .meal .n{font:600 18px/1.2 var(--fun);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meal .s{display:block;font-size:13.5px;color:var(--mute);margin-top:3px;font-weight:400}
@@ -122,11 +133,11 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 #pick .seg button{font:600 16px var(--fun);min-height:36px;border-radius:11px}
 #pick .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
 .pkamt{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:20px}
-.pkamt .st{width:62px;height:62px;min-height:62px;padding:0;border-radius:20px;display:grid;place-items:center;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);transition:transform .08s}
-.pkamt .st:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol)}
+.pkamt .st{width:62px;height:62px;min-height:62px;padding:0;border-radius:20px;display:grid;place-items:center;transition:transform .08s}
+.pkamt .st:active{transform:scale(.94)}
 .pkamt .st svg{width:26px;height:26px}
-.pkamt .m{background:var(--ink);color:var(--card)}
-.pkamt .p{background:#ff453a}
+.pkamt .m{background:var(--fill);color:var(--ink)}
+.pkamt .p{background:var(--acc);color:#fff}
 .pkamt .val{display:flex;align-items:baseline;justify-content:center;gap:3px;background:var(--fill);border-radius:20px;min-height:62px;padding:0 10px;cursor:text}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #pick .val input{background:none;border:0;padding:0;min-height:62px;width:3ch;max-width:100%;text-align:center;font:700 34px/1 var(--fun);color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
@@ -145,13 +156,13 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .pkmac div{border-radius:16px;padding:10px 4px;text-align:center;background:var(--fill)}
 .pkmac b{display:block;font:700 20px/1.1 var(--fun);font-variant-numeric:tabular-nums}
 .pkmac span{font:600 12px var(--fun);letter-spacing:.03em;color:var(--mute)}
-#pick .pkbtn{width:100%;min-height:58px;margin-top:18px;border-radius:18px;background:#ff453a;color:#1b1b1f;font:700 21px var(--fun);border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);transition:transform .08s}
-#pick .pkbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+#pick .pkbtn{width:100%;min-height:56px;margin-top:18px;border-radius:16px;background:var(--acc);color:#fff;font:600 18px var(--fun);transition:transform .08s}
+#pick .pkbtn:active{transform:scale(.98)}
 #pksrc:not(:empty){margin-top:12px}
 .psheet{max-height:88vh;overflow:auto;overscroll-behavior:contain;padding-left:20px;padding-right:20px}
 .phd{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:12px;align-items:start;margin-top:6px}
 .phd h3{font:600 23px/1.15 var(--fun)}
-.psheet .pri{min-height:56px;border-radius:18px;background:#ff453a;color:#1b1b1f;font:700 20px var(--fun);border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol)}
+.psheet .pri{min-height:54px;border-radius:16px;font:600 18px var(--fun)}
 #pick .pkedit{background:none;color:var(--mute);font:600 15px var(--fun);min-height:40px;margin-top:8px;width:100%;text-decoration:underline;text-underline-offset:3px}
 /* søgeliste i tegneseriestil */
 .list button{padding:12px 2px;min-height:60px}
@@ -301,8 +312,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <body>
 <div class="app">
 <section class="screen" id="s-today">
- <div class="top"><button class="round" id="prev" aria-label="Forrige dag">‹</button><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button class="round" id="next" aria-label="Næste dag">›</button></div>
- <div style="text-align:center;margin-top:-6px"><button id="today">Gå til i dag</button></div>
+ <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
+ <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
  <div class="card rings">
   <div class="rwrap">
    <svg viewBox="0 0 120 120" role="img" aria-label="Ringe for kalorier, protein og kulhydrat">
@@ -459,9 +470,9 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <div class="pkhd"><span class="pkpic" id="pkpic"></span><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><button type="button" class="pkx" id="pkx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>
      <div class="seg" id="pkmode" role="group" aria-label="Enhed" hidden><button type="button" data-m="p" aria-pressed="true">Portioner</button><button type="button" data-m="g" aria-pressed="false">Gram</button></div>
      <div class="pkamt">
-      <button type="button" class="st m" id="pkminus" aria-label="Mindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+      <button type="button" class="st m" id="pkminus" aria-label="Mindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
       <label class="val"><span class="vh" id="pkl">Mængde (g / ml)</span><input id="pkg" type="text" value="100" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="pku">g</span></label>
-      <button type="button" class="st p" id="pkplus" aria-label="Mere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg></button>
+      <button type="button" class="st p" id="pkplus" aria-label="Mere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
      </div>
      <div class="chips pkchips" id="pkq"></div>
      <div class="pktot" aria-live="polite"><b id="pkt">0</b><span>kcal</span></div>
@@ -820,7 +831,7 @@ const ICON_RULES=[
 function iconFor(name){const n=" "+String(name).toLowerCase()+" ";for(const [k,re] of ICON_RULES)if(re.test(n))return k;return "plate"}
 function iconSvg(name){const [bg,svg]=ICONS[iconFor(name)];return {bg,svg:`<svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg>`}}
 
-const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg>';
+const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
 // del et gemt navn op i titel, mængde og kæde: "Rugbrød, 1 skive (50 g)" -> Rugbrød / 1 skive · 50 g
 function splitName(n){
  let t=String(n),amt=[],chain="";
@@ -833,7 +844,7 @@ function render(){
  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),old=day<shift(today,-1);
  $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
  $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
- $("next").disabled=day>=today;$("today").hidden=day===today;
+ $("today").hidden=day===today;renderStrip(today);
  const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
  $("left").textContent=fmt(Math.abs(left));
  $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over";
@@ -1016,8 +1027,19 @@ function flash(msg,undo){
  clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,5000);
 }
 $("undo").onclick=()=>{undoFn?.();$("toast").hidden=true};
-$("prev").onclick=()=>{day=shift(day,-1);render()};
-$("next").onclick=()=>{day=shift(day,1);render()};
+// ugestrimmel: de sidste 60 dage, kan rulles tilbage; prik = dage med registreret mad
+const WD=["SØN","MAN","TIR","ONS","TOR","FRE","LØR"];
+let wkSig="";
+function renderStrip(today){
+ const has=new Set([...entries.values()].map(e=>e.date)),days=[];
+ for(let i=59;i>=0;i--)days.push(shift(today,-i));
+ const sig=today+day+days.filter(d=>has.has(d)).join();if(sig===wkSig)return;wkSig=sig;
+ const el=$("wk"),keep=el.scrollLeft,first=!el.children.length;
+ el.innerHTML=days.map(d=>{const dt=parse(d);return `<button type="button" role="tab" data-day="${d}" aria-selected="${d===day}" class="${has.has(d)?"has":""}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i></i></button>`}).join("");
+ const sel=el.querySelector('[aria-selected="true"]');
+ if(first||!sel)el.scrollLeft=el.scrollWidth;else{el.scrollLeft=keep;const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left<c.left||r.right>c.right)sel.scrollIntoView({inline:"center",block:"nearest"})}
+}
+$("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!==day){day=b.dataset.day;render()}};
 $("today").onclick=()=>{day=key(new Date());render()};
 $("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render()}};
 // ---------- faner ----------
