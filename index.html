@@ -557,6 +557,31 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 :root[data-skin=white] .tabs2{border-color:#e5e5ea}
 #edchips[hidden]{display:none}
 #flist .fr b,#onlist button b,.meal .it2 .n,#pkn,#edn{white-space:normal;overflow-wrap:anywhere}
+
+/* ---------- bløde overgange overalt, med samme fjedrende "pop" som plus-menuen ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sink{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes soft{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dayIn{from{opacity:0;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(12px) scale(.96)}}
+#p-search,#p-scan,#p-custom,#p-ai,#calcout,.opened{animation:rise .38s cubic-bezier(.34,1.25,.64,1) both}
+.closing{animation:sink .18s ease-in both}
+#flist.swap{animation:soft .28s ease-out both}
+.dayswap{animation:dayIn .34s cubic-bezier(.22,1,.36,1) both}
+.toast{animation:toastIn .38s cubic-bezier(.34,1.3,.64,1) both}
+.toast.out{animation:toastOut .22s ease-in both;pointer-events:none}
+.cam .camv{animation:rise .4s cubic-bezier(.34,1.2,.64,1) both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* pile på fold-ud-punkterne, der drejer med */
+#calcd>summary{list-style:none}#calcd>summary::-webkit-details-marker{display:none}
+#calcd>summary::after,#ednut>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .32s cubic-bezier(.34,1.3,.64,1)}
+#calcd.isopen>summary::after,#ednut.isopen>summary::after{transform:translateY(2px) rotate(-135deg)}
+/* knapper giver efter, når man trykker */
+.pri,.acts2 button,.meal .logb,.skins button,.exchips button,.menu button,.lrow,.it2,.pill button,.wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
+.pri:active,.acts2 button:active,.meal .logb:active,.skins button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
+.menu button:active,.lrow:active,.it2:active{transform:scale(.98)}
+.pill button:active,.wk button:active,.tabs2 button:active{transform:scale(.93)}
 </style>
 </head>
 <body>
@@ -1147,8 +1172,11 @@ function splitName(n){
  for(let i=0;i<3;i++){const m=t.match(/(?:,\s*|\s*\()([^,()]*\d[^,()]*?(?:g|ml|cl|l|stk\.?|skive|skiver|kop|portion|glas|st)\b[^,()]*)\)?$/i);if(!m||m.index<2)break;amt.unshift(m[1].trim());t=t.slice(0,m.index).trim()}
  return {t,amt:amt.join(" · "),chain};
 }
+let animDay=null;
 function render(){
  const today=key(new Date());
+ if(animDay!==null&&animDay!==day&&!$("s-today").hidden){const dx=day>animDay?"22px":"-22px";for(const el of [$("kcal"),document.querySelector(".macs2"),$("meals"),...document.querySelectorAll("#s-today .lcard")]){el.style.setProperty("--dx",dx);replay(el,"dayswap")}}
+ animDay=day;
  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),old=day<shift(today,-1);
  $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
  $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
@@ -1265,7 +1293,7 @@ function quickAdd(f){
  else ent=addFood(f,1);
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
 }
-$("filt").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;showN=15;$("filt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFoods()};
+$("filt").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;showN=15;$("filt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFoods();replay($("flist"),"swap")};
 $("qx").onclick=()=>{$("q").value="";showN=15;renderFoods();$("q").focus()};
 let picked=null,onQ=null;
 // enheder: p = portion, g100 = 100 g, g1 = gram, ml1 = milliliter (regnes som 1 ml = 1 g)
@@ -1405,10 +1433,27 @@ function addFood(f,q,t){
 }
 let undoFn=null,tt;
 function flash(msg,undo){
- $("tmsg").textContent=msg;$("undo").hidden=!undo;undoFn=undo;$("toast").hidden=false;
- clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,5000);
+ $("tmsg").textContent=msg;$("undo").hidden=!undo;undoFn=undo;
+ const t=$("toast");if(!t.hidden&&!t.classList.contains("out"))replay(t);showA("toast");
+ clearTimeout(tt);tt=setTimeout(()=>hideA("toast"),5000);
 }
-$("undo").onclick=()=>{undoFn?.();$("toast").hidden=true};
+$("undo").onclick=()=>{undoFn?.();clearTimeout(tt);hideA("toast")};
+// start en CSS-animation forfra (med en klasse, eller elementets egen animation)
+// klassen fjernes igen, når animationen er færdig, så den ikke kører en gang til, når skærmen vises igen
+function replay(el,cls){if(!el)return;if(cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener("animationend",function f(e){if(e.target!==el)return;el.classList.remove(cls);el.removeEventListener("animationend",f)})}else{el.style.animation="none";void el.offsetWidth;el.style.animation=""}}
+// fold-ud-punkter: indholdet glider ind ved åbning og ud ved lukning
+document.querySelectorAll("details").forEach(d=>{
+ d.classList.toggle("isopen",d.open);
+ d.querySelector(":scope>summary").addEventListener("click",e=>{
+  e.preventDefault();const kids=[...d.children].filter(c=>c.tagName!=="SUMMARY");clearTimeout(d._t);
+  if(!d.classList.contains("isopen")){d.open=true;d.classList.add("isopen");kids.forEach(c=>{c.classList.remove("closing");replay(c,"opened")});return}
+  d.classList.remove("isopen");
+  if(RM.matches){d.open=false;return}
+  kids.forEach(c=>{c.classList.remove("opened");c.classList.add("closing")});
+  d._t=setTimeout(()=>{d.open=false;kids.forEach(c=>c.classList.remove("closing"))},180);
+ });
+ d.addEventListener("toggle",()=>d.classList.toggle("isopen",d.open));
+});
 // ---------- motion ----------
 function dayEx(k){return [...exercise.values()].filter(x=>x.date===k).sort((a,b)=>a.t-b.t)}
 const ACTS=[["Gang",3.5],["Løb",9.8],["Cykling",7.5],["Styrketræning",5],["Svømning",7],["Fodbold",7],["Dans",5.5],["Andet",5]];
@@ -1585,6 +1630,7 @@ $("calc").onsubmit=e=>{
  const p=Math.round(w*1.6),f=Math.round(target*.28/9),c=Math.max(0,Math.round((target-p*4-f*9)/4));
  const o=$("calcout");o.hidden=false;
  o.innerHTML=`${how}<br>Forslag til mål: <b>${fmt(target)} kcal</b> · protein ${p} g · kulhydrat ${c} g · fedt ${f} g.${teen&&aim<0?`<p style="margin:8px 0 0">Du vokser stadig, og kroppen skal have nok energi til det. Vil du tabe dig, så tal med din læge først.</p>`:""}<div style="margin-top:10px"><button class="pri" type="button" id="usecalc">Brug dette mål</button></div>`;
+ replay(o);
  $("usecalc").onclick=()=>{$("gk").value=target;$("gp").value=p;$("gc").value=c;$("gf").value=f;$("gform").requestSubmit()};
 };
 
@@ -1930,7 +1976,7 @@ function setSkin(t){
  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=SKINBG[t]||(i?"#141925":"#f2f4f8"));
  $("skins").querySelectorAll("[data-skin]").forEach(b=>b.setAttribute("aria-checked",b.dataset.skin===t));
 }
-$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(b)setSkin(b.dataset.skin)};
+$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const go=()=>setSkin(b.dataset.skin);if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()};
 setSkin(document.documentElement.dataset.skin||"navy");
 
 // ---------- sikkerhedskopi (fil) ----------
