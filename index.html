@@ -148,6 +148,7 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 #pick .pkbtn{width:100%;min-height:58px;margin-top:18px;border-radius:18px;background:#ff453a;color:#1b1b1f;font:700 21px var(--fun);border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);transition:transform .08s}
 #pick .pkbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
 #pksrc:not(:empty){margin-top:12px}
+#pick .pkedit{background:none;color:var(--mute);font:600 15px var(--fun);min-height:40px;margin-top:8px;width:100%;text-decoration:underline;text-underline-offset:3px}
 /* søgeliste i tegneseriestil */
 .list button{padding:12px 2px;min-height:60px}
 .list button>span{font-weight:600;font-size:17.5px;line-height:1.25}
@@ -341,22 +342,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <button type="button" data-cat="max" aria-pressed="false">Max</button>
      <button type="button" data-cat="port" aria-pressed="false">Portioner</button>
     </div>
-    <div class="scrim" id="pickscrim" hidden></div>
-    <div class="prod sheet pk" id="pick" role="dialog" aria-labelledby="pkn" hidden>
-     <div class="grab"></div>
-     <div class="pkhd"><span class="pkpic" id="pkpic"></span><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><button type="button" class="pkx" id="pkx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>
-     <div class="seg" id="pkmode" role="group" aria-label="Enhed" hidden><button type="button" data-m="p" aria-pressed="true">Portioner</button><button type="button" data-m="g" aria-pressed="false">Gram</button></div>
-     <div class="pkamt">
-      <button type="button" class="st m" id="pkminus" aria-label="Mindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
-      <label class="val"><span class="vh" id="pkl">Mængde (g / ml)</span><input id="pkg" type="text" value="100" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="pku">g</span></label>
-      <button type="button" class="st p" id="pkplus" aria-label="Mere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg></button>
-     </div>
-     <div class="chips pkchips" id="pkq"></div>
-     <div class="pktot" aria-live="polite"><b id="pkt">0</b><span>kcal</span></div>
-     <div class="pkmac"><div><b id="pkp">0 g</b><span>PROTEIN</span></div><div><b id="pkc">0 g</b><span>KULHYDRAT</span></div><div><b id="pkf">0 g</b><span>FEDT</span></div></div>
-     <button class="pri pkbtn" id="pkadd" type="button">Tilføj</button>
-     <div class="src" id="pksrc"></div>
-    </div>
     <div class="list" id="flist"></div>
     <button type="button" id="more" hidden>Vis flere</button>
     <div id="online" hidden style="margin-top:10px"><button id="ongo" style="width:100%">Søg efter mærkevarer online</button><div class="list" id="onlist" style="max-height:none"></div></div>
@@ -395,10 +380,10 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
       <label>Fedt g<input id="pf" type="number" min="0" step="0.1" inputmode="decimal"></label>
      </div>
      <div class="grid2" style="align-items:end">
-      <label>Mængde du spiser (g / ml)<input id="pg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
-      <div><span class="note" style="margin:0">I alt</span><div class="total" id="ptotal">0 kcal</div></div>
+      <label>1 portion (g / ml)<input id="pg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+      <div><span class="note" style="margin:0">Pr. portion</span><div class="total" id="ptotal">0 kcal</div></div>
      </div>
-     <button class="pri" type="submit">Gem vare og tilføj</button>
+     <button class="pri" type="submit">Gem og vælg mængde</button>
      <div class="src" id="psrc"></div>
     </form>
    </div>
@@ -479,6 +464,23 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 </section>
 </div>
 <div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:#e5202e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 1.400 danske fødevarer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
+    <div class="scrim" id="pickscrim" hidden></div>
+    <div class="prod sheet pk" id="pick" role="dialog" aria-labelledby="pkn" hidden>
+     <div class="grab"></div>
+     <div class="pkhd"><span class="pkpic" id="pkpic"></span><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><button type="button" class="pkx" id="pkx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>
+     <div class="seg" id="pkmode" role="group" aria-label="Enhed" hidden><button type="button" data-m="p" aria-pressed="true">Portioner</button><button type="button" data-m="g" aria-pressed="false">Gram</button></div>
+     <div class="pkamt">
+      <button type="button" class="st m" id="pkminus" aria-label="Mindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+      <label class="val"><span class="vh" id="pkl">Mængde (g / ml)</span><input id="pkg" type="text" value="100" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="pku">g</span></label>
+      <button type="button" class="st p" id="pkplus" aria-label="Mere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/></svg></button>
+     </div>
+     <div class="chips pkchips" id="pkq"></div>
+     <div class="pktot" aria-live="polite"><b id="pkt">0</b><span>kcal</span></div>
+     <div class="pkmac"><div><b id="pkp">0 g</b><span>PROTEIN</span></div><div><b id="pkc">0 g</b><span>KULHYDRAT</span></div><div><b id="pkf">0 g</b><span>FEDT</span></div></div>
+     <button class="pri pkbtn" id="pkadd" type="button">Tilføj</button>
+     <button type="button" class="pkedit" id="pkedit" hidden>Ret næringsværdier</button>
+     <div class="src" id="pksrc"></div>
+    </div>
 <div class="scrim" id="edscrim" hidden style="z-index:24"></div>
 <div class="prod sheet" id="ed" role="dialog" aria-label="Ret vare" hidden>
  <div class="grab"></div>
@@ -833,7 +835,7 @@ function render(){
   return `<div class="meal"><div class="mh"><h3>${label}</h3>${es.length?`<span class="mk">${fmt(mk)}<small>kcal</small></span>`:""}<button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
  renderFoods();renderWeek();renderWeight();
 }
-const prodItem=p=>({n:`${p.n} (${fmt(p.g)} g)`,k:p.k*p.g/100,p:p.p*p.g/100,c:p.c*p.g/100,f:p.f*p.g/100,tag:"gemt"});
+const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:"gemt, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
 const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
@@ -885,29 +887,32 @@ let picked=null,onQ=null;
 function openPick(f,sources){
  picked=f;$("pick").hidden=$("pickscrim").hidden=false;$("pkn").textContent=f.n;
  $("pkpic").innerHTML=iconSvg(f.n).svg;
- $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
- $("pkmode").hidden=!!f.per100||!f.g;
- setPkMode(f.per100?"g":"p",true);
+ $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g${f.serv?` · 1 portion = ${fmt(f.serv)} g`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
+ $("pkmode").hidden=!pkPG(f);
+ $("pkedit").hidden=!f.ean;
+ pkMode="";setPkMode(f.per100&&!f.serv?"g":"p",true);
  $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
  pkTot();
 }
 let pkMode="p";
 const pkV=()=>+String($("pkg").value).replace(",",".")||0,pkSet=n=>$("pkg").value=String(n).replace(".",",");
-// gram-tilstand: per100-varer regner pr. 100 g, portionsvarer med kendt vægt regner pr. portionens gram
-const pkDiv=()=>pkMode==="g"?(picked.per100?100:picked.g):1;
+// portionens vægt i gram (0 = ukendt). per100-varer har kun portioner, når serveringsstørrelsen er kendt (serv)
+const pkPG=f=>f.per100?(f.serv||0):(f.g||0);
+// faktor på varens k/p/c/f for mængden v i den valgte enhed
+const pkMul=v=>pkMode==="g"?v/(picked.per100?100:picked.g):(picked.per100?v*picked.serv/100:v);
 function setPkMode(m,first){
- const f=picked;if(!f)return;if(m==="g"&&!f.per100&&!f.g)m="p";
+ const f=picked;if(!f)return;const PG=pkPG(f);if(m==="g"&&!f.per100&&!f.g)m="p";if(m==="p"&&!PG&&f.per100)m="g";
  const prev=pkV(),was=pkMode;pkMode=m;
  $("pkmode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
  $("pkl").textContent=m==="g"?"Mængde (g / ml)":"Antal portioner";
  $("pkg").step=m==="g"?1:.25;$("pkg").min=m==="g"?1:.25;
- pkSet(first?(m==="g"?(f.g||100):1):(m==="g"?Math.round((was==="p"?prev:1)*f.g):Math.round(prev/f.g*4)/4||1));
+ pkSet(first?(m==="g"?(PG||f.g||100):1):(m==="g"?Math.round((was==="p"?prev:1)*PG):Math.round(prev/PG*4)/4||1));
  $("pkq").innerHTML=(m==="g"?[50,100,150,200,250].map(g=>[g,g+" g"]):[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]).map(([g,l])=>`<button type="button" data-g="${g}" aria-pressed="false">${l}</button>`).join("");
  pkTot();
 }
 $("pkmode").onclick=e=>{const b=e.target.closest("[data-m]");if(b&&b.dataset.m!==pkMode)setPkMode(b.dataset.m)};
 function pkTot(){
- if(!picked)return;const v=pkV(),r=v/pkDiv(),g=x=>fmt(Math.round(x*r))+" g";
+ if(!picked)return;const v=pkV(),r=pkMul(v),g=x=>fmt(Math.round(x*r))+" g";
  $("pkt").textContent=fmt(picked.k*r);$("pkp").textContent=g(picked.p);$("pkc").textContent=g(picked.c);$("pkf").textContent=g(picked.f);
  $("pku").textContent=pkMode==="g"?"g":v===1?"portion":"portioner";
  const mz=$("pkmz")||document.body.appendChild(Object.assign(document.createElement("span"),{id:"pkmz",className:"pkmz"}));mz.textContent=$("pkg").value||"0";$("pkg").style.width=mz.offsetWidth+4+"px";
@@ -928,15 +933,17 @@ $("pkg").addEventListener("input",pkTot);
 $("pkq").onclick=e=>{const b=e.target.closest("[data-g]");if(b){pkSet(b.dataset.g);pkTot()}};
 $("pkx").onclick=pickClose;
 $("pkadd").onclick=()=>{
- if(!picked)return;const f=picked;
- if(pkMode==="p"){const q=pkV()||1,ent=addFood(f,q);flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));pickClose();return}
- if(!f.per100){const g=pkV()||f.g,r=g/f.g,ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*r,p:f.p*r,c:f.c*r,f:f.f*r},1);flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));pickClose();return}
- const g=pkV()||100;
- if(f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g}).catch(()=>{});
- const ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1);
+ if(!picked)return;const f=picked,v=pkV();let ent;
+ if(f.per100){
+  if(pkMode==="p"){const sv=f.serv;ent=addFood({n:`${f.n} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v||1)}
+  else{const g=v||100;ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
+  if(f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||v||100}).catch(()=>{});
+ }else if(pkMode==="p")ent=addFood(f,v||1);
+ else{const g=v||f.g,r=g/f.g;ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*r,p:f.p*r,c:f.c*r,f:f.f*r},1)}
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
- pickClose();
+ pickClose();f.onAdd?.();
 };
+$("pkedit").onclick=()=>{const f=picked;if(!f?.ean)return;pickClose();if($("p-scan").hidden)$("t-scan").click();showProd({ean:f.ean,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||100},"Ret vare");$("prod").scrollIntoView({block:"start",behavior:"smooth"})};
 let onBusy=false,onRes=[];
 const ONLBL="Søg efter mærkevarer online";
 // Open Food Facts-søgning (uden for Claude): først varer solgt i Danmark, ellers hele verden
@@ -1173,7 +1180,7 @@ async function offLookup(code){
    const j=await r.json();const pr=j?.product;if(!(j?.status===1&&pr))continue;
    const nu=pr.nutriments||{},n=[pr.brands?.split(",")[0],pr.product_name_da||pr.product_name,pr.quantity].filter(Boolean).join(" ").trim();
    let k=nu["energy-kcal_100g"];if(k==null&&nu["energy-kj_100g"]!=null)k=nu["energy-kj_100g"]/4.184;
-   return {n:String(n||"").slice(0,100),k:k!=null?Math.round(+k*10)/10:null,p:nu.proteins_100g,c:nu.carbohydrates_100g,f:nu.fat_100g,g:Math.round(+pr.serving_quantity)||100,url:`https://world.openfoodfacts.org/product/${c}`};
+   return {n:String(n||"").slice(0,100),k:k!=null?Math.round(+k*10)/10:null,p:nu.proteins_100g,c:nu.carbohydrates_100g,f:nu.fat_100g,g:Math.round(+pr.serving_quantity)||100,sq:Math.round(+pr.serving_quantity)||0,url:`https://world.openfoodfacts.org/product/${c}`};
   }catch{}
  }
  return null;
@@ -1232,15 +1239,22 @@ Return JSON only: {"name":"exact product name","kcal":per 100 g or ml or null,"p
 const ptotal=()=>$("ptotal").textContent=fmt((+$("pk").value||0)*(+$("pg").value||0)/100)+" kcal";
 ["pk","pg"].forEach(i=>$(i).addEventListener("input",ptotal));
 let looking=false;
+// fundet vare med næringsværdier: åbn mængde-arket for netop den vare
+function scanFound(p,msg,sources){
+ if(!(p.n&&p.k!=null)){showProd(p,"Fundet vare",sources);return}
+ $("prod").hidden=true;stat(msg);
+ openPick({n:p.n,k:+p.k||0,p:+p.p||0,c:+p.c||0,f:+p.f||0,per100:true,g:p.sq||p.g||100,serv:p.sq||0,save:p.ean,ean:p.ean,
+  onAdd:()=>{$("ean").value="";stat("Tilføjet. Scan den næste vare, når du er klar.")}},sources);
+}
 async function lookup(code){
  if(looking)return;
  if(!validEAN(code)){stat("Det ligner ikke en gyldig stregkode. Tjek tallene.");return}
  const mine=products.get(code);
- if(mine){stat("Fundet blandt dine gemte varer.");showProd(mine,mine.n);return}
+ if(mine){scanFound({...mine,sq:mine.g},"Fundet blandt dine gemte varer.");return}
  if(!window.claude){
   looking=true;$("eango").disabled=true;stat("Slår varen op i Open Food Facts…");
   const o=await offLookup(code);looking=false;$("eango").disabled=false;
-  if(o&&o.n&&o.k!=null){stat("Fundet i Open Food Facts. Tjek værdierne mod pakken.");showProd({ean:code,n:o.n,k:o.k,p:+o.p||0,c:+o.c||0,f:+o.f||0,g:o.g},"Fundet vare",[{url:o.url,title:"Open Food Facts"}]);return}
+  if(o&&o.n&&o.k!=null){scanFound({ean:code,n:o.n,k:o.k,p:+o.p||0,c:+o.c||0,f:+o.f||0,g:o.g,sq:o.sq},"Fundet i Open Food Facts. Tjek værdierne mod pakken.",[{url:o.url,title:"Open Food Facts"}]);return}
   if(o&&o.n){stat("Fundet, men uden næringsindhold. Udfyld tallene fra pakken.");showProd({ean:code,n:o.n,g:o.g},"Fundet vare",[{url:o.url,title:"Open Food Facts"}]);return}
  }
  if(!sample){stat("Varen er ny. Udfyld næringsindholdet fra pakken, så husker appen den næste gang.");showProd({ean:code,g:100},"Ny vare");return}
@@ -1259,8 +1273,8 @@ Only name a product if a source ties it to this barcode. Only give nutrition val
    stat("Fandt varen, men ikke næringsindholdet. Fotografér næringsdeklarationen, eller tryk på Find værdier ud fra navnet.");
    showProd({ean:code,n:nm,g:100},"Fundet vare",Array.isArray(out.sources)?out.sources:[]);
   }else if(nm){
-   stat("Fundet. Tjek værdierne mod pakken, og ret dem hvis nødvendigt.");
-   showProd({ean:code,n:nm,k:+out.kcal||0,p:+out.protein||0,c:+out.carbs||0,f:+out.fat||0,g:Math.round(+out.portion)||100},"Fundet vare",Array.isArray(out.sources)?out.sources:[]);
+   const sq=Math.round(+out.portion)||0;
+   scanFound({ean:code,n:nm,k:+out.kcal||0,p:+out.protein||0,c:+out.carbs||0,f:+out.fat||0,g:sq||100,sq},"Fundet. Tjek værdierne mod pakken, og ret dem hvis nødvendigt.",Array.isArray(out.sources)?out.sources:[]);
   }else{
    stat("Varen blev ikke fundet. Udfyld næringsindholdet fra pakken, så husker appen den næste gang.");
    showProd({ean:code,g:100},"Ny vare");
@@ -1275,9 +1289,7 @@ $("prod").onsubmit=e=>{
  const p={ean:cur.ean,n:$("pn").value.trim(),k:+$("pk").value||0,p:+$("pp").value||0,c:+$("pc").value||0,f:+$("pf").value||0,g:+$("pg").value||100};
  if(!p.n)return;
  S().saveProd(p).catch(()=>{});
- const ent=addFood(prodItem(p),1);
- flash(`Tilføjede ${p.n} til ${mealName()}`,()=>S().del(ent.id));
- $("prod").hidden=true;$("ean").value="";stat("Gemt. Varen findes nu også under Fødevarer.");cur=null;
+ cur=null;scanFound({...p,sq:p.g},"Gemt. Varen findes nu også under Fødevarer.");
 };
 
 // ---------- vægt ----------
