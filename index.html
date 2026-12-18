@@ -504,6 +504,27 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .pkpic,#edpic{display:none}
 .pkhd{grid-template-columns:minmax(0,1fr)}
 #ed .hd{grid-template-columns:minmax(0,1fr) auto}
+/* søgning som MyFitnessPal */
+#s-add .aback{background:none;width:40px;height:40px;min-height:40px}
+.mealsel2 select{color:var(--ink);font-size:18px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+#s-add .sbox{background:var(--card);box-shadow:none;border-radius:10px;min-height:42px;padding:0 8px 0 12px;margin-top:2px}
+#s-add .sbox:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}
+#s-add .sbox>svg{width:19px;height:19px;color:var(--mute)}
+#s-add .sbox input{min-height:40px;font-size:16px}
+.acts2 button{background:var(--card);color:var(--ink);font-size:13.5px;font-weight:500;padding:12px 6px 10px;border-radius:10px}
+.tabs2{gap:0;margin:14px -16px 0;padding:0 8px}
+.tabs2 button{flex:1 0 auto;padding:6px 10px 9px;font-size:15px;font-weight:500;color:var(--mute);box-shadow:inset 0 -2px 0 transparent}
+.tabs2 button[aria-pressed=true]{color:var(--acc);font-weight:600;box-shadow:inset 0 -2.5px 0 var(--acc)}
+#flist .lh{font-size:17px;font-weight:700;margin:16px 0 2px}
+#p-search #flist.list,#p-search #onlist.list{gap:0;margin-top:0}
+#flist .fr,#onlist button{background:none;border-radius:0;padding:0;min-height:62px;border-bottom:.5px solid var(--line)}
+#flist .fr>button:first-child{padding:10px 0}
+#flist .fr b,#onlist button b{font-size:16px;font-weight:500}
+#flist .fr small,#onlist button small{font-size:13.5px}
+#flist .qadd{width:32px;height:32px;min-height:32px;background:var(--acc)}
+#flist .qadd svg{width:16px;height:16px}
+#flist .qadd svg path{stroke:#fff}
+#onlist button{padding:10px 0}
 </style>
 </head>
 <body>
