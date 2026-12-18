@@ -551,6 +551,16 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #ednut summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
 #ednut summary::-webkit-details-marker{display:none}
 #ednut .grid4{margin-top:4px}
+
+/* ---------- gennemgang: rettelser ---------- */
+.pkx{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--fill);color:var(--mute);display:grid;place-items:center;flex:none}
+.pkx svg{width:14px;height:14px}
+.exchips button[aria-pressed=true]{background:var(--acc);color:#fff}
+.ptl{margin:0;font-size:19px}
+:root[data-skin=white] .sbox,:root[data-skin=white] .acts2 button{background:#f2f2f7;box-shadow:none}
+:root[data-skin=white] .tabs2{border-color:#e5e5ea}
+#edchips[hidden]{display:none}
+#flist .fr b,#onlist button b,.meal .it2 .n,#pkn,#edn{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -571,7 +581,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
    <div><span>Protein</span><b class="num"><span id="rp">0</span> g <small>/ <span id="rpg">120</span></small></b><i><em id="bp" style="background:var(--mp)"></em></i></div>
   </div>
  </div>
- <p class="status" id="sync" style="margin:-4px 0 0">Henter din log…</p>
  <p class="sec">Madlog</p>
  <div id="meals" style="display:grid;gap:12px;margin-top:-4px"></div>
  <p class="sec">Sunde vaner</p>
@@ -638,12 +647,13 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
    </div>
 
    <form id="p-custom" class="f panelcard" hidden>
+    <div><h3 class="ptl">Hurtig tilføjelse</h3><p class="note" style="margin:2px 0 0">Til mad uden stregkode, fx noget hjemmelavet eller fra en restaurant.</p></div>
     <label>Navn<input id="cname" required placeholder="Hjemmelavet chili con carne"></label>
     <div class="grid4">
-     <label>kcal<input id="ckcal" type="number" min="0" required inputmode="decimal"></label>
-     <label>Protein g<input id="cp" type="number" min="0" step="0.1" inputmode="decimal"></label>
-     <label>Kulhydrat g<input id="cc" type="number" min="0" step="0.1" inputmode="decimal"></label>
-     <label>Fedt g<input id="cf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+     <label>kcal<input id="ckcal" type="text" min="0" required inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Protein g<input id="cp" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Kulhydrat g<input id="cc" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Fedt g<input id="cf" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
     </div>
     <button class="pri" type="submit">Tilføj</button>
    </form>
@@ -665,7 +675,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  <div class="h2row"><h1>Vægt</h1><span class="note" id="wtrend" style="margin:0"></span></div>
  <div class="card">
    <form id="wtform" class="wform">
-    <label>Vægt kg<input id="wtkg" type="number" min="30" max="300" step="0.1" required inputmode="decimal" placeholder="fx 72,4"></label>
+    <label>Vægt kg<input id="wtkg" type="text" min="30" max="300" step="0.1" required inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" placeholder="fx 72,4"></label>
     <label>Dato<input id="wtdate" type="date"></label>
     <button class="pri" type="submit">Gem vægt</button>
    </form>
@@ -682,15 +692,16 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 </section>
 
 <section class="screen" id="s-goal" hidden>
- <h1>Mål</h1>
+ <h1>Indstillinger</h1>
+ <h2 class="sec">Dagligt mål</h2>
  <div class="card">
    <form id="gform" class="f">
     <div class="grid2">
-     <label>Kalorier pr. dag<input id="gk" type="number" min="800" max="6000" step="10" value="2000" inputmode="numeric"></label>
-     <label>Protein g<input id="gp" type="number" min="0" value="120" inputmode="numeric"></label>
-     <label>Kulhydrat g<input id="gc" type="number" min="0" value="220" inputmode="numeric"></label>
-     <label>Fedt g<input id="gf" type="number" min="0" value="70" inputmode="numeric"></label>
-     <label>Målvægt kg<input id="gwt" type="number" min="30" max="300" step="0.1" inputmode="decimal" placeholder="valgfri"></label>
+     <label>Kalorier pr. dag<input id="gk" type="text" min="800" max="6000" step="10" value="2000" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Protein g<input id="gp" type="text" min="0" value="120" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Kulhydrat g<input id="gc" type="text" min="0" value="220" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Fedt g<input id="gf" type="text" min="0" value="70" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+     <label>Målvægt kg<input id="gwt" type="text" min="30" max="300" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" placeholder="valgfri"></label>
     </div>
     <button class="pri" type="submit">Gem mål</button>
    </form>
@@ -699,9 +710,9 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
     <form id="calc" class="f" style="margin-top:8px">
      <div class="grid2">
       <label>Køn<select id="sx"><option value="f">Kvinde</option><option value="m">Mand</option></select></label>
-      <label>Alder<input id="age" type="number" min="14" max="100" value="35" inputmode="numeric"></label>
-      <label>Højde cm<input id="hcm" type="number" min="120" max="230" value="170" inputmode="numeric"></label>
-      <label>Vægt kg<input id="wkg" type="number" min="35" max="300" value="70" inputmode="decimal"></label>
+      <label>Alder<input id="age" type="text" min="14" max="100" value="35" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+      <label>Højde cm<input id="hcm" type="text" min="120" max="230" value="170" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+      <label>Vægt kg<input id="wkg" type="text" min="35" max="300" value="70" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
       <label>Aktivitet<select id="act"><option value="1.2">Mest stillesiddende</option><option value="1.375" selected>Let motion 1–3 dage</option><option value="1.55">Moderat 3–5 dage</option><option value="1.725">Hård træning 6–7 dage</option></select></label>
       <label>Mål<select id="aim"><option value="-500">Tab ca. ½ kg om ugen</option><option value="-250">Tab langsomt</option><option value="0" selected>Hold vægten</option><option value="250">Tag langsomt på</option></select></label>
      </div>
@@ -720,7 +731,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  </div>
  <h2 class="sec">Sikkerhedskopi</h2>
  <div class="card f">
-   <p class="status" style="margin:0">Din log ligger på telefonen og bliver ikke slettet, når appen opdateres. Gem en kopi, hvis du skifter telefon eller browser.</p>
+   <p class="status" id="sync" style="margin:0;font-weight:600;color:var(--ink)">Henter din log…</p>
+   <p class="status" style="margin:0">Din log bliver ikke slettet, når appen opdateres. Gem en kopi, hvis du skifter telefon eller browser.</p>
    <div class="grid2">
     <button type="button" id="bkout">Gem kopi</button>
     <button type="button" id="bkin">Hent kopi</button>
@@ -762,13 +774,13 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <p class="note" id="phstat" aria-live="polite" style="margin:0"></p>
      <span class="note" style="margin:0">Næringsindhold pr. 100 g / 100 ml</span>
      <div class="grid4">
-      <label>kcal<input id="pk" type="number" min="0" step="0.1" required inputmode="decimal"></label>
-      <label>Protein g<input id="pp" type="number" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Kulhydrat g<input id="pc" type="number" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Fedt g<input id="pf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      <label>kcal<input id="pk" type="text" min="0" step="0.1" required inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+      <label>Protein g<input id="pp" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+      <label>Kulhydrat g<input id="pc" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+      <label>Fedt g<input id="pf" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
      </div>
      <div class="grid2" style="align-items:end">
-      <label>1 portion (g / ml)<input id="pg" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+      <label>1 portion (g / ml)<input id="pg" type="text" min="1" step="1" value="100" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
       <div><span class="note" style="margin:0">Pr. portion</span><div class="total" id="ptotal">0 kcal</div></div>
      </div>
      <button class="pri" type="submit">Gem og vælg mængde</button>
@@ -787,26 +799,26 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <div class="scrim" id="edscrim" hidden style="z-index:24"></div>
 <div class="prod sheet" id="ed" role="dialog" aria-label="Ret vare" hidden>
  <div class="grab"></div>
- <div class="hd"><span class="pic" id="edpic"></span><div><h3 id="edn">Vare</h3><span class="note" style="margin:2px 0 0;display:block" id="eds"></span></div><button type="button" class="iconb" id="edx" aria-label="Luk">×</button></div>
+ <div class="hd"><span class="pic" id="edpic"></span><div><h3 id="edn">Vare</h3><span class="note" style="margin:2px 0 0;display:block" id="eds"></span></div><button type="button" class="pkx" id="edx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
  <div class="row2" style="align-items:end">
-  <label>Antal portioner<input id="edq" type="number" min="0.25" step="0.25" inputmode="decimal"></label>
+  <label><span id="edql">Antal portioner</span><input id="edq" type="text" min="0.25" step="0.25" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
   <div><span class="note" style="margin:0" id="edm"></span><div class="total" id="edt">0 kcal</div></div>
  </div>
  <div class="chips" id="edchips"><button type="button" data-q="0.5">½</button><button type="button" data-q="1">1</button><button type="button" data-q="1.5">1½</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button></div>
  <label>Måltid<select id="edmeal"></select></label>
  <details id="ednut"><summary>Ret næringsværdier</summary>
-  <span class="note" style="margin:0">Pr. portion</span>
+  <span class="note" style="margin:0" id="ednl">Pr. portion</span>
   <div class="grid4">
-   <label>kcal<input id="enk" type="number" min="0" step="0.1" inputmode="decimal"></label>
-   <label>Protein g<input id="enp" type="number" min="0" step="0.1" inputmode="decimal"></label>
-   <label>Kulhydrat g<input id="enc" type="number" min="0" step="0.1" inputmode="decimal"></label>
-   <label>Fedt g<input id="enf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+   <label>kcal<input id="enk" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+   <label>Protein g<input id="enp" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+   <label>Kulhydrat g<input id="enc" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
+   <label>Fedt g<input id="enf" type="text" min="0" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
   </div>
  </details>
  <button class="pri" id="edsave" type="button">Gem ændring</button>
  <button id="eddel" type="button">Slet fra dagbogen</button>
 </div>
-<nav class="tabbar" aria-label="Faner"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>I dag</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Vægt</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Mål</span></button></div><button class="fab" id="fab" aria-label="Tilføj" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
+<nav class="tabbar" aria-label="Faner"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>I dag</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Vægt</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Indstillinger</span></button></div><button class="fab" id="fab" aria-label="Tilføj" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
 <div class="cam" id="cam" hidden><div class="camv"><video id="vid" playsinline muted></video><div class="frame"><i></i></div><div class="camtop"><span id="camst">Hold stregkoden inden for rammen</span><b id="camcode"></b></div></div><div class="bar2"><div class="cbtn"><button id="torch" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 6H9z"/><path d="M9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9"/><path d="M12 13v2"/></svg><span>Lygte</span></button><button id="zoom" hidden aria-pressed="false" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20M8 10.5h5M10.5 8v5"/></svg><span>1×</span></button><button id="camx">Luk</button></div><span class="camtip">Tip: Hold telefonen 10–20 cm fra stregkoden. Gå længere væk, hvis den er sløret.</span></div></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Fortryd</button></div>
 
@@ -1032,11 +1044,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 const r1=n=>(Math.round(n*10)/10).toLocaleString("da-DK");
+// tal fra felter: accepterer både komma og punktum ("72,4" og "72.4"); tomt felt = NaN
+const nv=id=>{const x=String($(id).value).trim().replace(/\s/g,"").replace(",",".");return x===""?NaN:+x};
+const dv=x=>x==null||x===""||isNaN(+x)?"":String(Math.round(+x*10)/10).replace(".",",");
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
 const shift=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 
-let day=key(new Date());
+let day=key(new Date()),lastToday=day;
+// står appen åben over midnat, hopper den videre til den nye dag (hvis man kiggede på "i dag")
+function dayCheck(){const t=key(new Date());if(t===lastToday)return;if(day===lastToday)day=t;lastToday=t;if(typeof render==="function")render()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck()});addEventListener("pageshow",dayCheck);addEventListener("focus",dayCheck);setInterval(dayCheck,60000);
 let entries=new Map();
 let products=new Map(); // ean -> {ean,n,k,p,c,f,g}
 let water=new Map(); // dato -> ml
@@ -1193,6 +1211,10 @@ const brandP=fetch("off-dk.json").then(r=>{if(!r.ok)throw 0;return r.json()}).th
 }).catch(()=>{brandState="fail";renderFoods()});
 const brandFind=code=>{for(const c of [code,"0"+code,code.replace(/^0/,"")]){const x=BYEAN.get(c);if(x)return x}return null};
 const norm=s=>s.toLowerCase().normalize("NFC");
+// navnet uden mængdeangivelse, så den nye mængde kan sættes på: "Skyr naturel, 200 g" → "Skyr naturel", "Ost 45+, 2 skiver (20 g)" → "Ost 45+"
+const amtBase=n=>{let b=String(n).replace(/\s*\((ca\. )?[\d.,½¼¾]+\s*(g|ml|cl|l|stk\.?)\)\s*$/i,"");
+ b=b.replace(/,\s*(ca\.\s*)?[\d½¼¾][\d.,½]*\s*(g|kg|ml|cl|dl|l|stk\.?|skiver?|dåser?|glas|bægre?|portion(er)?)\b[^,]*$/i,"").replace(/\s+\d+([.,]\d+)?\s*(g|kg|ml|cl|l)$/i,"");
+ return b.trim()||String(n)};
 function renderFoods(){
  const COMP={"kyllingebryst":"kylling bryst","kyllingefilet":"kylling bryst","kyllingebrystfilet":"kylling bryst","kyllingelår":"kylling lår","kyllingevinge":"kylling vinge","kyllingevinger":"kylling vinge","kalkunbryst":"kalkun bryst","kalkunfilet":"kalkun bryst","hakket oksekød":"oksekød hakket","hakket svinekød":"svinekød hakket","hakket kylling":"kyllingekød hakket"};
  const q0=norm($("q").value.trim()),q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
@@ -1251,7 +1273,7 @@ function defAmt(f){
 }
 function quickAdd(f){
  let ent;
- if(f.per100){const g=f.serv||100;ent=addFood({n:`${f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"")} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
+ if(f.per100){const g=f.serv||100;ent=addFood({n:`${amtBase(f.n)} (${fmt(g)} ${isLiquid(f)?"ml":"g"})`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
  else ent=addFood(f,1);
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
 }
@@ -1319,7 +1341,7 @@ $("pkadd").onclick=()=>{
  const un=pkUnit==="ml1"||(pkUnit!=="g1"&&pkU()==="ml")?"ml":"g";
  $("meal").value=$("pkmeal").value;
  const [hh,mm]=($("pktime").value||hhmm(new Date())).split(":").map(Number),d=parse(day);d.setHours(hh||0,mm||0,0,0);const t=d.getTime();
- const base=f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"");
+ const base=amtBase(f.n);
  if(pkUnit==="p"){
   if(f.per100){const sv=f.serv;ent=addFood({n:`${base} (${fmt(sv)} ${un})`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
   else ent=addFood(f,v,t);
@@ -1448,6 +1470,7 @@ function renderStrip(today){
  if(sel&&keep>0){const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left>=c.left&&r.right<=c.right)return}
  const go=()=>{if(sel)el.scrollLeft=Math.max(0,sel.offsetLeft+sel.offsetWidth+16-el.clientWidth)};go();requestAnimationFrame(go);
 }
+addEventListener("resize",()=>{const el=$("wk"),sel=el.querySelector('[aria-selected="true"]');if(!sel||!el.clientWidth)return;const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left<c.left||r.right>c.right)el.scrollLeft=Math.max(0,sel.offsetLeft+sel.offsetWidth+16-el.clientWidth)});
 $("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!==day){day=b.dataset.day;render()}};
 $("today").onclick=()=>{day=key(new Date());render()};
 $("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render()}};
@@ -1481,25 +1504,30 @@ $("meals").onclick=e=>{
  const b=e.target.closest("[data-ed]");if(b)openEd(b.dataset.ed);
 };
 // rediger en registreret vare: mængde (gange portionen) eller slet
-let edEnt=null;
+let edEnt=null,edG=0,edU="g";
+const edQ=()=>{const v=nv("edq");return isNaN(v)?0:edG?v/edG:v};
 $("edmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");
 function openEd(id){
  const e=entries.get(id);if(!e)return;edEnt=e;
  const sp=splitName(e.n),ic=iconSvg(e.n);
  $("edpic").style.background=ic.bg;$("edpic").innerHTML=ic.svg;
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
- $("edq").value=r1(e.q).replace(",",".");$("edmeal").value=e.meal;
- const r=x=>String(Math.round((+x||0)*10)/10);$("enk").value=r(e.k);$("enp").value=r(e.p);$("enc").value=r(e.c);$("enf").value=r(e.f);$("ednut").open=false;edTot();
+ // kendes portionens vægt, skrives mængden i gram/ml; ellers i antal portioner
+ edG=nameG(e.n)||0;edU=/\d\s*(ml|cl|l)\b/i.test(e.n)?"ml":"g";
+ $("edql").textContent=edG?`Mængde (${edU})`:"Antal portioner";$("edchips").hidden=!!edG;
+ $("edq").value=edG?String(Math.round(edG*e.q)):r1(e.q);$("edmeal").value=e.meal;
+ $("ednl").textContent=edG?`Pr. portion (${fmt(edG)} ${edU})`:"Pr. portion";
+ $("enk").value=dv(e.k);$("enp").value=dv(e.p);$("enc").value=dv(e.c);$("enf").value=dv(e.f);$("ednut").open=false;edTot();
  showA("ed","edscrim");
 }
 const edClose=()=>{hideA("ed","edscrim");edEnt=null};
 // rettede værdier pr. portion (tomt felt = den gamle værdi)
-const edNut=()=>{const v=(id,o)=>{const x=$(id).value.trim();return x===""||!(+x>=0)?o:+x};return {k:v("enk",edEnt.k),p:v("enp",edEnt.p),c:v("enc",edEnt.c),f:v("enf",edEnt.f)}};
-const edTot=()=>{if(!edEnt)return;const q=Math.max(0,+$("edq").value||0),n=edNut();$("edt").textContent=fmt(n.k*q)+" kcal";$("edm").textContent=`P ${r1(n.p*q)} · K ${r1(n.c*q)} · F ${r1(n.f*q)} g`};
+const edNut=()=>{const v=(id,o)=>{const x=nv(id);return isNaN(x)||x<0?o:x};return {k:v("enk",edEnt.k),p:v("enp",edEnt.p),c:v("enc",edEnt.c),f:v("enf",edEnt.f)}};
+const edTot=()=>{if(!edEnt)return;const q=Math.max(0,edQ()),n=edNut();$("edt").textContent=fmt(n.k*q)+" kcal";$("edm").textContent=`K ${r1(n.c*q)} g · F ${r1(n.f*q)} g · P ${r1(n.p*q)} g`};
 $("edq").addEventListener("input",edTot);["enk","enp","enc","enf"].forEach(id=>$(id).addEventListener("input",edTot));
-$("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").value=b.dataset.q;edTot()}};
+$("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").value=b.dataset.q.replace(".",",");edTot()}};
 $("edx").onclick=edClose;$("edscrim").onclick=edClose;
-$("edsave").onclick=()=>{if(!edEnt)return;const q=+$("edq").value;if(!(q>0)){$("edq").focus();return}
+$("edsave").onclick=()=>{if(!edEnt)return;const q=edQ();if(!(q>0)){$("edq").focus();return}
  const before={...edEnt},upd={...edEnt,...edNut(),q,meal:$("edmeal").value};S().add(upd).catch(()=>flash("Kunne ikke gemme. Prøv igen."));edClose();flash("Ændret",()=>S().add(before))};
 $("eddel").onclick=()=>{if(!edEnt)return;const ent={...edEnt};S().del(ent.id);edClose();flash(`Fjernede ${splitName(ent.n).t}`,()=>S().add(ent))};
 $("q").oninput=renderFoods;
@@ -1517,21 +1545,24 @@ $("aclose").onclick=()=>{$("t-search").click();go(lastScreen)};
 $("aback").onclick=()=>$("p-search").hidden?$("t-search").click():$("aclose").click();
 $("p-custom").onsubmit=e=>{
  e.preventDefault();
- const f={n:$("cname").value.trim(),k:+$("ckcal").value,p:+$("cp").value,c:+$("cc").value,f:+$("cf").value};
- if(!f.n)return;
+ const f={n:$("cname").value.trim(),k:nv("ckcal"),p:nv("cp")||0,c:nv("cc")||0,f:nv("cf")||0};
+ if(!f.n){$("cname").focus();return}
+ if(!(f.k>=0)){$("ckcal").focus();flash("Skriv antal kcal");return}
  const ent=addFood(f,1);
  flash(`Tilføjede ${f.n}`,()=>S().del(ent.id));
  e.target.reset();
 };
 $("gform").onsubmit=e=>{
  e.preventDefault();
- const g={k:Math.max(800,+$("gk").value||2000),p:+$("gp").value||0,c:+$("gc").value||0,f:+$("gf").value||0,wt:+$("gwt").value||null};
+ const g={k:Math.min(9000,Math.max(800,Math.round(nv("gk"))||2000)),p:Math.round(nv("gp"))||0,c:Math.round(nv("gc"))||0,f:Math.round(nv("gf"))||0,wt:nv("gwt")>=30&&nv("gwt")<=300?Math.round(nv("gwt")*10)/10:null};
+ fillGoal_(g);
  S().setGoal(g).then(()=>flash("Mål gemt")).catch(()=>flash("Kunne ikke gemme målet."));
  goal=g;render();
 };
 $("calc").onsubmit=e=>{
  e.preventDefault();
- const w=+$("wkg").value,h=+$("hcm").value,a=+$("age").value;
+ const w=nv("wkg"),h=nv("hcm"),a=nv("age");
+ if(!(w>=30&&w<=300&&h>=100&&h<=250&&a>=10&&a<=110)){flash("Tjek alder, højde og vægt");return}
  const bmr=10*w+6.25*h-5*a+($("sx").value==="m"?5:-161);
  const tdee=bmr*+$("act").value,target=Math.round((tdee+ +$("aim").value)/10)*10;
  const p=Math.round(w*1.6),f=Math.round(target*.28/9),c=Math.max(0,Math.round((target-p*4-f*9)/4));
@@ -1649,7 +1680,7 @@ $("live").onclick=async()=>{
   tick();
  }catch(err){
   camStop();
-  stat(err?.name==="NotAllowedError"?"Kameraet blev ikke tilladt. Giv Safari adgang til kameraet under Indstillinger, eller brug foto-scan herunder.":"Kameraet kunne ikke startes. Brug foto-scan herunder.");
+  stat(err?.name==="NotAllowedError"?"Kameraet blev ikke tilladt. Giv Safari adgang til kameraet under Indstillinger, eller tag et billede af stregkoden ovenfor.":"Kameraet kunne ikke startes. Tag et billede af stregkoden ovenfor, eller skriv tallene.");
  }
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("cam").hidden)camStop()});
@@ -1695,7 +1726,7 @@ $("pclose").onclick=$("prodscrim").onclick=prodClose;
 function showProd(p,title,sources){
  cur=p;
  $("ptitle").textContent=title;$("pean").textContent=/^\d+$/.test(p.ean)?"Stregkode "+p.ean:"Din rettelse bruges fremover i stedet for de gamle tal";
- $("pn").value=p.n||"";$("pk").value=p.k??"";$("pp").value=p.p??"";$("pc").value=p.c??"";$("pf").value=p.f??"";$("pg").value=p.g||100;
+ $("pn").value=p.n||"";$("pk").value=dv(p.k);$("pp").value=dv(p.p);$("pc").value=dv(p.c);$("pf").value=dv(p.f);$("pg").value=p.g||100;
  $("psrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||s)).slice(0,4).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||s.url||s)}</a>`).join("");
  showA("prod","prodscrim");$("phstat").textContent="";ptotal();
 }
@@ -1705,7 +1736,7 @@ async function fillFrom(promise,label){
   const out=await promise;
   if(out&&out.kcal!=null&&+out.kcal>=0){
    if(out.name&&!$("pn").value.trim())$("pn").value=String(out.name).slice(0,100);
-   $("pk").value=r1n(out.kcal);$("pp").value=r1n(out.protein);$("pc").value=r1n(out.carbs);$("pf").value=r1n(out.fat);
+   $("pk").value=dv(r1n(out.kcal));$("pp").value=dv(r1n(out.protein));$("pc").value=dv(r1n(out.carbs));$("pf").value=dv(r1n(out.fat));
    if(+out.portion>0&&$("pg").value==="100")$("pg").value=Math.round(+out.portion);
    ptotal();$("phstat").textContent="Udfyldt. Tjek tallene mod pakken, før du gemmer.";
    if(Array.isArray(out.sources))$("psrc").innerHTML=out.sources.filter(s=>/^https:\/\//.test(s?.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
@@ -1723,7 +1754,7 @@ $("pname").onclick=()=>{
  fillFrom(sample.json(`Find the nutrition values for the grocery product "${n.replace(/"/g,"'")}"${cur?.ean?` (barcode ${cur.ean})`:""}. Use the product's own nutrition table from the maker, a shop, or Open Food Facts.
 Return JSON only: {"name":"exact product name","kcal":per 100 g or ml or null,"protein":g or null,"carbs":g or null,"fat":g or null,"portion":typical portion g or null,"sources":[{"title":"...","url":"https://..."}],"reason":"short Danish explanation if not found"}. Never use values from a different product.`,{webSearch:true}),"Søger efter værdier…");
 };
-const ptotal=()=>$("ptotal").textContent=fmt((+$("pk").value||0)*(+$("pg").value||0)/100)+" kcal";
+const ptotal=()=>$("ptotal").textContent=fmt((nv("pk")||0)*(nv("pg")||0)/100)+" kcal";
 ["pk","pg"].forEach(i=>$(i).addEventListener("input",ptotal));
 let looking=false;
 // fundet vare med næringsværdier: åbn mængde-arket for netop den vare
@@ -1776,7 +1807,8 @@ Only name a product if a source ties it to this barcode. Only give nutrition val
 }
 $("prod").onsubmit=e=>{
  e.preventDefault();if(!cur)return;
- const p={ean:cur.ean,n:$("pn").value.trim(),k:+$("pk").value||0,p:+$("pp").value||0,c:+$("pc").value||0,f:+$("pf").value||0,g:+$("pg").value||100};
+ const p={ean:cur.ean,n:$("pn").value.trim(),k:nv("pk"),p:nv("pp")||0,c:nv("pc")||0,f:nv("pf")||0,g:Math.round(nv("pg"))||100};
+ if(!(p.k>=0)){$("pk").focus();return}
  if(!p.n)return;
  S().saveProd(p).catch(()=>{});
  const fix=!/^\d+$/.test(p.ean);cur=null;scanFound({...p,sq:p.g},fix?"Rettet. De nye tal bruges fremover.":"Gemt. Varen findes nu også under Fødevarer.");
@@ -1787,8 +1819,8 @@ let wtTouched=false;
 $("wtdate").addEventListener("input",()=>wtTouched=true);
 $("wtform").onsubmit=e=>{
  e.preventDefault();
- const kg=Math.round(+$("wtkg").value*10)/10,d=$("wtdate").value||day;
- if(!(kg>=30&&kg<=300))return;
+ const kg=Math.round(nv("wtkg")*10)/10,d=$("wtdate").value||day;
+ if(!(kg>=30&&kg<=300)){flash("Skriv en vægt mellem 30 og 300 kg");$("wtkg").focus();return}
  const prev=weights.get(d);
  S().setWeight(d,kg).catch(()=>flash("Kunne ikke gemme vægten."));
  flash(`Gemte ${r1(kg)} kg`,()=>prev!=null?S().setWeight(d,prev):S().delWeight(d));
@@ -1875,7 +1907,8 @@ Object.entries(saved.wt||{}).forEach(([d,kg])=>weights.set(d,kg));
 Object.entries(saved.nt||{}).forEach(([d,t])=>notes.set(d,String(t)));
 Object.entries(saved.st||{}).forEach(([d,n])=>steps.set(d,+n));
 if(saved.g)goal=saved.g;
-const fillGoal=()=>{$("gk").value=goal.k;$("gp").value=goal.p;$("gc").value=goal.c;$("gf").value=goal.f;$("gwt").value=goal.wt||""};
+function fillGoal_(g){$("gk").value=g.k;$("gp").value=g.p;$("gc").value=g.c;$("gf").value=g.f;$("gwt").value=g.wt?dv(g.wt):""}
+const fillGoal=()=>fillGoal_(goal);
 fillGoal();render();
 // ---------- Apple Health via Genveje: ?steps=8400&kcal=420&kg=79,5 ----------
 // tal kan komme med dansk formatering (1.234,5) eller enheder ("79,5 kg")
@@ -1948,7 +1981,7 @@ $("bkfile").onchange=async()=>{
 (async()=>{
  const [db,user]=await Promise.all([window.claude?.use?.("db").catch(()=>null),window.claude?.use?.("user").catch(()=>null)]);
  const id=db&&user?await user.id().catch(()=>null):null;
- if(!db||!id){$("sync").textContent="Gemmes kun i denne browser.";return}
+ if(!db||!id){$("sync").textContent="Din log gemmes på denne telefon.";return}
  const prof=db.doc(`data/users/${id}/profile`);
  const food=prof.collection("food"),prods=prof.collection("products"),wgt=prof.collection("weight"),exc=prof.collection("exercise"),nts=prof.collection("notes"),stp=prof.collection("steps");
  let timer=setTimeout(()=>$("sync").textContent="Kan ikke nå din gemte log endnu. Viser det, der ligger på denne enhed.",10000);
