@@ -95,7 +95,7 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .k{font-weight:600;font-variant-numeric:tabular-nums}
 /* måltider: tegneseriestil */
 :root{--fun:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
-.meal{background:var(--card);border-radius:26px;padding:16px 16px 8px}
+.meal{background:var(--card);border-radius:22px;padding:14px 16px}
 .mh{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:4px}
 .mh h3{flex:1;font:600 23px/1.1 var(--fun);letter-spacing:.005em}
 .mh .mk{font:700 20px/1 var(--fun);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -103,7 +103,7 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .addm{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--acc);border:0;display:grid;place-items:center;flex:none;transition:transform .08s}
 .addm:active{transform:scale(.92)}
 .addm svg{width:22px;height:22px}
-.meal ul{list-style:none;margin:0 0 4px;padding:0}
+.meal ul{list-style:none;margin:8px 0 -4px;padding:0;border-top:.5px solid var(--line)}
 .meal li button.it{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;background:none;border-radius:0;min-height:0;text-align:start;font-weight:inherit;justify-content:stretch}
 .pic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
 .pic svg{width:42px;height:42px}
@@ -171,6 +171,39 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .list button b{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .list button b i{font-style:normal;font-weight:600;font-size:13px;color:var(--mute);margin-left:3px}
 .filt button{font-weight:600}
+/* forside: farvet top med bue-måler, makrokort og madlog */
+:root{--mf:light-dark(#ff8a00,#ff9f0a);--hero:light-dark(#ffd9d5,#4a1512)}
+.hero{margin:calc(-12px - env(safe-area-inset-top)) -16px 0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;background:linear-gradient(180deg,var(--hero) 0%,color-mix(in srgb,var(--hero) 55%,var(--bg)) 55%,var(--bg) 100%)}
+.hero .wk button{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.hero .wk [aria-selected=true]{background:var(--acc)}
+.gauge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) minmax(0,1fr);align-items:center;gap:4px;margin-top:14px}
+.gside{display:grid;justify-items:center;text-align:center;gap:2px;padding-top:24px}
+.gside span{font-size:15px;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.gside b{font-size:30px;font-weight:600;line-height:1.1}
+.gmid{position:relative}
+.gmid svg{width:100%;display:block}
+.gtrack,.gbar{fill:none;stroke-width:13;stroke-linecap:round}
+.gtrack{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
+.gbar{stroke:var(--acc);transition:stroke-dashoffset .6s ease}
+.gin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding-top:6px}
+.gin span{font-size:15px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.gin b{font-size:52px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.gin small{font-size:14px;color:var(--mute);margin-top:2px}
+.macs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.macs div{background:var(--card);border-radius:16px;padding:12px 12px 13px;display:grid;gap:3px}
+.macs span{font-size:15px;font-weight:600}
+.macs b{font-size:16px;font-weight:500;color:var(--mute)}
+.macs i{display:block;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:6px}
+.macs em{display:block;height:100%;width:0;border-radius:3px;transition:width .5s}
+.sec{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 4px 0}
+.mh{gap:14px}
+.mico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mico svg{width:44px;height:44px}
+.mh .mt{flex:1;min-width:0}
+.mh .mt h3{font:600 21px/1.15 var(--fun)}
+.mh .mt small{display:block;font-size:14.5px;color:var(--mute);margin-top:3px}
+.addm{border-radius:50%;background:var(--fill);width:46px;height:46px;min-height:46px}
+.addm svg path{stroke:var(--ink)}
 /* week */
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:180px;margin-top:12px;position:relative}
 .week .c{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:12px;gap:4px;background:none;padding:0;border-radius:8px;min-height:0;font-weight:500}
@@ -312,25 +345,26 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 <body>
 <div class="app">
 <section class="screen" id="s-today">
- <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
- <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
- <div class="card rings">
-  <div class="rwrap">
-   <svg viewBox="0 0 120 120" role="img" aria-label="Ringe for kalorier, protein og kulhydrat">
-    <circle cx="60" cy="60" r="53" fill="none" style="stroke:var(--kring)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="53" fill="none" style="stroke:var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="333" stroke-dashoffset="333"/>
-    <circle cx="60" cy="60" r="39" fill="none" style="stroke:var(--pring)" stroke-width="12"/><circle id="arcp" cx="60" cy="60" r="39" fill="none" style="stroke:var(--mp)" stroke-width="12" stroke-linecap="round" stroke-dasharray="245" stroke-dashoffset="245"/>
-    <circle cx="60" cy="60" r="25" fill="none" style="stroke:var(--cring)" stroke-width="12"/><circle id="arcc" cx="60" cy="60" r="25" fill="none" style="stroke:var(--mc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1"/>
-   </svg>
-   <div class="leg">
-    <div><i style="background:var(--acc)"></i><b class="num"><span id="eaten">0</span><small> / <span id="goalv">2.000</span></small></b><span>kcal spist</span></div>
-    <div><i style="background:var(--mp)"></i><b class="num"><span id="rp">0</span><small> / <span id="rpg">120</span> g</small></b><span>protein</span></div>
-    <div><i style="background:var(--mc)"></i><b class="num"><span id="rc">0</span><small> / <span id="rcg">220</span> g</small></b><span>kulhydrat</span></div>
+ <div class="hero">
+  <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
+  <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
+  <div class="gauge">
+   <div class="gside"><span>Spist</span><b class="num" id="eaten">0</b></div>
+   <div class="gmid">
+    <svg viewBox="0 0 200 172" aria-hidden="true"><path d="M25.5 143A86 86 0 1 1 174.5 143" pathLength="100" class="gtrack"/><path id="arc" d="M25.5 143A86 86 0 1 1 174.5 143" pathLength="100" class="gbar" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+    <div class="gin"><span id="leftlbl">Tilbage i dag</span><b class="num" id="left">2.000</b><small>Mål <span class="num" id="goalv">2.000</span> kcal</small></div>
    </div>
+   <div class="gside"><span>Ugesnit</span><b class="num" id="avg7">–</b></div>
   </div>
-  <div class="rfoot"><span><b class="num" id="left">2.000</b> <span id="leftlbl">kcal tilbage</span></span><span><b class="num" id="rf">0</b> / <span class="num" id="rfg">70</span> g fedt</span><span><b class="num" id="items">0</b> varer</span></div>
+ </div>
+ <div class="macs">
+  <div><span>Kulhydrater</span><b class="num"><span id="rc">0</span>/<span id="rcg">220</span> g</b><i><em id="bc" style="background:var(--mc)"></em></i></div>
+  <div><span>Protein</span><b class="num"><span id="rp">0</span>/<span id="rpg">120</span> g</b><i><em id="bp" style="background:var(--mp)"></em></i></div>
+  <div><span>Fedt</span><b class="num"><span id="rf">0</span>/<span id="rfg">70</span> g</b><i><em id="bf" style="background:var(--mf)"></em></i></div>
  </div>
  <p class="status" id="sync" style="margin:-4px 0 0">Henter din log…</p>
- <div id="meals" style="display:grid;gap:12px"></div>
+ <p class="sec">Madlog</p>
+ <div id="meals" style="display:grid;gap:12px;margin-top:-4px"></div>
  <p class="cap">Sidste 7 dage</p>
  <div class="card">
   <div class="week" id="week"></div>
@@ -737,6 +771,8 @@ const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"S
 "McDonald's Kanelsnegl":80,"McDonald's Pommes Frites, lille":80,"McDonald's Pommes Frites, mellem":114,"McDonald's Pommes Frites, stor":150,"McDonald's McFlurry Daim":180,"Five Guys BLT":180,"Five Guys Grillet ost (sandwich)":115,"Five Guys Grøn sandwich":220,"Five Guys Grøn sandwich med ost":240};
 for(const a of [FOODS,MCD,FG])for(const f of a)if(!f.g&&!f.per100&&ESTG[f.n]){f.g=ESTG[f.n];f.ge=1}
 
+// anbefalet andel af dagens mål pr. måltid, og madbillede pr. måltid
+const MEALREC={Breakfast:[.25,.3],Lunch:[.3,.35],Dinner:[.3,.35],Snacks:[.05,.1]},MEALICO={Breakfast:"bowl",Lunch:"salad",Dinner:"plate",Snacks:"banana"};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -847,16 +883,20 @@ function render(){
  $("today").hidden=day===today;renderStrip(today);
  const list=dayEntries(day),t=totals(list),left=goal.k-t.k;
  $("left").textContent=fmt(Math.abs(left));
- $("leftlbl").textContent=left>=0?"kcal tilbage":"kcal over";
- $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);$("items").textContent=list.length;
+ $("leftlbl").textContent=left>=0?(day===today?"Tilbage i dag":"Tilbage"):"Over målet";
+ $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
  const frac=(v,g)=>Math.min(1,g?v/g:0);
- $("arc").style.strokeDashoffset=333*(1-frac(t.k,goal.k));
- $("arcp").style.strokeDashoffset=245*(1-frac(t.p,+goal.p));$("arcc").style.strokeDashoffset=157.1*(1-frac(t.c,+goal.c));
- $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
+ $("arc").style.strokeDashoffset=100*(1-frac(t.k,goal.k));$("arc").style.opacity=t.k>0?1:0;
  $("arc").style.stroke=left<0?"var(--sun)":"var(--acc)";
+ $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
+ $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
+ // snit af de dage i de sidste 7 (til og med den viste dag), hvor der er registreret noget
+ const d7=[...Array(7)].map((_,i)=>totals(dayEntries(shift(day,-i))).k).filter(k=>k>0);
+ $("avg7").textContent=d7.length?fmt(d7.reduce((a,b)=>a+b,0)/d7.length):"–";
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
-  return `<div class="meal"><div class="mh"><h3>${label}</h3>${es.length?`<span class="mk">${fmt(mk)}<small>kcal</small></span>`:""}<button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:`<p class="empty">Intet registreret endnu.</p>`}</div>`}).join("");
+  const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10),mi=ICONS[MEALICO[m]];
+  return `<div class="meal"><div class="mh"><span class="mico" style="background:${mi[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${mi[1]}</svg></span><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
  renderFoods();renderWeek();renderWeight();
 }
 const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:"gemt, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
@@ -1034,10 +1074,14 @@ function renderStrip(today){
  const has=new Set([...entries.values()].map(e=>e.date)),days=[];
  for(let i=59;i>=0;i--)days.push(shift(today,-i));
  const sig=today+day+days.filter(d=>has.has(d)).join();if(sig===wkSig)return;wkSig=sig;
- const el=$("wk"),keep=el.scrollLeft,first=!el.children.length;
+ const el=$("wk"),keep=el.scrollLeft,same=el.dataset.day===day;el.dataset.day=day;
  el.innerHTML=days.map(d=>{const dt=parse(d);return `<button type="button" role="tab" data-day="${d}" aria-selected="${d===day}" class="${has.has(d)?"has":""}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i></i></button>`}).join("");
  const sel=el.querySelector('[aria-selected="true"]');
- if(first||!sel)el.scrollLeft=el.scrollWidth;else{el.scrollLeft=keep;const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left<c.left||r.right>c.right)sel.scrollIntoView({inline:"center",block:"nearest"})}
+ // samme dag: behold rulningen; ny dag: vis den valgte dag yderst til højre (eller så langt som muligt)
+ el.scrollLeft=keep;
+ if(same&&sel)return;
+ if(sel&&keep>0){const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left>=c.left&&r.right<=c.right)return}
+ const go=()=>{if(sel)el.scrollLeft=Math.max(0,sel.offsetLeft+sel.offsetWidth+16-el.clientWidth)};go();requestAnimationFrame(go);
 }
 $("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!==day){day=b.dataset.day;render()}};
 $("today").onclick=()=>{day=key(new Date());render()};
