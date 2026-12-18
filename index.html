@@ -735,8 +735,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
      <header class="pkbar"><button type="button" class="pkback" id="pkx" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="pkttl">Tilføj fødevare</h2><button type="button" class="pkgo" id="pkadd">Indfør</button></header>
      <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" id="pkpic"></span></div>
      <div class="pkrows">
-      <label class="pkr"><span>Portionsstørrelse</span><select id="pkunit"></select></label>
-      <label class="pkr"><span>Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"></label>
+      <label class="pkr"><span id="pkulbl">Portionsstørrelse</span><select id="pkunit"></select></label>
+      <label class="pkr"><span id="pkglbl">Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"></label>
       <label class="pkr"><span>Tid</span><input id="pktime" type="time"></label>
       <label class="pkr"><span>Måltid</span><select id="pkmeal"></select></label>
      </div>
@@ -1258,13 +1258,22 @@ function quickAdd(f){
 $("filt").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;showN=15;$("filt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFoods()};
 $("qx").onclick=()=>{$("q").value="";showN=15;renderFoods();$("q").focus()};
 let picked=null,onQ=null;
-// enheder: p = portion, g100 = 100 g, g1 = 1 g
+// enheder: p = portion, g100 = 100 g, g1 = gram, ml1 = milliliter (regnes som 1 ml = 1 g)
 let pkUnit="p";
 const pkV=()=>+String($("pkg").value).replace(",",".")||0,pkSet=n=>$("pkg").value=String(Math.round(n*100)/100).replace(".",",");
 // portionens vægt i gram (0 = ukendt). per100-varer har kun portioner, når serveringsstørrelsen er kendt (serv)
 const pkPG=f=>f.per100?(f.serv||0):(f.g||0);
-const pkUnits=f=>{const PG=pkPG(f),o=[];if(PG||!f.per100)o.push(["p",PG?`1 portion (${!f.per100&&f.ge?"ca. ":""}${fmt(PG)} g)`:"1 portion"]);if(f.per100||f.g)o.push(["g100","100 g"],["g1","1 g"]);return o};
-const pkUnitG=u=>u==="g1"?1:u==="g100"?100:pkPG(picked);
+// drikkevarer vises i ml
+const isLiquid=f=>{const n=(f.n+" "+(f.tag||"")).toLowerCase();return /\d\s*(ml|cl|l|liter)\b/.test(n)||/(mælk|milk|juice|vand|water|drik|sodavand|cola|øl|pilsner|kaffe|smoothie|shake|saft|kakao|drink|limonade|iste|kefir|ylette)(\b|$)/.test(n)};
+const pkU=()=>picked&&isLiquid(picked)?"ml":"g";
+const pkUnits=f=>{const PG=pkPG(f),u=isLiquid(f)?"ml":"g",o=[],kc=x=>fmt(Math.round(f.per100?f.k*x/100:f.k*x/(f.g||x)));
+ const hasG=f.per100||f.g;
+ if(hasG){o.push(u==="ml"?["ml1","Milliliter (ml)"]:["g1","Gram (g)"]);o.push(u==="ml"?["g1","Gram (g)"]:["ml1","Milliliter (ml)"])}
+ if(PG||!f.per100)o.push(["p",PG?`1 portion (${!f.per100&&f.ge?"ca. ":""}${fmt(PG)} ${u}) · ${kc(PG)} kcal`:`1 portion · ${fmt(Math.round(f.k))} kcal`]);
+ if(hasG)o.push(["g100",`100 ${u} · ${kc(100)} kcal`]);
+ return o};
+const pkUnitG=u=>u==="g1"||u==="ml1"?1:u==="g100"?100:pkPG(picked);
+const pkLbl=()=>{const gm=pkUnit==="g1"||pkUnit==="ml1";$("pkglbl").textContent=gm?"Mængde":"Antal portioner";$("pkulbl").textContent=gm?"Enhed":"Portionsstørrelse"};
 const pkGrams=()=>pkV()*pkUnitG(pkUnit);
 // faktor på varens k/p/c/f
 const pkMul=()=>pkUnit==="p"&&!picked.per100?pkV():pkGrams()/(picked.per100?100:picked.g);
@@ -1272,17 +1281,20 @@ const hhmm=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).
 function openPick(f,sources){
  picked=f;$("pkn").textContent=f.n;
  $("pkpic").innerHTML=iconSvg(f.n).svg;
- $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g${f.serv?` · 1 portion = ${fmt(f.serv)} g`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
- const us=pkUnits(f);pkUnit=f.per100&&!f.serv?"g100":"p";
+ const u=isLiquid(f)?"ml":"g";
+ $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 ${u}${f.serv?` · 1 portion = ${fmt(f.serv)} ${u}`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} ${u})`:""}`;
+ // skriv mængden direkte i gram/ml, forudfyldt med portionen (eller 100)
+ const us=pkUnits(f);pkUnit=us[0][0];
  $("pkunit").innerHTML=us.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");$("pkunit").value=pkUnit;$("pkunit").disabled=us.length<2;
  $("pkmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");$("pkmeal").value=$("meal").value;
  $("pktime").value=hhmm(new Date());
- pkSet(1);
+ pkSet(pkUnit==="p"?1:(pkPG(f)||100));pkLbl();
  $("pkedit").hidden=false;
  $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
  pkTot();$("pick").scrollTop=0;showA("pick");
 }
-$("pkunit").onchange=()=>{const g=pkGrams(),u=$("pkunit").value,ug=pkUnitG(u);pkUnit=u;if(g&&ug)pkSet(u==="g1"?Math.round(g):g/ug);pkTot()};
+$("pkunit").onchange=()=>{const g=pkGrams(),u=$("pkunit").value,ug=pkUnitG(u);pkUnit=u;if(g&&ug)pkSet(ug===1?Math.round(g):g/ug);pkLbl();pkTot()};
+$("pkg").addEventListener("focus",()=>setTimeout(()=>$("pkg").select(),0));
 $("pkmeal").onchange=()=>{$("meal").value=$("pkmeal").value};
 const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 function pkTot(){
@@ -1302,17 +1314,19 @@ $("pkg").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("pkx").onclick=pickClose;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&picked&&!$("pick").hidden)pickClose()});
 $("pkadd").onclick=()=>{
- if(!picked)return;const f=picked,v=pkV()||1;let ent;
+ if(!picked)return;const f=picked,v=pkV();let ent;
+ if(!(v>0)){$("pkg").focus();return}
+ const un=pkUnit==="ml1"||(pkUnit!=="g1"&&pkU()==="ml")?"ml":"g";
  $("meal").value=$("pkmeal").value;
  const [hh,mm]=($("pktime").value||hhmm(new Date())).split(":").map(Number),d=parse(day);d.setHours(hh||0,mm||0,0,0);const t=d.getTime();
  const base=f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"");
  if(pkUnit==="p"){
-  if(f.per100){const sv=f.serv;ent=addFood({n:`${base} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
+  if(f.per100){const sv=f.serv;ent=addFood({n:`${base} (${fmt(sv)} ${un})`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
   else ent=addFood(f,v,t);
  }else{
   const g=Math.round(pkGrams()*10)/10||100;
-  if(f.per100)ent=addFood({n:`${base} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1,t);
-  else{const rr=g/f.g;ent=addFood({n:`${base} (${fmt(g)} g)`,k:f.k*rr,p:f.p*rr,c:f.c*rr,f:f.f*rr},1,t)}
+  if(f.per100)ent=addFood({n:`${base} (${fmt(g)} ${un})`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1,t);
+  else{const rr=g/f.g;ent=addFood({n:`${base} (${fmt(g)} ${un})`,k:f.k*rr,p:f.p*rr,c:f.c*rr,f:f.f*rr},1,t)}
  }
  if(f.per100&&f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||Math.round(pkGrams())||100}).catch(()=>{});
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
