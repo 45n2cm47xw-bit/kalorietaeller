@@ -582,6 +582,19 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .pri:active,.acts2 button:active,.meal .logb:active,.skins button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
 .menu button:active,.lrow:active,.it2:active{transform:scale(.98)}
 .pill button:active,.wk button:active,.tabs2 button:active{transform:scale(.93)}
+/* stryg en vare til venstre for at slette, som i iOS: rækken går helt ud til kortets kant, og den røde knap ligger bagved */
+.meal{overflow:hidden}
+.meal ul{margin:4px -12px -10px}
+:root[data-skin=white] .meal ul{margin:4px -11px -9px}
+.meal li.sw{position:relative;overflow:hidden}
+.meal li.sw>button.it.it2{position:relative;z-index:1;background:var(--card);padding:7px 12px 7px 16px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.meal li.sw:last-child>button.it.it2{padding-bottom:13px}
+:root[data-skin=white] .meal li.sw>button.it.it2{padding:7px 11px 7px 15px}
+:root[data-skin=white] .meal li.sw:last-child>button.it.it2{padding-bottom:12px}
+.meal li.sw>button.it2:focus-visible{outline-offset:-3px}
+.meal .sdel{position:absolute;top:0;bottom:0;left:100%;width:100%;z-index:0;display:block;visibility:hidden;min-height:0;padding:0;border-radius:0;background:#ff3b30;background:light-dark(#ff3b30,#ff453a);color:#fff;font-size:16px;font-weight:600}
+.meal .sdel span{position:absolute;top:0;left:0;bottom:0;width:84px;display:flex;align-items:center;justify-content:center;transform:translate3d(-42px,0,0)}
+.meal li.sw.on .sdel,.meal li.sw.open .sdel{visibility:visible}
 </style>
 </head>
 <body>
@@ -1172,7 +1185,8 @@ function splitName(n){
  for(let i=0;i<3;i++){const m=t.match(/(?:,\s*|\s*\()([^,()]*\d[^,()]*?(?:g|ml|cl|l|stk\.?|skive|skiver|kop|portion|glas|st)\b[^,()]*)\)?$/i);if(!m||m.index<2)break;amt.unshift(m[1].trim());t=t.slice(0,m.index).trim()}
  return {t,amt:amt.join(" · "),chain};
 }
-let animDay=null;
+// stryg-for-at-slette: åben række, rækker der er ved at forsvinde, og en række der skal glide ind igen (fortryd)
+let animDay=null,swOpen=null,rowIn=null;const swHide=new Set(),SWW=84,sw={li:null,pid:0,x0:0,y0:0,tx0:0,lock:"",lx:0,lt:0,vx:0};
 function render(){
  const today=key(new Date());
  if(animDay!==null&&animDay!==day&&!$("s-today").hidden){const dx=day>animDay?"22px":"-22px";for(const el of [$("kcal"),document.querySelector(".macs2"),$("meals"),...document.querySelectorAll("#s-today .lcard")]){el.style.setProperty("--dx",dx);replay(el,"dayswap")}}
@@ -1181,7 +1195,7 @@ function render(){
  $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
  $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
  $("today").hidden=day===today;renderStrip(today);
- const list=dayEntries(day),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0),left=goal.k+burn-t.k;
+ const list=dayEntries(day).filter(e=>!swHide.has(e.id)),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0),left=goal.k+burn-t.k;
  $("left").textContent=fmt(Math.abs(left));
  $("leftlbl").textContent=left>=0?"tilbage":"over";
  $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
@@ -1198,10 +1212,18 @@ function render(){
  if(document.activeElement!==$("dnote"))$("dnote").value=notes.get(day)||"";
  if(!$("exs").hidden&&!$("exs").classList.contains("out"))renderEx();
  {const sn=steps.get(day);$("strow").hidden=!(sn>0);if(sn>0){$("stv").textContent=fmt(sn);$("stsub").textContent="Fra Apple Health"}}
+ const swKeep=swOpen?.isConnected?swOpen.dataset.id:null,swDrag=sw.li&&sw.lock?sw.li.dataset.id:null,swDragTx=sw.li?._tx||0;
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10);
-  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
+  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
+ swOpen=null;
+ if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
+  if(li.dataset.id===swDrag){sw.li=li;li.classList.add("on");swMove(li,"none");swPos(li,swDragTx)}
+  else if(li.dataset.id===swKeep){li.classList.add("on","open");swMove(li,"none");swPos(li,-SWW);swOpen=li}
+ }
+ if(sw.li&&!sw.li.isConnected){sw.li=null;sw.lock=""}
+ if(rowIn){const li=rowEl(rowIn);rowIn=null;if(li&&!RM.matches&&li.animate){const h=li.offsetHeight;li.animate([{height:rowRest(li)+"px",opacity:0},{height:h+"px",opacity:1}],{duration:320,easing:"cubic-bezier(.2,.9,.3,1)"})}}
  renderFoods();renderWeek();renderWeight();
 }
 const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:/^\d+$/.test(p.ean)?"gemt, pr. 100 g":"rettet af dig, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
@@ -1533,9 +1555,100 @@ $("menu").onclick=e=>{
  else if(a==="weight"){go("weight");$("wtkg").focus()}
 };
 $("meals").onclick=e=>{
+ const d=e.target.closest("[data-del]");if(d){delEntry(d.dataset.del,d.closest("li"),true);return}
  const a=e.target.closest("[data-add]");if(a){$("meal").value=a.dataset.add;go("add");return}
  const b=e.target.closest("[data-ed]");if(b)openEd(b.dataset.ed);
 };
+// ---------- stryg en vare til venstre for at slette (som i iOS) ----------
+// Rækken følger fingeren; slippes den efter halvvejs, bliver den stående åben med en rød "Slet"-knap.
+// Strøges den helt over (mere end godt halvdelen af bredden), slettes varen med det samme. Alt kan fortrydes.
+let swEat=0; // et tryk, der kun lukker en åben række, må ikke også åbne varen
+const swPend=new Map(); // sletninger, der venter på at animationen bliver færdig
+// lukkes appen midt i en animation, gemmes sletningen med det samme
+const swFlush=()=>{for(const f of [...swPend.values()])f()};
+addEventListener("pagehide",swFlush);document.addEventListener("visibilitychange",()=>{if(document.hidden)swFlush()});
+function rowEl(id){return [...$("meals").querySelectorAll("li.sw")].find(l=>l.dataset.id===id)}
+function swLab(li){return li.querySelector(".sdel span")}
+// varen og den røde flade flyttes sammen; "Slet" flyttes inde i fladen
+function swMove(li,v){for(const el of [li.querySelector(".it2"),li.querySelector(".sdel"),swLab(li)])el.style.transition=v}
+function swArmAt(li){return Math.max(SWW*2,li.clientWidth*.55)}
+// højden en række skal skrumpe til, så kortet ender lige så højt som et tomt måltid
+function rowRest(li){const ul=li.parentElement;if([...ul.children].some(x=>x!==li&&!x.classList.contains("gone")))return 0;const cs=getComputedStyle(ul);return Math.max(0,-(parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)))}
+function swPos(li,tx){
+ li._tx=tx;const r=-tx,arm=r>=swArmAt(li),lab=swLab(li),t=tx?`translate3d(${tx}px,0,0)`:"";
+ li.querySelector(".it2").style.transform=t;li.querySelector(".sdel").style.transform=t;
+ if(arm!==!!li._arm){li._arm=arm;li.classList.toggle("arm",arm);if(sw.lock){lab.style.transition="transform .2s cubic-bezier(.2,.9,.3,1)";clearTimeout(lab._t);lab._t=setTimeout(()=>{if(sw.lock)lab.style.transition="none"},200)}}
+ // "Slet" står midt i det røde, til man er langt nok; så hopper den hen ved siden af varen
+ lab.style.transform=`translate3d(${arm?0:(r-SWW)/2}px,0,0)`;
+}
+function swSnap(li,open){
+ swMove(li,"transform .38s cubic-bezier(.2,.95,.25,1)");
+ swPos(li,open?-SWW:0);li.classList.toggle("open",open);
+ if(open){swOpen=li;return}
+ if(swOpen===li)swOpen=null;
+ clearTimeout(li._t);li._t=setTimeout(()=>{if(li._tx||sw.li===li&&sw.lock)return;li.classList.remove("on");swMove(li,"");swLab(li).style.transform=""},400);
+}
+function delEntry(id,li,slide){
+ const ent=entries.get(id);if(!ent)return;
+ const done=()=>{if(!swPend.delete(id))return;swHide.delete(id);if(entries.has(id))S().del(id).catch(()=>flash("Kunne ikke slette. Prøv igen."));else render();
+  flash(`Fjernede ${splitName(ent.n).t}`,()=>{rowIn=id;S().add({...ent}).catch(()=>flash("Kunne ikke gemme. Prøv igen."))})};
+ if(swPend.has(id))return;swPend.set(id,done);
+ if(swOpen===li)swOpen=null;
+ if(!li||!li.isConnected||RM.matches||!li.animate){done();return}
+ swHide.add(id);clearTimeout(li._t);
+ const w=li.clientWidth,h=li.offsetHeight,rest=rowRest(li);
+ li.classList.add("gone");
+ if(slide){li.classList.add("on","arm");li._arm=true;swMove(li,"transform .2s cubic-bezier(.35,0,.65,1)");const t=`translate3d(${-w}px,0,0)`;li.querySelector(".it2").style.transform=li.querySelector(".sdel").style.transform=t;swLab(li).style.transform="translate3d(0,0,0)"}
+ li.animate([{height:h+"px",opacity:1},{height:rest+"px",opacity:0}],{duration:250,delay:150,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+ setTimeout(done,400);
+}
+$("meals").addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.pointerType==="mouse"&&e.button!==0)return;
+ // et nyt tryk afslutter et strøg, der aldrig fik et slip (fx hvis siden blev tegnet om undervejs)
+ if(sw.li){const o=sw.li;sw.li=null;if(sw.lock&&o.isConnected)swSnap(o,-(o._tx||0)>SWW/2);sw.lock=""}
+ const it=e.target.closest("li.sw:not(.gone)>.it2");if(!it)return;
+ const li=it.parentElement;
+ Object.assign(sw,{li,pid:e.pointerId,x0:e.clientX,y0:e.clientY,tx0:li._tx||0,lock:"",vx:0});
+});
+$("meals").addEventListener("pointermove",e=>{
+ if(!sw.li||e.pointerId!==sw.pid)return;
+ const li=sw.li;if(!li.isConnected||li.classList.contains("gone")){sw.li=null;sw.lock="";return}
+ if(!sw.lock){
+  const dx=e.clientX-sw.x0,dy=e.clientY-sw.y0;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+  if(Math.abs(dy)>=Math.abs(dx)*.8){sw.li=null;if(li===swOpen)swSnap(li,false);return} // lodret: siden ruller som normalt
+  sw.lock="x";sw.x0=e.clientX;sw.lx=e.clientX;sw.lt=e.timeStamp;
+  if(swOpen&&swOpen!==li)swSnap(swOpen,false);
+  clearTimeout(li._t);li.classList.add("on");swMove(li,"none");
+  try{li.querySelector(".it2").setPointerCapture(e.pointerId)}catch{}
+ }
+ const dt=e.timeStamp-sw.lt;if(dt>0){sw.vx=.7*(e.clientX-sw.lx)/dt+.3*sw.vx;sw.lx=e.clientX;sw.lt=e.timeStamp}
+ swPos(li,Math.min(0,sw.tx0+e.clientX-sw.x0));
+ e.preventDefault();
+});
+function swUp(e){
+ if(!sw.li||e.pointerId!==sw.pid)return;
+ const li=sw.li,locked=sw.lock==="x";sw.li=null;sw.lock="";
+ if(!li.isConnected)return;
+ if(!locked){if(li===swOpen)swSnap(li,false);return} // et tryk på en åben række lukker den
+ swEat=Date.now();
+ const r=-(li._tx||0),v=e.timeStamp-sw.lt>90?0:sw.vx;
+ if(e.type==="pointerup"&&r>=swArmAt(li)){delEntry(li.dataset.id,li,true);return}
+ swSnap(li,e.type==="pointercancel"?r>SWW/2:v<-.3||(v<=.3&&r>SWW/2));
+}
+$("meals").addEventListener("pointerup",swUp);
+$("meals").addEventListener("pointercancel",swUp);
+// mens man stryger til siden, må siden ikke rulle med
+$("meals").addEventListener("touchmove",e=>{if(sw.lock&&e.cancelable)e.preventDefault()},{passive:false});
+// et tryk et andet sted lukker den åbne række; inde i måltiderne gør trykket ikke andet
+document.addEventListener("pointerdown",e=>{
+ swEat=0;if(!swOpen)return;
+ if(!swOpen.isConnected){swOpen=null;return}
+ if(swOpen.contains(e.target)){if(!e.target.closest(".sdel"))swEat=Date.now();return}
+ swSnap(swOpen,false);if($("meals").contains(e.target))swEat=Date.now();
+},true);
+document.addEventListener("click",e=>{if(swEat&&Date.now()-swEat<800&&$("meals").contains(e.target)&&!e.target.closest(".sdel")){swEat=0;e.preventDefault();e.stopPropagation()}},true);
+addEventListener("wheel",()=>{if(swOpen&&!sw.lock)swSnap(swOpen,false)},{passive:true});
 // rediger en registreret vare: mængde (gange portionen) eller slet
 let edEnt=null,edG=0,edU="g";
 const edQ=()=>{const v=nv("edq");return isNaN(v)?0:edG?v/edG:v};
@@ -1562,7 +1675,7 @@ $("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").val
 $("edx").onclick=edClose;$("edscrim").onclick=edClose;
 $("edsave").onclick=()=>{if(!edEnt)return;const q=edQ();if(!(q>0)){$("edq").focus();return}
  const before={...edEnt},upd={...edEnt,...edNut(),q,meal:$("edmeal").value};S().add(upd).catch(()=>flash("Kunne ikke gemme. Prøv igen."));edClose();flash("Ændret",()=>S().add(before))};
-$("eddel").onclick=()=>{if(!edEnt)return;const ent={...edEnt};S().del(ent.id);edClose();flash(`Fjernede ${splitName(ent.n).t}`,()=>S().add(ent))};
+$("eddel").onclick=()=>{if(!edEnt)return;const id=edEnt.id;edClose();delEntry(id,rowEl(id),false)};
 $("q").oninput=renderFoods;
 $("more").onclick=()=>{showN+=30;renderFoods()};
 $("q").addEventListener("input",()=>{if(!$("q").value)showN=15});
