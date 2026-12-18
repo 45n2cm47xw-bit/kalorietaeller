@@ -457,6 +457,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .fr>button:first-child{padding:9px 0}
 #flist .fr b,#onlist button b{font-size:15.5px}#flist .fr small,#onlist button small{font-size:13px;margin-top:1px}
 #flist .qadd{width:36px;height:36px;min-height:36px}.qadd svg{width:18px;height:18px}
+.meal .logb{width:auto;height:34px;min-height:34px;padding:0 16px;border-radius:17px;background:light-dark(#e1ecff,#26375c);color:var(--acc);font-size:15px;font-weight:600}
+.meal .mh{min-height:40px;padding-left:4px}
 </style>
 </head>
 <body>
@@ -1041,8 +1043,8 @@ function render(){
  {const sn=steps.get(day);$("strow").hidden=!(sn>0);if(sn>0){$("stv").textContent=fmt(sn);$("stsub").textContent="Fra Apple Health"}}
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
-  const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10),mi=ICONS[MEALICO[m]];
-  return `<div class="meal"><div class="mh"><span class="mico" style="background:${mi[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${mi[1]}</svg></span><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm" data-add="${m}" aria-label="Tilføj til ${label}">${PLUS_SVG}</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
+  const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10);
+  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),ic=iconSvg(e.n),sub=[sp.amt,e.q!==1?`× ${r1(e.q)}`:"",sp.chain,`${r1(e.p*e.q)} g protein`].filter(Boolean).join(" · ");return `<li><button class="it" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="pic" style="background:${ic.bg}">${ic.svg}</span><span><span class="n">${esc(sp.t)}</span><span class="s">${esc(sub)}</span></span><span class="kc">${fmt(e.k*e.q)}<small>KCAL</small></span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
  renderFoods();renderWeek();renderWeight();
 }
 const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:"gemt, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
