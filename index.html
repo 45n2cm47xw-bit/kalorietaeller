@@ -33,7 +33,12 @@ textarea{min-height:96px;resize:vertical}
 label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 [hidden]{display:none!important}
 .app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(110px + env(safe-area-inset-bottom))}
-.screen{display:grid;gap:14px;animation:fade .18s ease-out}
+.screen{display:grid;gap:14px;animation:scrnIn .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes scrnIn{from{opacity:0;transform:translateY(14px)}}
+.sheetscr{animation:sheetScr .42s cubic-bezier(.32,.72,0,1) both}
+@keyframes sheetScr{from{opacity:0;transform:translateY(60px)}}
+.cam{animation:scrIn .25s ease-out both}
+@media (prefers-reduced-motion:reduce){.screen,.sheetscr,.sheet,.sheet.out,.scrim,.scrim.out,.menu,.menu.out,.cam{animation-duration:.01s!important}}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border-radius:16px;padding:16px}
 .cap{font-size:13px;color:var(--mute);text-transform:none;margin:6px 4px -6px;font-weight:500}
@@ -228,8 +233,9 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 #onlist button{width:100%;text-align:start;padding:12px 16px}
 #flist .fr b,#onlist button b{display:block;font-size:17.5px;font-weight:500;line-height:1.25;color:var(--ink)}
 #flist .fr small,#onlist button small{display:block;font-size:15px;color:var(--mute);margin-top:3px;font-weight:400}
-#flist .qadd{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--fill);display:grid;place-items:center;border:0}
-.qadd svg{width:22px;height:22px}
+#flist .qadd{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;border:0;grid-template-columns:none;gap:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+#flist .qadd:active{transform:scale(.88)}
+.qadd svg{width:22px;height:22px;flex:none;display:block}
 /* forside: sunde vaner, vægt og noter */
 .lcard{background:var(--card);border-radius:16px;overflow:hidden}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;background:none;border-radius:0;padding:16px 16px 16px 18px;min-height:76px;text-align:start;font-weight:inherit}
@@ -322,9 +328,14 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .fab svg{width:30px;height:30px}
 .fab[aria-current=page]{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--acc)}
 .fab svg{transition:transform .2s}.fab[aria-expanded=true] svg{transform:rotate(45deg)}
-.scrim{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.28);animation:fade .15s}
-.menu{position:fixed;z-index:16;right:max(12px,calc(50% - 268px));bottom:calc(92px + env(safe-area-inset-bottom));width:min(300px,calc(100% - 24px));background:light-dark(rgba(255,255,255,.9),rgba(44,44,46,.92));-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-radius:22px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.28);transform-origin:bottom right;animation:pop .18s ease-out}
-@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.scrim{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.32);animation:scrIn .32s ease-out both}
+@keyframes scrIn{from{opacity:0}}
+.scrim.out{animation:scrOut .26s ease-in both;pointer-events:none}
+@keyframes scrOut{to{opacity:0}}
+.menu{position:fixed;z-index:16;right:max(12px,calc(50% - 268px));bottom:calc(92px + env(safe-area-inset-bottom));width:min(300px,calc(100% - 24px));background:light-dark(rgba(255,255,255,.9),rgba(44,44,46,.92));-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-radius:22px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.28);transform-origin:bottom right;animation:pop .34s cubic-bezier(.34,1.3,.64,1) both}
+.menu.out{animation:popOut .18s ease-in both;pointer-events:none}
+@keyframes popOut{to{opacity:0;transform:scale(.85) translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(24px)}to{opacity:1;transform:none}}
 .menu button{display:flex;width:100%;justify-content:flex-start;gap:12px;background:none;min-height:60px;padding:8px 10px;border-radius:16px;text-align:start;font-size:16px}
 .menu button:hover{background:var(--fill)}
 .menu i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
@@ -360,9 +371,11 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #p-search .list{background:var(--card);padding:0 14px;border-radius:16px;margin-top:16px}
 #p-search .list:empty{display:none}
 .panelcard{background:var(--card);border-radius:18px;padding:16px;margin-top:4px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;background:var(--card);padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.25);animation:up .22s ease-out}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;background:var(--card);padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.25);animation:up .46s cubic-bezier(.32,.72,0,1) both;will-change:transform}
+.sheet.out{animation:down .28s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes down{to{transform:translateY(105%)}}
 .sheet input,.sheet .chips button{background:var(--fill)}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 4px}
 #pickscrim{z-index:24}
 /* camera + toast */
@@ -962,7 +975,7 @@ function render(){
  $("wtv").textContent=lw?`${r1(lw[1])} kg`:"Ingen vægt endnu";
  $("wtsub").textContent=lw?"Logget "+parse(lw[0]).toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"short"}):"Tryk for at logge din vægt";
  if(document.activeElement!==$("dnote"))$("dnote").value=notes.get(day)||"";
- if(!$("exs").hidden)renderEx();
+ if(!$("exs").hidden&&!$("exs").classList.contains("out"))renderEx();
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10),mi=ICONS[MEALICO[m]];
@@ -1037,7 +1050,7 @@ $("filt").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.
 $("qx").onclick=()=>{$("q").value="";showN=15;renderFoods();$("q").focus()};
 let picked=null,onQ=null;
 function openPick(f,sources){
- picked=f;$("pick").hidden=$("pickscrim").hidden=false;$("pkn").textContent=f.n;
+ picked=f;showA("pick","pickscrim");$("pkn").textContent=f.n;
  $("pkpic").innerHTML=iconSvg(f.n).svg;
  $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 g${f.serv?` · 1 portion = ${fmt(f.serv)} g`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} g)`:""}`;
  $("pkmode").hidden=!pkPG(f);
@@ -1079,7 +1092,7 @@ function pkStep(d){
  pkSet(n);pkTot();
 }
 $("pkminus").onclick=()=>pkStep(-1);$("pkplus").onclick=()=>pkStep(1);
-const pickClose=()=>{$("pick").hidden=$("pickscrim").hidden=true;picked=null};
+const pickClose=()=>{hideA("pick","pickscrim");picked=null};
 $("pickscrim").onclick=()=>pickClose();
 $("pkg").addEventListener("input",pkTot);
 $("pkq").onclick=e=>{const b=e.target.closest("[data-g]");if(b){pkSet(b.dataset.g);pkTot()}};
@@ -1174,8 +1187,8 @@ $("exact").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;exA=b.d
 $("exmin").addEventListener("input",exEst);
 $("exk").addEventListener("input",()=>exKEdited=$("exk").value!=="");
 $("exhint").textContent="";
-const exOpen=()=>{exKEdited=false;$("exmin").value=30;exEst();$("exhint").textContent=`Skønnet ud fra din vægt (${r1(exKg())} kg). Ret tallet, hvis dit ur viser noget andet.`;renderEx();$("exs").hidden=$("exscrim").hidden=false};
-const exClose=()=>{$("exs").hidden=$("exscrim").hidden=true};
+const exOpen=()=>{exKEdited=false;$("exmin").value=30;exEst();$("exhint").textContent=`Skønnet ud fra din vægt (${r1(exKg())} kg). Ret tallet, hvis dit ur viser noget andet.`;renderEx();showA("exs","exscrim")};
+const exClose=()=>{hideA("exs","exscrim")};
 $("exrow").onclick=exOpen;$("exx").onclick=$("exscrim").onclick=exClose;
 $("exadd").onclick=()=>{
  const min=Math.round(numv("exmin")),k=Math.round(numv("exk"));if(!(min>0)||!(k>0)){(!(min>0)?$("exmin"):$("exk")).focus();return}
@@ -1218,10 +1231,13 @@ function go(k){
  window.scrollTo(0,0);
 }
 document.querySelector(".tabbar").onclick=e=>{const b=e.target.closest("[data-s]");if(b){menu(false);go(b.dataset.s)}};
-function menu(open){$("menu").hidden=$("scrim").hidden=!open;$("fab").setAttribute("aria-expanded",open)}
-$("fab").onclick=()=>menu($("menu").hidden);
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function showA(...ids){for(const id of ids){const el=$(id);clearTimeout(el._t);el.classList.remove("out");el.hidden=false}}
+function hideA(...ids){for(const id of ids){const el=$(id);if(el.hidden)continue;if(RM.matches){el.hidden=true;continue}clearTimeout(el._t);el.classList.add("out");el._t=setTimeout(()=>{el.hidden=true;el.classList.remove("out")},280)}}
+function menu(open){if(open)showA("menu","scrim");else hideA("menu","scrim");$("fab").setAttribute("aria-expanded",open)}
+$("fab").onclick=()=>menu($("fab").getAttribute("aria-expanded")!=="true");
 $("scrim").onclick=()=>menu(false);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){menu(false);$("fab").focus()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("fab").getAttribute("aria-expanded")==="true"){menu(false);$("fab").focus()}});
 $("menu").onclick=e=>{
  const b=e.target.closest("[data-act]");if(!b)return;menu(false);
  const a=b.dataset.act;
@@ -1242,9 +1258,9 @@ function openEd(id){
  $("edpic").style.background=ic.bg;$("edpic").innerHTML=ic.svg;
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
  $("edq").value=r1(e.q).replace(",",".");$("edmeal").value=e.meal;edTot();
- $("ed").hidden=$("edscrim").hidden=false;
+ showA("ed","edscrim");
 }
-const edClose=()=>{$("ed").hidden=$("edscrim").hidden=true;edEnt=null};
+const edClose=()=>{hideA("ed","edscrim");edEnt=null};
 const edTot=()=>{if(!edEnt)return;const q=Math.max(0,+$("edq").value||0);$("edt").textContent=fmt(edEnt.k*q)+" kcal";$("edm").textContent=`P ${r1(edEnt.p*q)} · K ${r1(edEnt.c*q)} · F ${r1(edEnt.f*q)} g`};
 $("edq").addEventListener("input",edTot);
 $("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").value=b.dataset.q;edTot()}};
@@ -1440,14 +1456,14 @@ $("bcfile").onchange=async()=>{
 $("eango").onclick=()=>{const c=$("ean").value.replace(/\D/g,"");if(!c){$("ean").focus();return}lookup(c)};
 $("ean").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("eango").click()}};
 let cur=null;
-const prodClose=()=>{$("prod").hidden=$("prodscrim").hidden=true};
+const prodClose=()=>{hideA("prod","prodscrim")};
 $("pclose").onclick=$("prodscrim").onclick=prodClose;
 function showProd(p,title,sources){
  cur=p;
  $("ptitle").textContent=title;$("pean").textContent="Stregkode "+p.ean;
  $("pn").value=p.n||"";$("pk").value=p.k??"";$("pp").value=p.p??"";$("pc").value=p.c??"";$("pf").value=p.f??"";$("pg").value=p.g||100;
  $("psrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||s)).slice(0,4).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||s.url||s)}</a>`).join("");
- $("prod").hidden=$("prodscrim").hidden=false;$("phstat").textContent="";ptotal();
+ showA("prod","prodscrim");$("phstat").textContent="";ptotal();
 }
 async function fillFrom(promise,label){
  $("phstat").textContent=label;
