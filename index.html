@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalorier">
-<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem("kt-skin");if(t==="white"||t==="red")document.documentElement.dataset.skin=t}catch{}</script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med et foto, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
 <style>
@@ -525,6 +525,32 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .qadd svg{width:16px;height:16px}
 #flist .qadd svg path{stroke:#fff}
 #onlist button{padding:10px 0}
+
+/* ---------- temaer: Hvid og Rød og sort (standard er navy og blå) ---------- */
+:root[data-skin=white]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--mute:#6e6e73;--line:#e5e5ea;--fill:#f2f2f7;--acc:#111;--hero:#fff;--cam:#fff}
+:root[data-skin=white] .card,:root[data-skin=white] .kcard,:root[data-skin=white] .meal{box-shadow:inset 0 0 0 1px #e5e5ea}
+:root[data-skin=white] .pkpage{--pkbg:#fff;--pkline:#e5e5ea;--pkbox:#c7c7cc;--pkfill:#f2f2f7;--pkacc:#111;--pkmute:#6e6e73}
+:root[data-skin=white] .pill{background:rgba(255,255,255,.85);border-color:#e5e5ea}
+:root[data-skin=white] .menu{background:rgba(255,255,255,.95)}
+:root[data-skin=white] .fab{box-shadow:0 8px 22px rgba(0,0,0,.25)}
+:root[data-skin=red]{color-scheme:dark;--bg:#000;--card:#151515;--ink:#fff;--mute:#9a9a9a;--line:#2c2c2c;--fill:#222;--acc:#e5262b;--hero:#3d0a0d;--cam:#ff3b3f}
+:root[data-skin=red] .pkpage{--pkbg:#0b0b0b;--pkline:#2c2c2c;--pkbox:#3d3d3d;--pkfill:#222;--pkacc:#ff3b3f;--pkmute:#9a9a9a}
+:root[data-skin=red] .pill{background:rgba(30,30,30,.78)}
+:root[data-skin=red] .menu{background:rgba(26,26,26,.95)}
+:root[data-skin=red] .fab{box-shadow:0 8px 24px rgba(229,38,43,.4)}
+.cam.hit .frame{border-color:var(--cam,#3d8bff)}.cam .frame::after{background:var(--cam,#3d8bff)}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skins button{display:grid;gap:8px;justify-items:center;padding:10px 6px 12px;min-height:0;border-radius:14px;background:var(--fill);font-size:14px;font-weight:600;color:var(--ink);box-shadow:inset 0 0 0 2px transparent}
+.skins button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.skins i{width:86px;max-width:100%;aspect-ratio:3/4;border-radius:10px;display:grid;align-content:end;gap:5px;padding:8px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+.skins i b{display:block;height:10px;border-radius:4px}
+.skins i b:last-child{width:16px;height:16px;border-radius:50%;justify-self:end}
+/* rette næringsværdier i loggen */
+:root[data-skin=white] .meal .logb{background:#f2f2f7;color:#111}
+:root[data-skin=red] .meal .logb{background:#2a1012;color:#ff3b3f}
+#ednut summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+#ednut summary::-webkit-details-marker{display:none}
+#ednut .grid4{margin-top:4px}
 </style>
 </head>
 <body>
@@ -684,6 +710,14 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
     <div class="out" id="calcout" hidden></div>
    </details>
 </div>
+ <h2 class="sec">Udseende</h2>
+ <div class="card">
+   <div class="skins" id="skins" role="radiogroup" aria-label="Tema">
+    <button type="button" role="radio" data-skin="navy"><i style="background:#141925"><b style="background:#1f2534"></b><b style="background:#1f2534"></b><b style="background:#3d8bff"></b></i>Navy og blå</button>
+    <button type="button" role="radio" data-skin="white"><i style="background:#fff"><b style="background:#f2f2f7"></b><b style="background:#f2f2f7"></b><b style="background:#111"></b></i>Hvid</button>
+    <button type="button" role="radio" data-skin="red"><i style="background:#000"><b style="background:#1c1c1c"></b><b style="background:#1c1c1c"></b><b style="background:#e5262b"></b></i>Rød og sort</button>
+   </div>
+ </div>
  <h2 class="sec">Sikkerhedskopi</h2>
  <div class="card f">
    <p class="status" style="margin:0">Din log ligger på telefonen og bliver ikke slettet, når appen opdateres. Gem en kopi, hvis du skifter telefon eller browser.</p>
@@ -696,7 +730,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 </div>
 </section>
 </div>
-<div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:#0a6cf0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 20.000 danske fødevarer og varer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
+<div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 20.000 danske fødevarer og varer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
     <div class="pkpage" id="pick" role="dialog" aria-labelledby="pkttl" hidden>
      <header class="pkbar"><button type="button" class="pkback" id="pkx" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="pkttl">Tilføj fødevare</h2><button type="button" class="pkgo" id="pkadd">Indfør</button></header>
      <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" id="pkpic"></span></div>
@@ -760,6 +794,15 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  </div>
  <div class="chips" id="edchips"><button type="button" data-q="0.5">½</button><button type="button" data-q="1">1</button><button type="button" data-q="1.5">1½</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button></div>
  <label>Måltid<select id="edmeal"></select></label>
+ <details id="ednut"><summary>Ret næringsværdier</summary>
+  <span class="note" style="margin:0">Pr. portion</span>
+  <div class="grid4">
+   <label>kcal<input id="enk" type="number" min="0" step="0.1" inputmode="decimal"></label>
+   <label>Protein g<input id="enp" type="number" min="0" step="0.1" inputmode="decimal"></label>
+   <label>Kulhydrat g<input id="enc" type="number" min="0" step="0.1" inputmode="decimal"></label>
+   <label>Fedt g<input id="enf" type="number" min="0" step="0.1" inputmode="decimal"></label>
+  </div>
+ </details>
  <button class="pri" id="edsave" type="button">Gem ændring</button>
  <button id="eddel" type="button">Slet fra dagbogen</button>
 </div>
@@ -1127,7 +1170,10 @@ function render(){
   return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre"><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
  renderFoods();renderWeek();renderWeight();
 }
-const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:"gemt, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
+const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag:/^\d+$/.test(p.ean)?"gemt, pr. 100 g":"rettet af dig, pr. 100 g",save:p.ean,ean:/^\d+$/.test(p.ean)?p.ean:undefined});
+// rettelser af varer uden stregkode gemmes under et id ud fra det oprindelige navn
+const fixId=n=>{let h=5381;for(const ch of norm(String(n)))h=(h*33^ch.codePointAt(0))>>>0;return "ret-"+h.toString(36)};
+const fixed=f=>{if(!f||f.save)return f;const p=(f.ean&&products.get(f.ean))||products.get(fixId(f.n));return p?prodItem(p):f};
 const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
@@ -1154,7 +1200,7 @@ function renderFoods(){
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v))),hit=n=>hitK(norm(n));
  const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v))).length-b.length/1000};
- const mine=[...recent(),...[...products.values()].map(prodItem)],names=new Set();
+ const mine=[...recent().map(fixed),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
  const qf=a=>q?a.filter(f=>hit(f.n+(f.kw?" "+f.kw:""))).sort((a,b)=>score(b.n)-score(a.n)):a;
  let more=0,hint="";secs=[];
@@ -1184,6 +1230,7 @@ function renderFoods(){
  if(q&&!shown.length)hint=`Ingen match for "${$("q").value.trim()}".${sample||!window.claude?" Prøv at søge online herunder.":""} Du kan også scanne stregkoden eller bruge Hurtig tilføjelse.`;
  if(more)hint=`Viser de første 80. Skriv flere ord for at indsnævre (${fmt(more)} mere).`;
  if(q&&cat==="all"&&shown.length>20)hint="Flere resultater under Fødevarer og Mærkevarer.";
+ shown=shown.map(fixed);
  const lim=cat==="port"&&!q?showN:shown.length,rest=shown.length-lim;
  $("more").hidden=rest<=0;$("more").textContent=`Vis flere (${fmt(rest)})`;
  if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
@@ -1204,7 +1251,7 @@ function defAmt(f){
 }
 function quickAdd(f){
  let ent;
- if(f.per100){const g=f.serv||100;ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
+ if(f.per100){const g=f.serv||100;ent=addFood({n:`${f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"")} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1)}
  else ent=addFood(f,1);
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
 }
@@ -1231,7 +1278,7 @@ function openPick(f,sources){
  $("pkmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");$("pkmeal").value=$("meal").value;
  $("pktime").value=hhmm(new Date());
  pkSet(1);
- $("pkedit").hidden=!f.ean;
+ $("pkedit").hidden=false;
  $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
  pkTot();$("pick").scrollTop=0;showA("pick");
 }
@@ -1260,18 +1307,25 @@ $("pkadd").onclick=()=>{
  const [hh,mm]=($("pktime").value||hhmm(new Date())).split(":").map(Number),d=parse(day);d.setHours(hh||0,mm||0,0,0);const t=d.getTime();
  const base=f.n.replace(/\s*\((ca\. )?[\d.,]+\s*(g|ml)\)\s*$/i,"");
  if(pkUnit==="p"){
-  if(f.per100){const sv=f.serv;ent=addFood({n:`${f.n} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
+  if(f.per100){const sv=f.serv;ent=addFood({n:`${base} (${fmt(sv)} g)`,k:f.k*sv/100,p:f.p*sv/100,c:f.c*sv/100,f:f.f*sv/100},v,t)}
   else ent=addFood(f,v,t);
  }else{
   const g=Math.round(pkGrams()*10)/10||100;
-  if(f.per100)ent=addFood({n:`${f.n} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1,t);
+  if(f.per100)ent=addFood({n:`${base} (${fmt(g)} g)`,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100},1,t);
   else{const rr=g/f.g;ent=addFood({n:`${base} (${fmt(g)} g)`,k:f.k*rr,p:f.p*rr,c:f.c*rr,f:f.f*rr},1,t)}
  }
  if(f.per100&&f.save)S().saveProd({ean:f.save,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||Math.round(pkGrams())||100}).catch(()=>{});
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
  pickClose();f.onAdd?.();
 };
-$("pkedit").onclick=()=>{const f=picked;if(!f?.ean)return;pickClose();showProd({ean:f.ean,n:f.n,k:f.k,p:f.p,c:f.c,f:f.f,g:f.serv||100},"Ret vare")};
+$("pkedit").onclick=()=>{
+ const f=picked;if(!f)return;pickClose();
+ if(f.per100){showProd({ean:f.save||f.ean||fixId(f.n),n:f.n,k:r01(f.k),p:r01(f.p),c:r01(f.c),f:r01(f.f),g:f.serv||100},"Ret næringsværdier");return}
+ // portionsvarer: omregn til pr. 100 g ud fra portionens vægt
+ const g=f.g||nameG(f.n)||100,m=100/g;
+ showProd({ean:fixId(f.n),n:f.n,k:r01(f.k*m),p:r01(f.p*m),c:r01(f.c*m),f:r01(f.f*m),g},"Ret næringsværdier");
+};
+const r01=x=>Math.round((+x||0)*10)/10;
 let onBusy=false,onRes=[];
 const ONLBL="Søg efter mærkevarer online";
 // Open Food Facts-søgning (uden for Claude): først varer solgt i Danmark, ellers hele verden
@@ -1420,16 +1474,19 @@ function openEd(id){
  const sp=splitName(e.n),ic=iconSvg(e.n);
  $("edpic").style.background=ic.bg;$("edpic").innerHTML=ic.svg;
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
- $("edq").value=r1(e.q).replace(",",".");$("edmeal").value=e.meal;edTot();
+ $("edq").value=r1(e.q).replace(",",".");$("edmeal").value=e.meal;
+ const r=x=>String(Math.round((+x||0)*10)/10);$("enk").value=r(e.k);$("enp").value=r(e.p);$("enc").value=r(e.c);$("enf").value=r(e.f);$("ednut").open=false;edTot();
  showA("ed","edscrim");
 }
 const edClose=()=>{hideA("ed","edscrim");edEnt=null};
-const edTot=()=>{if(!edEnt)return;const q=Math.max(0,+$("edq").value||0);$("edt").textContent=fmt(edEnt.k*q)+" kcal";$("edm").textContent=`P ${r1(edEnt.p*q)} · K ${r1(edEnt.c*q)} · F ${r1(edEnt.f*q)} g`};
-$("edq").addEventListener("input",edTot);
+// rettede værdier pr. portion (tomt felt = den gamle værdi)
+const edNut=()=>{const v=(id,o)=>{const x=$(id).value.trim();return x===""||!(+x>=0)?o:+x};return {k:v("enk",edEnt.k),p:v("enp",edEnt.p),c:v("enc",edEnt.c),f:v("enf",edEnt.f)}};
+const edTot=()=>{if(!edEnt)return;const q=Math.max(0,+$("edq").value||0),n=edNut();$("edt").textContent=fmt(n.k*q)+" kcal";$("edm").textContent=`P ${r1(n.p*q)} · K ${r1(n.c*q)} · F ${r1(n.f*q)} g`};
+$("edq").addEventListener("input",edTot);["enk","enp","enc","enf"].forEach(id=>$(id).addEventListener("input",edTot));
 $("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").value=b.dataset.q;edTot()}};
 $("edx").onclick=edClose;$("edscrim").onclick=edClose;
 $("edsave").onclick=()=>{if(!edEnt)return;const q=+$("edq").value;if(!(q>0)){$("edq").focus();return}
- const before={...edEnt},upd={...edEnt,q,meal:$("edmeal").value};S().add(upd).catch(()=>flash("Kunne ikke gemme. Prøv igen."));edClose();flash("Ændret",()=>S().add(before))};
+ const before={...edEnt},upd={...edEnt,...edNut(),q,meal:$("edmeal").value};S().add(upd).catch(()=>flash("Kunne ikke gemme. Prøv igen."));edClose();flash("Ændret",()=>S().add(before))};
 $("eddel").onclick=()=>{if(!edEnt)return;const ent={...edEnt};S().del(ent.id);edClose();flash(`Fjernede ${splitName(ent.n).t}`,()=>S().add(ent))};
 $("q").oninput=renderFoods;
 $("more").onclick=()=>{showN+=30;renderFoods()};
@@ -1623,7 +1680,7 @@ const prodClose=()=>{hideA("prod","prodscrim")};
 $("pclose").onclick=$("prodscrim").onclick=prodClose;
 function showProd(p,title,sources){
  cur=p;
- $("ptitle").textContent=title;$("pean").textContent="Stregkode "+p.ean;
+ $("ptitle").textContent=title;$("pean").textContent=/^\d+$/.test(p.ean)?"Stregkode "+p.ean:"Din rettelse bruges fremover i stedet for de gamle tal";
  $("pn").value=p.n||"";$("pk").value=p.k??"";$("pp").value=p.p??"";$("pc").value=p.c??"";$("pf").value=p.f??"";$("pg").value=p.g||100;
  $("psrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||s)).slice(0,4).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||s.url||s)}</a>`).join("");
  showA("prod","prodscrim");$("phstat").textContent="";ptotal();
@@ -1708,7 +1765,7 @@ $("prod").onsubmit=e=>{
  const p={ean:cur.ean,n:$("pn").value.trim(),k:+$("pk").value||0,p:+$("pp").value||0,c:+$("pc").value||0,f:+$("pf").value||0,g:+$("pg").value||100};
  if(!p.n)return;
  S().saveProd(p).catch(()=>{});
- cur=null;scanFound({...p,sq:p.g},"Gemt. Varen findes nu også under Fødevarer.");
+ const fix=!/^\d+$/.test(p.ean);cur=null;scanFound({...p,sq:p.g},fix?"Rettet. De nye tal bruges fremover.":"Gemt. Varen findes nu også under Fødevarer.");
 };
 
 // ---------- vægt ----------
@@ -1830,6 +1887,18 @@ function healthImport(){
  if(got.length){day=d;render();setTimeout(()=>flash("Hentet fra Apple Health: "+got.join(", ")),300)}
 }
 healthImport();
+
+// ---------- tema ----------
+const SKINBG={navy:null,white:"#ffffff",red:"#000000"};
+function setSkin(t){
+ if(!(t in SKINBG))t="navy";
+ if(t==="navy")delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=t;
+ try{localStorage.setItem("kt-skin",t)}catch{}
+ document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=SKINBG[t]||(i?"#141925":"#f2f4f8"));
+ $("skins").querySelectorAll("[data-skin]").forEach(b=>b.setAttribute("aria-checked",b.dataset.skin===t));
+}
+$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(b)setSkin(b.dataset.skin)};
+setSkin(document.documentElement.dataset.skin||"navy");
 
 // ---------- sikkerhedskopi (fil) ----------
 $("bkout").onclick=async()=>{
