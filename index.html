@@ -176,6 +176,7 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .pkbars i::after{content:"";display:block;height:100%;width:var(--w);min-width:8px;border-radius:4px;background:var(--bc);transition:width .35s ease}
 .pkbars b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:4px}
 .pkbars span{font-size:13px;color:var(--pkmute)}
+#pkfav[aria-pressed=true]{color:#ff3b5c}#pkfav+.pkedit{margin-top:10px}
 .pkpage .pkedit{display:block;width:calc(100% - 40px);margin:18px auto 0;min-height:50px;border-radius:12px;background:var(--pkfill);color:var(--pkacc);font-size:16.5px;font-weight:500}
 .pkpage .pkedit[hidden]{display:none}
 #pksrc{padding:0 20px}
@@ -648,6 +649,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
     <div class="tabs2" id="filt" role="tablist" aria-label="Vis">
      <button type="button" data-cat="all" aria-pressed="true">Oversigt</button>
      <button type="button" data-cat="recent" aria-pressed="false">Seneste</button>
+     <button type="button" data-cat="fav" aria-pressed="false">Favoritter</button>
      <button type="button" data-cat="mine" aria-pressed="false">Min mad</button>
      <button type="button" data-cat="dtu" aria-pressed="false">Fødevarer</button>
      <button type="button" data-cat="brand" aria-pressed="false">Mærkevarer</button>
@@ -785,6 +787,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
       <div class="pkm mpx"><em id="pcp">0%</em><b id="pkp">0 g</b><span>Protein</span></div>
      </div>
      <div class="pkgoal"><h4>Procentdel af daglige mål</h4><div class="pkbars" id="pkbars"></div></div>
+     <button type="button" class="pkedit" id="pkfav" aria-pressed="false">♡ Gem som favorit</button>
      <button type="button" class="pkedit" id="pkedit" hidden>Ret næringsværdier</button>
      <div class="src" id="pksrc"></div>
     </div>
@@ -1271,11 +1274,14 @@ function renderFoods(){
   const d2=q.length>=2?dtu():[],b2=q.length>=2?brands(30):[];more=0;
   // fødevarer og mærkevarer flettes, så begge kan ses øverst
   const mix=[];for(let i=0;i<Math.max(d2.length,b2.length);i++){if(i<d2.length&&i<40)mix.push(d2[i]);if(i<b2.length)mix.push(b2[i])}
-  shown=q?uniq(chainQ?[...qf(mine),...rest,...qf(FOODS),...mix]:[...qf(mine),...qf(FOODS),...mix,...rest]):uniq(mine.slice(0,5));
-  if(!q){secs=[[0,"Seneste"],[shown.length,"Mest populære"]];shown=shown.concat(uniq(POPULAR.map(n=>BYNAME.get(n.toLowerCase())).filter(Boolean)))}
+  const fv=favs(),mf=[...fv,...mine];
+  shown=q?uniq(chainQ?[...qf(mf),...rest,...qf(FOODS),...mix]:[...qf(mf),...qf(FOODS),...mix,...rest]):uniq([...fv,...mine.slice(0,5)]);
+  if(!q){secs=[[0,"Favoritter"],[fv.length,"Seneste"],[shown.length,"Mest populære"]];shown=shown.concat(uniq(POPULAR.map(n=>BYNAME.get(n.toLowerCase())).filter(Boolean)))}
   if(!q&&fridaState==="fail")hint="Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføjelse.";
  }else if(cat==="mine"){
   shown=uniq(qf([...products.values()].map(prodItem)));if(!shown.length)hint=q?"Ingen af dine gemte varer passer.":"Varer, du scanner eller gemmer, vises her.";
+ }else if(cat==="fav"){
+  shown=uniq(qf(favs()));if(!shown.length)hint=q?"Ingen af dine favoritter passer.":"Tryk på en vare og vælg ♡ Gem som favorit, så vises den her.";
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
  }else if(CHAIN[cat]){
@@ -1293,7 +1299,7 @@ function renderFoods(){
  shown=shown.map(fixed);
  const lim=cat==="port"&&!q?showN:shown.length,rest=shown.length-lim;
  $("more").hidden=rest<=0;$("more").textContent=`Vis flere (${fmt(rest)})`;
- if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
+ if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",fav:"Favoritter",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
  const H=new Map(secs.filter(([i,t])=>t&&i<shown.length&&(i>0||shown.length)).map(([i,t])=>[i,t]));
  if(H.has(0)&&secs[1]&&secs[1][0]===0)H.set(0,secs[1][1]);
  $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}"><b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
@@ -1338,6 +1344,9 @@ const pkGrams=()=>pkV()*pkUnitG(pkUnit);
 // faktor på varens k/p/c/f
 const pkMul=()=>pkUnit==="p"&&!picked.per100?pkV():pkGrams()/(picked.per100?100:picked.g);
 const hhmm=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+// favoritter gemmes på telefonen under "kt-fav"
+function favs(){try{const a=JSON.parse(localStorage.getItem("kt-fav")||"[]");return Array.isArray(a)?a.filter(f=>f&&f.n).map(f=>({...f,tag:"favorit"})):[]}catch{return []}}
+function favLbl(){const on=!!picked&&favs().some(f=>f.n.toLowerCase()===picked.n.toLowerCase());$("pkfav").textContent=on?"♥ Favorit":"♡ Gem som favorit";$("pkfav").setAttribute("aria-pressed",String(on))}
 function openPick(f,sources){
  picked=f;$("pkn").textContent=f.n;
  $("pkpic").innerHTML=iconSvg(f.n).svg;
@@ -1349,7 +1358,7 @@ function openPick(f,sources){
  $("pkmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");$("pkmeal").value=$("meal").value;
  $("pktime").value=hhmm(new Date());
  pkSet(pkUnit==="p"?1:(pkPG(f)||100));pkLbl();
- $("pkedit").hidden=false;
+ $("pkedit").hidden=false;favLbl();
  $("pksrc").innerHTML=(sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("");
  pkTot();$("pick").scrollTop=0;showA("pick");
 }
@@ -1392,6 +1401,9 @@ $("pkadd").onclick=()=>{
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
  pickClose();f.onAdd?.();
 };
+$("pkfav").onclick=()=>{if(!picked)return;const a=favs().map(({tag,...f})=>f),k=picked.n.toLowerCase(),i=a.findIndex(f=>f.n.toLowerCase()===k);
+ if(i>=0){a.splice(i,1);flash("Fjernet fra favoritter")}else{const {tag,...f}=picked;a.unshift(f);flash("Gemt som favorit")}
+ try{localStorage.setItem("kt-fav",JSON.stringify(a.slice(0,100)))}catch{}favLbl();renderFoods()};
 $("pkedit").onclick=()=>{
  const f=picked;if(!f)return;pickClose();
  if(f.per100){showProd({ean:f.save||f.ean||fixId(f.n),n:f.n,k:r01(f.k),p:r01(f.p),c:r01(f.c),f:r01(f.f),g:f.serv||100},"Ret næringsværdier");return}
