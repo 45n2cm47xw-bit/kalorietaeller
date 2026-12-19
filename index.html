@@ -664,10 +664,10 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
    <small class="kburn" id="kburn" hidden>Inkl. <span class="num" id="burnv">0</span> kcal forbrændt</small>
   </div>
   <div class="goals4"><div class="ghead"><h3>Mål</h3><button type="button" id="gedit">Rediger</button></div><div class="ggrid">
-   <div><span><b>Kalorier</b><small id="g4k">0 tilbage</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#f0643a"/><circle class="v" id="g4rk" cx="22" cy="22" r="17" pathLength="100" style="stroke:#f0643a"/></svg></div>
-   <div><span><b>Kulhydrater</b><small id="g4c">0 tilbage</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4f8fe0"/><circle class="v" id="g4rc" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4f8fe0"/></svg></div>
-   <div><span><b>Fedt</b><small id="g4f">0 tilbage</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4cb871"/><circle class="v" id="g4rf" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4cb871"/></svg></div>
-   <div><span><b>Protein</b><small id="g4p">0 tilbage</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#d9824f"/><circle class="v" id="g4rp" cx="22" cy="22" r="17" pathLength="100" style="stroke:#d9824f"/></svg></div>
+   <div><span><b>Kalorier</b><small id="g4k">0 / 0</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#f0643a"/><circle class="v" id="g4rk" cx="22" cy="22" r="17" pathLength="100" style="stroke:#f0643a"/></svg></div>
+   <div><span><b>Kulhydrater</b><small id="g4c">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4f8fe0"/><circle class="v" id="g4rc" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4f8fe0"/></svg></div>
+   <div><span><b>Fedt</b><small id="g4f">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4cb871"/><circle class="v" id="g4rf" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4cb871"/></svg></div>
+   <div><span><b>Protein</b><small id="g4p">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#d9824f"/><circle class="v" id="g4rp" cx="22" cy="22" r="17" pathLength="100" style="stroke:#d9824f"/></svg></div>
   </div></div>
   <div class="kcard macs2">
    <div><span>Kulhydrater</span><b class="num"><span id="rc">0</span> g <small>/ <span id="rcg">220</span></small></b><i><em id="bc" style="background:var(--mc)"></em></i></div>
@@ -1269,7 +1269,7 @@ function render(){
  const frac=(v,g)=>Math.min(1,g?v/g:0);
  $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("arc2").style.strokeDasharray=`${(frac(t.k,goal.k+burn)*100).toFixed(1)} 100`;$("arc2").style.stroke=left<0?"var(--sun)":"";$("left2").textContent=fmt(Math.abs(left));$("left2l").textContent=left>=0?"kcal tilbage":"kcal over";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
  $("arc").style.background=left<0?"var(--sun)":"var(--acc)";
- {const L=(id,rid,have,want,unit)=>{const d=Math.round(want-have);$(id).textContent=fmt(Math.abs(d))+(unit||"")+(d>=0?" tilbage":" over");const r=$(rid);r.style.strokeDasharray=`${(frac(have,want)*100).toFixed(1)} 100`;r.classList.toggle("ov",d<0)};L("g4k","g4rk",t.k,goal.k+burn);L("g4c","g4rc",t.c,goal.c," g");L("g4f","g4rf",t.f,goal.f," g");L("g4p","g4rp",t.p,goal.p," g")}
+ {const L=(id,rid,have,want,unit)=>{const d=Math.round(want-have);$(id).textContent=fmt(Math.round(have))+" / "+fmt(Math.round(want))+(unit||"");const r=$(rid);r.style.strokeDasharray=`${(frac(have,want)*100).toFixed(1)} 100`;r.classList.toggle("ov",d<0)};L("g4k","g4rk",t.k,goal.k+burn);L("g4c","g4rc",t.c,goal.c," g");L("g4f","g4rf",t.f,goal.f," g");L("g4p","g4rp",t.p,goal.p," g")}
  $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
  // sunde vaner, vægt og note for den viste dag
