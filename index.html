@@ -1269,7 +1269,7 @@ function render(){
  const frac=(v,g)=>Math.min(1,g?v/g:0);
  $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("arc2").style.strokeDasharray=`${(frac(t.k,goal.k+burn)*100).toFixed(1)} 100`;$("arc2").style.stroke=left<0?"var(--sun)":"";$("left2").textContent=fmt(Math.abs(left));$("left2l").textContent=left>=0?"kcal tilbage":"kcal over";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
  $("arc").style.background=left<0?"var(--sun)":"var(--acc)";
- {const L=(id,rid,have,want,unit)=>{const d=Math.round(want-have);$(id).textContent=fmt(Math.round(have))+" / "+fmt(Math.round(want))+(unit||"");const r=$(rid);r.style.strokeDasharray=`${(frac(have,want)*100).toFixed(1)} 100`;r.classList.toggle("ov",d<0)};L("g4k","g4rk",t.k,goal.k+burn);L("g4c","g4rc",t.c,goal.c," g");L("g4f","g4rf",t.f,goal.f," g");L("g4p","g4rp",t.p,goal.p," g")}
+ {const L=(id,rid,have,want,unit)=>{const d=Math.round(want-have);$(id).textContent=fmt(Math.round(have))+(unit||" kcal");const r=$(rid);r.style.strokeDasharray=`${(frac(have,want)*100).toFixed(1)} 100`;r.classList.toggle("ov",d<0)};L("g4k","g4rk",t.k,goal.k+burn);L("g4c","g4rc",t.c,goal.c," g");L("g4f","g4rf",t.f,goal.f," g");L("g4p","g4rp",t.p,goal.p," g")}
  $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
  // sunde vaner, vægt og note for den viste dag
