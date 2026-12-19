@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalorier">
-<script>try{const t=localStorage.getItem("kt-skin");if(t==="white"||t==="red")document.documentElement.dataset.skin=t}catch{}</script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
+<script>try{let t=localStorage.getItem("kt-skin");if(!localStorage.getItem("kt-look2")){t="warm";localStorage.setItem("kt-skin",t);localStorage.setItem("kt-look2","1")}if(t==="white"||t==="red"||t==="warm")document.documentElement.dataset.skin=t}catch{}</script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med kameraet, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
 <style>
@@ -604,6 +604,31 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .fr>button[data-f] b,#flist .fr>button[data-f] small{grid-column:2}
 #flist .fr .emo,.meal .it2 .emo{font-size:27px}
 .meal li.sw>button.it2 .n{-webkit-line-clamp:2}
+/* "Varm": appens eget look (standard) */
+.kring2,.memo{display:none}
+:root[data-skin=warm]{color-scheme:dark;--bg:#17140f;--card:#221e17;--ink:#f6efe3;--mute:#a89f8f;--line:#352f25;--fill:#2b261d;--acc:#e8875b;--hero:#17140f;--cam:#e8875b;--blue:#e8875b;--mc:#e9c46a;--mp:#8fc7a3;--mf:#c9a2e8;--fun:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+:root[data-skin=warm] .pkpage{--pkbg:#17140f;--pkline:#352f25;--pkbox:#4a4235;--pkfill:#2b261d;--pkacc:#e8875b;--pkmute:#a89f8f}
+:root[data-skin=warm] .pill{background:rgba(43,38,29,.86)}
+:root[data-skin=warm] .menu{background:rgba(34,30,23,.97)}
+:root[data-skin=warm] .fab{border-radius:22px;color:#1a120c;box-shadow:0 8px 24px rgba(232,135,91,.42)}
+:root[data-skin=warm] .dhead h2{font-weight:800;letter-spacing:-.02em}
+:root[data-skin=warm] .kcard,:root[data-skin=warm] .meal{border-radius:24px}
+:root[data-skin=warm] #kcal{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;background:linear-gradient(160deg,#30261a,#221e17);border-radius:28px;padding:18px}
+:root[data-skin=warm] #kcal .kt,:root[data-skin=warm] #kcal .kbar,:root[data-skin=warm] #kcal .kl{display:none}
+:root[data-skin=warm] .kring2{display:grid;grid-row:1/4;width:128px;height:128px;position:relative;place-items:center}
+.kring2 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.kring2 circle{fill:none;stroke-width:12}.kring2 .t{stroke:#3a3226}.kring2 .v{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .6s cubic-bezier(.2,.9,.3,1)}
+.kring2 div{position:relative;text-align:center}.kring2 b{display:block;font:800 28px/1 var(--fun);letter-spacing:-.02em}.kring2 small{font-size:12px;color:var(--mute)}
+:root[data-skin=warm] #kcal .krow{flex-direction:column;align-items:flex-start;margin:0}
+:root[data-skin=warm] #kcal .krow b{font:800 24px/1.1 var(--fun)}
+:root[data-skin=warm] #kcal .kburn{grid-column:2;margin-top:6px}
+:root[data-skin=warm] .macs2{background:none;padding:0;gap:10px}
+:root[data-skin=warm] .macs2>div{background:var(--card);border-radius:20px;padding:12px}
+:root[data-skin=warm] .macs2 b{font-family:var(--fun);font-weight:800}
+:root[data-skin=warm] .memo{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--fill);font-size:22px;flex:none;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+:root[data-skin=warm] .mh .mt h3{font-weight:700}
+:root[data-skin=warm] .meal .logb{background:#3a2a1e;color:#f2a77f}
+:root[data-skin=warm] .wk button{border-radius:14px}
 </style>
 </head>
 <body>
@@ -613,6 +638,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
   <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
   <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
   <div class="kcard" id="kcal">
+   <div class="kring2" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" id="arc2" cx="60" cy="60" r="50" pathLength="100"/></svg><div><b class="num" id="left2">0</b><small id="left2l">kcal tilbage</small></div></div>
    <span class="kt">Kalorier</span>
    <div class="krow"><span><b class="num" id="eaten">0</b> <small>kcal / <span class="num" id="goalv">2.000</span></small></span><span class="kl"><b class="num" id="left">2.000</b> <small id="leftlbl">tilbage</small></span></div>
    <i class="kbar"><em id="arc"></em></i>
@@ -760,6 +786,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  <h2 class="sec">Udseende</h2>
  <div class="card">
    <div class="skins" id="skins" role="radiogroup" aria-label="Tema">
+    <button type="button" role="radio" data-skin="warm"><i style="background:#17140f"><b style="background:#221e17"></b><b style="background:#221e17"></b><b style="background:#e8875b"></b></i>Varm (ny)</button>
     <button type="button" role="radio" data-skin="navy"><i style="background:#141925"><b style="background:#1f2534"></b><b style="background:#1f2534"></b><b style="background:#3d8bff"></b></i>Navy og blå</button>
     <button type="button" role="radio" data-skin="white"><i style="background:#fff"><b style="background:#f2f2f7"></b><b style="background:#f2f2f7"></b><b style="background:#111"></b></i>Hvid</button>
     <button type="button" role="radio" data-skin="red"><i style="background:#000"><b style="background:#1c1c1c"></b><b style="background:#1c1c1c"></b><b style="background:#e5262b"></b></i>Rød og sort</button>
@@ -1206,7 +1233,7 @@ function render(){
  if(animDay!==null&&animDay!==day&&!$("s-today").hidden){const dx=day>animDay?"22px":"-22px";for(const el of [$("kcal"),document.querySelector(".macs2"),$("meals"),...document.querySelectorAll("#s-today .lcard")]){el.style.setProperty("--dx",dx);replay(el,"dayswap")}}
  animDay=day;
  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),old=day<shift(today,-1);
- $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
+ $("dlabel").textContent=day===today?(document.documentElement.dataset.skin==="warm"?(h=>h<5?"God nat":h<10?"God morgen":h<12?"God formiddag":h<18?"God eftermiddag":"God aften")(new Date().getHours()):"I dag"):day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
  $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
  $("today").hidden=day===today;renderStrip(today);
  const list=dayEntries(day).filter(e=>!swHide.has(e.id)),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0),left=goal.k+burn-t.k;
@@ -1214,7 +1241,7 @@ function render(){
  $("leftlbl").textContent=left>=0?"tilbage":"over";
  $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
  const frac=(v,g)=>Math.min(1,g?v/g:0);
- $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
+ $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("arc2").style.strokeDasharray=`${(frac(t.k,goal.k+burn)*100).toFixed(1)} 100`;$("arc2").style.stroke=left<0?"var(--sun)":"";$("left2").textContent=fmt(Math.abs(left));$("left2l").textContent=left>=0?"kcal tilbage":"kcal over";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
  $("arc").style.background=left<0?"var(--sun)":"var(--acc)";
  $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
  $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
@@ -1230,7 +1257,7 @@ function render(){
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10);
-  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
+  return `<div class="meal"><div class="mh"><span class="memo" aria-hidden="true">${{Breakfast:"🥣",Lunch:"🥗",Dinner:"🍲",Snacks:"🍎"}[m]}</span><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
   if(li.dataset.id===swDrag){sw.li=li;li.classList.add("on");swMove(li,"none");swPos(li,swDragTx)}
@@ -2104,7 +2131,7 @@ function healthImport(){
 healthImport();
 
 // ---------- tema ----------
-const SKINBG={navy:null,white:"#ffffff",red:"#000000"};
+const SKINBG={warm:"#17140f",navy:null,white:"#ffffff",red:"#000000"};
 function setSkin(t){
  if(!(t in SKINBG))t="navy";
  if(t==="navy")delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=t;
@@ -2112,7 +2139,7 @@ function setSkin(t){
  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=SKINBG[t]||(i?"#141925":"#f2f4f8"));
  $("skins").querySelectorAll("[data-skin]").forEach(b=>b.setAttribute("aria-checked",b.dataset.skin===t));
 }
-$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const go=()=>setSkin(b.dataset.skin);if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()};
+$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const go=()=>{setSkin(b.dataset.skin);render()};if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()};
 setSkin(document.documentElement.dataset.skin||"navy");
 
 // ---------- sikkerhedskopi (fil) ----------
