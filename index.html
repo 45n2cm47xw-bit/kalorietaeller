@@ -596,6 +596,14 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .meal .sdel{position:absolute;top:0;bottom:0;left:100%;width:100%;z-index:0;display:block;visibility:hidden;min-height:0;padding:0;border-radius:0;background:#ff3b30;background:light-dark(#ff3b30,#ff453a);color:#fff;font-size:16px;font-weight:600}
 .meal .sdel span{position:absolute;top:0;left:0;bottom:0;width:84px;display:flex;align-items:center;justify-content:center;transform:translate3d(-42px,0,0)}
 .meal li.sw.on .sdel,.meal li.sw.open .sdel{visibility:visible}
+/* madbilleder (Apples 3D-emoji på iPhone) */
+.emo{font-size:27px;line-height:1;width:36px;text-align:center;grid-row:1/3;align-self:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.meal li.sw>button.it.it2{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
+.meal li.sw>button.it2 .n,.meal li.sw>button.it2 .s{grid-column:2}
+#flist .fr>button[data-f]{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;text-align:start}
+#flist .fr>button[data-f] b,#flist .fr>button[data-f] small{grid-column:2}
+#flist .fr .emo,.meal .it2 .emo{font-size:27px}
+.meal li.sw>button.it2 .n{-webkit-line-clamp:2}
 </style>
 </head>
 <body>
@@ -1189,6 +1197,9 @@ function splitName(n){
  return {t,amt:amt.join(" · "),chain};
 }
 // stryg-for-at-slette: åben række, rækker der er ved at forsvinde, og en række der skal glide ind igen (fortryd)
+// vælg et madbillede ud fra navnet; mere specifikke ord står først
+const EMO=[["kaffe|espresso|cappuccino|latte|americano","☕"],["\\bte\\b|\\bthe\\b|chai","🍵"],["cola|sodavand|læskedrik|fanta|sprite|pepsi","🥤"],["energidrik|red bull|monster","⚡"],["øl\\b|pilsner|lager|\\bale\\b","🍺"],["vin\\b|rødvin|hvidvin","🍷"],["kokosvand|coconut","🥥"],["juice|saft|smoothie","🧃"],["vand\\b|water","💧"],["mælk|milk|mandel.*drik|havredrik|kakao|chocomilk|cacao|ohne zucker","🥛"],["skyr|yoghurt|ymer|kefir|kvark|a38|tykmælk|creme fraiche","🥣"],["smør|butter|lurpak|kærgården","🧈"],["kylling|chicken|nugget|kalkun|mcchicken","🍗"],["(^|[^a-zæøå])æg(?![a-zæøå])|æggen|\\begg|omelet|røræg|spejlæg","🥚"],["bacon","🥓"],["burger|big tasty|cheeseburger|hamburger|bacon king|max burger","🍔"],["pommes|fries|frites|chips","🍟"],["pizza","🍕"],["hotdog|pølse|polse","🌭"],["sushi|maki|nigiri","🍣"],["laks|tun|torsk|fisk|rejer|makrel|sild|salmon|tuna|fish","🐟"],["bøf|oksekød|okse|steak|kød\\b|svinekød|frikadelle|flæsk|hakket|lam|kebab|leverpostej|pålæg|skinke|spegepølse|salami","🥩"],["pasta|spaghetti|lasagne|makaroni|nudler|noodle|drelli|fusilli|penne|tagliatelle","🍝"],["ris\\b|risotto|rice","🍚"],["kartof|potato|kartofl","🥔"],["burrito|wrap|tortilla|taco","🌯"],["sandwich|toast|panini","🥪"],["\\bost\\b|\\boste|cheese(?!burger)|feta|mozzarella|parmesan|brie|hytteost","🧀"],["rugbrød|brød|bolle|baguette|toastbrød|knækbrød|croissant|wienerbrød|bread","🍞"],["havregryn|müsli|musli|granola|cornflakes|cereal|grød|porridge","🥣"],["pandekage|pancake|vaffel|waffle","🥞"],["kage|cake|muffin|brownie|cookie|kiks|småkage|donut","🍰"],["chokolade|chocolate|snickers|mars|twix|kitkat|marabou","🍫"],["slik|vingummi|lakrids|bolsjer|haribo|candy","🍬"],["is\\b|ice cream|softice|mcflurry|sundae|magnum","🍦"],["popcorn","🍿"],["nødder|mandler|cashew|peanut|jordnød|hasselnød|valnød","🥜"],["banan|banana","🍌"],["æble|apple","🍎"],["pære|pear","🍐"],["appelsin|orange|mandarin|clementin","🍊"],["citron|lemon|lime","🍋"],["jordbær|strawberr","🍓"],["blåbær|hindbær|brombær|bær|berr","🫐"],["vindrue|druer|grape","🍇"],["vandmelon|melon","🍉"],["ananas|pineapple","🍍"],["kiwi","🥝"],["fersken|nektarin|peach","🍑"],["mango","🥭"],["avocado","🥑"],["tomat|tomato","🍅"],["agurk|cucumber","🥒"],["gulerod|gulerød|carrot","🥕"],["broccoli","🥦"],["majs|corn","🌽"],["peber|paprika|pepper","🫑"],["løg|onion","🧅"],["salat|salad|spinat|grønkål|kål","🥗"],["suppe|soup","🍲"],["proteinbar|bar\\b|barre","🍫"],["protein|shake|whey","🥤"],["sovs|sauce|dressing|ketchup|mayo|remoulade","🥫"]].map(([k,e])=>[new RegExp(k,"i"),e]);
+function foodEmo(n){const t=String(n).replace(/^(McDonald's|Five Guys|Max) /,"");for(const [r,e] of EMO)if(r.test(t))return e;return "🍽️"}
 let animDay=null,swOpen=null,rowIn=null;const swHide=new Set(),SWW=84,sw={li:null,pid:0,x0:0,y0:0,tx0:0,lock:"",lx:0,lt:0,vx:0};
 function render(){
  const today=key(new Date());
@@ -1219,7 +1230,7 @@ function render(){
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10);
-  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
+  return `<div class="meal"><div class="mh"><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div>${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}</div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
   if(li.dataset.id===swDrag){sw.li=li;li.classList.add("on");swMove(li,"none");swPos(li,swDragTx)}
@@ -1302,7 +1313,7 @@ function renderFoods(){
  if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",fav:"Favoritter",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
  const H=new Map(secs.filter(([i,t])=>t&&i<shown.length&&(i>0||shown.length)).map(([i,t])=>[i,t]));
  if(H.has(0)&&secs[1]&&secs[1][0]===0)H.set(0,secs[1][1]);
- $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}"><b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
+ $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}"><span class="emo" aria-hidden="true">${foodEmo(f.n)}</span><b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
  $("online").hidden=!((sample||!window.claude)&&q.length>=3);
