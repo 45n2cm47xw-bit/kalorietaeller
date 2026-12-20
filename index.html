@@ -1145,7 +1145,7 @@ const FOODS=[
 ].map(([n,k,p,c,f])=>({n,k,p,c,f,g:nameG(n)}));
 // portionsvægt beregnet som kcal pr. portion / kcal pr. 100 g fra næringsberegneren
 const MCDG={"Taco Chicken Strips, 4 stk.":66,"Taco Chicken Strips, 9 stk.":149,"McChicken":196,"McCrispy":238,"Tasty Cheese Chicken":145,"McWrap Crispy Chicken (uden tomat)":201};
-// McDonald's Danmark, pr. portion, aflæst fra McDonald's danske næringsberegner
+// McDonald's Danmark, pr. portion, fra https://www.mcdonalds.com/dk/da-dk/naeringsberegner.html
 const MCD=[
 ["Kanelsnegl",274,5.3,42,9],
 ["Pommes Frites, lille",229,2.9,29.4,10.8],
@@ -1157,8 +1157,61 @@ const MCD=[
 ["McChicken",463,21,46.7,20.6,"kylling burger"],
 ["McCrispy",588,20.2,61.8,28.1,"kylling burger"],
 ["Tasty Cheese Chicken",377,15.2,37.8,18.1,"kylling burger"],
-["McWrap Crispy Chicken (uden tomat)",478,20.8,49.5,21.2,"kylling wrap"]
-].map(([n,k,p,c,f,x])=>({n:"McDonald's "+n,k,p,c,f,g:MCDG[n],tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
+["McWrap Crispy Chicken (uden tomat)",478,20.8,49.5,21.2,"kylling wrap"],
+["Homestyle Double Hot Fiesta",860,49.1,42,54.1,"",340],
+["Big Arch",1100,57,51,73.3,"",405],
+["Homestyle Hot Fiesta",604,29.2,41.9,34.6,"",249],
+["Homestyle Hot Fiesta Chicken",550,24.2,55,24.9,"",244],
+["Homestyle Hot Fiesta Veggie",598,19.5,60,29.3,"",223],
+["McCrispy Deluxe",645,23.3,64,31.9,"",294],
+["McVeggie Spicy",579,19.8,53.9,29.8,"",241],
+["McVeggie",565,19.6,53.1,28.7,"",230],
+["Big Mac",549,27.3,42.3,29.2,"",236],
+["Big Tasty Bacon",725,37.1,36.8,46.8,"",300.5],
+["Double Big Tasty Bacon",981,57.1,36.8,66.4,"",405.5],
+["Quarter Pounder",549,31.5,36.8,29.9,"",214],
+["McFeast",546,29.3,37.6,30.1,"",254],
+["Supreme Chicken",406,15.5,40.1,20.2,"",152],
+["Tasty Cheese",360,16.2,28.4,19.7,"",135.6],
+["Hamburger",256,13.3,27.7,9.7,"",106],
+["Cheeseburger",305,16,28.9,13.5,"",120.7],
+["Double Cheeseburger",458,27.1,30.1,24.9,"dobbelt burger",167.5],
+["Chicken Salsa Cheese",402,16.2,45.9,16.7,"",169],
+["McBacon",476,27.7,35.1,24.3,"",168.9],
+["Filet-O-Fish",322,14.2,35.7,13.1,"fisk burger",131],
+["Glutenfri bolle",236,2.2,40.8,6.4,"",80],
+["McWrap Chili Chicken",495,21.1,50.8,22.3,"kylling wrap",229],
+["McWrap Crispy Chicken",481,20.9,50,21.2,"kylling wrap",218],
+["Creamy Chicken Bowl",461,19.9,17.5,33.6,"",240],
+["Chicken McNuggets, 4 stk.",185,11.6,14.1,9,"kylling nuggets",71.6],
+["Hot Wings, 3 stk.",180,15.2,3.3,11.6,"",63],
+["Mixed Team Box",800,48.8,51.7,43.4,"",299.2],
+["Chili Cheese Tops, 3 stk.",159,5,15.6,8.3,"",54],
+["Sundae",157,4.1,25.9,4.2,"",115],
+["Sundae m. chokolade",282,6,45.7,8.2,"",153],
+["Sundae m. karamel",290,4.9,53.8,6.1,"",155],
+["Sharing Fries",860,10.8,110.3,40.7,"",300],
+["Gulerødder",14,0.3,2.6,0.1,"",40],
+["Æblestykker",30,0.3,5.5,0.3,"",50],
+["Ketchup",19,0.2,4.2,0,"",13.68],
+["Pommes Frites sauce",19,0.1,1.2,1.6,"",10.3],
+["Mayo",104,0.2,1.6,10.7,"",28],
+["Cheddar dip",116,0.9,1.5,11.8,"",29],
+["Bearnaise dip",181,0.4,0.8,19.6,"",27],
+["Hvidløgsdip",178,0.4,0.9,19.2,"",27],
+["Senneps dip",59,0.6,6.4,3.3,"",28],
+["Chili Mayo",116,0.2,3.6,11.1,"",29],
+["Barbecue dip",45,0.2,10.3,0.3,"",29],
+["Sur/sød dip",49,0.1,11.2,0.3,"",30],
+["Karry dip",47,0.3,10,0.4,"",29],
+["Veggie Nuggets, 4 stk.",224,8.9,18,12.2,"",74],
+["Chili Cheese Tops, 18 stk.",953,30.1,93.3,49.6,"",324],
+["Chicken McNuggets, 6 stk.",278,17.3,21.2,13.5,"kylling nuggets",107.4],
+["Chicken McNuggets, 18 stk.",834,52,63.6,40.4,"kylling nuggets",342],
+["Chicken McNuggets, 9 stk.",417,26,31.8,20.2,"kylling nuggets",161.1],
+["Chili Cheese Tops, 6 stk.",318,10,31.1,16.5,"",108],
+["McFlurry Juleskum",345,5.9,67.1,5.6,"",203]
+].map(([n,k,p,c,f,x,g])=>({n:"McDonald's "+n,k,p,c,f,g:g??MCDG[n],tag:"McDonald's",kw:"mcdonalds mcd mac"+(x?" "+x:"")}));
 
 // Five Guys Danmark, pr. portion, fra Five Guys' danske ernæringsoplysninger (V150626)
 const FGW={"Pommes Frites, lille": 256, "Pommes Frites, normal": 414, "Pommes Frites, stor": 550, "Cajun-krydderi": 7, "Burgerbolle": 77, "Burgerbøf af oksekød": 67, "Hotdog-pølse": 76, "Hotdog-bolle": 70, "Bacon, 2 stykker": 14, "Ost, 1 skive": 19, "BBQ-sauce": 15, "Brun HP-sauce": 10, "Grillede løg": 27, "Grillede svampe": 32, "Grøn peberfrugt": 8, "Jalapeños": 7, "Løg": 25, "Mayonnaise": 15, "Pickles": 20, "Relish": 10, "Salat": 16, "Sennep": 6, "Stærk sauce": 8, "Tomater": 43, "Ketchup": 14, "Milkshake, base (uden mix-in)": 401, "Milkshake mix-in: Banan": 80, "Milkshake mix-in: Chokolade": 69, "Milkshake mix-in: Flødeskum": 26, "Milkshake mix-in: Jordbær": 80, "Milkshake mix-in: Kaffe": 30, "Milkshake mix-in: Lotus Biscoff": 30, "Milkshake mix-in: Oreo": 25, "Milkshake mix-in: Peanutbutter": 56, "Milkshake mix-in: Salt karamel": 67};
