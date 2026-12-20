@@ -6,7 +6,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalorier">
-<script>try{let t=localStorage.getItem("kt-skin");if(!localStorage.getItem("kt-look2")){t="warm";localStorage.setItem("kt-skin",t);localStorage.setItem("kt-look2","1")}if(t==="white"||t==="red"||t==="warm")document.documentElement.dataset.skin=t}catch{}</script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
+<script>
+try{
+ const config=JSON.parse(localStorage.getItem("kt-design")||"null");
+ const color=config?.color||(localStorage.getItem("kt-look2")?localStorage.getItem("kt-skin"):"warm");
+ if(["white","red","warm","plum","ice","sage"].includes(color))document.documentElement.dataset.skin=color;
+ if(["horizon","tiles","compact"].includes(config?.layout))document.documentElement.dataset.look=config.layout;
+}catch{document.documentElement.dataset.skin="warm"}
+</script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med kameraet, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
 <style>
@@ -400,12 +407,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 :root[data-skin=red] .menu{background:rgba(26,26,26,.95)}
 :root[data-skin=red] .fab{box-shadow:0 8px 24px rgba(229,38,43,.4)}
 .cam.hit .frame{border-color:var(--cam,#3d8bff)}.cam .frame::after{background:var(--cam,#3d8bff)}
-.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.skins button{display:grid;gap:8px;justify-items:center;padding:10px 6px 12px;min-height:0;border-radius:14px;background:var(--fill);font-size:14px;font-weight:600;color:var(--ink);box-shadow:inset 0 0 0 2px transparent}
-.skins button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc)}
-.skins i{width:86px;max-width:100%;aspect-ratio:3/4;border-radius:10px;display:grid;align-content:end;gap:5px;padding:8px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
-.skins i b{display:block;height:10px;border-radius:4px}
-.skins i b:last-child{width:16px;height:16px;border-radius:50%;justify-self:end}
 /* rette næringsværdier i loggen */
 #ednut summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
 #ednut summary::-webkit-details-marker{display:none}
@@ -441,8 +442,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #calcd>summary::after,#ednut>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .32s cubic-bezier(.34,1.3,.64,1)}
 #calcd.isopen>summary::after,#ednut.isopen>summary::after{transform:translateY(2px) rotate(-135deg)}
 /* knapper giver efter, når man trykker */
-.pri,.acts2 button,.meal-add,.skins button,.exchips button,.menu button,.lrow,.it2,.pill button,#wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
-.pri:active,.acts2 button:active,.meal-add:active,.skins button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
+.pri,.acts2 button,.meal-add,#looks button,.exchips button,.menu button,.lrow,.it2,.pill button,#wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
+.pri:active,.acts2 button:active,.meal-add:active,#looks button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
 .menu button:active,.lrow:active,.it2:active{transform:scale(.98)}
 .pill button:active,#wk button:active,.tabs2 button:active{transform:scale(.93)}
 /* stryg en vare til venstre for at slette, som i iOS: rækken går helt ud til kortets kant, og den røde knap ligger bagved */
@@ -472,7 +473,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  --acc:#cb480f;--blue:#be4109;--cam:#f16226;--hero:#ffe6c7;--action:#f36121;--tint:#fff0e6
 }
 :root[data-skin=warm] .pkpage{--pkacc:var(--acc);--pkbg:var(--bg);--pkline:var(--line);--pkbox:#d7d2ca;--pkfill:var(--card);--pkmute:var(--mute)}
-.skins{grid-template-columns:repeat(2,minmax(0,1fr))}
 :root{--surface-edge:light-dark(#4126040d,#ffffff12);--lift:0 3px 14px #39250d07;--tint:color-mix(in srgb,var(--acc) 11%,var(--card));--action:var(--acc)}
 :root[data-skin=red]{--accent-text:#ff756d}
 :root:not([data-skin]){--accent-text:light-dark(#135bc0,#86b9ff)}
@@ -482,7 +482,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .daily{order:3}
 .weekly{order:4}
 #s-today{gap:14px;--label:var(--accent-text,var(--acc))}
-#s-today svg:not(.fruit,.meal-art){fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#s-today svg:not(.fruit,.meal-art,.horizon-art){fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #s-today h1,#s-today h2{line-height:1.15;letter-spacing:-.04em;font-weight:750}
 .journal-head{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
 .journal-head>div{flex:1}
@@ -574,8 +574,165 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  .weekly .week{height:110px}
 }
 @media(prefers-reduced-motion:reduce){.nutrients em,.dayswap{animation:none;transition:none}}
+/* Farver og layout kan vælges uafhængigt. */
+:root[data-skin=plum]{
+ color-scheme:dark;--bg:#11111e;--card:#1d1d30;--fill:#29293f;--line:#34344d;--ink:#f7f6ff;--mute:#b5b4ce;
+ --acc:#8163d4;--accent-text:#c9b9ff;--action:#8767da;--hero:#463b6b;--blue:#b9a2ff;--cam:#cbbaff;--tint:#342c52
+}
+:root[data-skin=sage]{
+ color-scheme:light;--bg:#f1f5ed;--card:#fffefa;--fill:#e6eee4;--line:#dce7dc;--ink:#203d32;--mute:#586f64;
+ --acc:#286448;--hero:#cce4ce;--blue:#2b7550;--cam:#6ce4b5;--tint:#deefe0
+}
+:root[data-skin=ice]{
+ color-scheme:light;--bg:#f0f4fb;--card:#fff;--fill:#e8eef9;--line:#e1e7f2;--ink:#17243a;--mute:#576784;
+ --acc:#245cce;--hero:#d1e0fc;--blue:#245cce;--cam:#69a1ff;--tint:#e5eeff
+}
+:root:is([data-skin=plum],[data-skin=sage],[data-skin=ice]) .pkpage{
+ --pkacc:var(--accent-text,var(--acc));--pkbg:var(--bg);--pkline:var(--line);--pkbox:var(--mute);--pkfill:var(--card);--pkmute:var(--mute)
+}
+:root:is([data-skin=plum],[data-skin=sage],[data-skin=ice]) #kcal .goal-detail{display:none}
+#chooseDesign{padding:0 12px;min-height:44px;font-size:14px;color:var(--label);background:var(--tint);border-radius:16px;gap:6px;flex:none}
+#chooseDesign svg,#designSettings svg{width:20px;height:20px;flex:none}
+#designSettings{justify-content:space-between;font-size:16px;background:var(--card);min-height:62px;padding:12px 16px}
+#designSettings small{font-size:14px;font-weight:450;margin-left:auto;color:var(--mute);text-align:right}
+#designSettings svg{stroke:currentColor;fill:none;stroke-width:2}
+@media(max-width:390px){
+ #today:not([hidden])+#chooseDesign span{display:none}
+ #today:not([hidden])+#chooseDesign{padding:0;width:44px}
+}
+@media(max-width:350px){
+ #chooseDesign span{display:none}
+ #chooseDesign{padding:0;width:44px}
+ .journal-head{gap:5px}
+ #today{padding-inline:10px}
+}
+/* Horisont */
+.horizon-art,html[data-look] .fruit{display:none}
+[data-look=horizon] .summary{position:relative;display:block;isolation:isolate;color:#fff;padding:19px 17px 17px 20px;min-height:138px;background:#282346}
+[data-look=horizon] .summary>div{max-width:60%}
+[data-look=horizon] .summary:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#18162fd9,#18162fb0 40%,transparent 72%)}
+[data-look=horizon] .horizon-art{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+[data-look=horizon] #wk button{border-radius:50px}
+[data-look=horizon] #wk button[aria-pressed=true]{background:var(--tint);color:var(--label);box-shadow:inset 0 0 0 1px var(--label)}
+[data-look=horizon] .nutrients{gap:8px;padding:10px;grid-template-columns:1.16fr 1fr 1fr}
+[data-look=horizon] .nutrients>div{border-radius:16px;background:var(--fill);padding:10px}
+[data-look=horizon] #meals{display:grid;gap:9px}
+:is([data-look=horizon],[data-look=tiles]) #meals{background:none;border:none;border-radius:0;box-shadow:none}
+:is([data-look=horizon],[data-look=tiles]) #meals .meal{border-radius:19px;border:1px solid var(--surface-edge);background:var(--card)}
+[data-look=horizon] #meals .meal-art{background:none!important;padding:3px}
+[data-look=horizon] .meal-add .plus-icon{border-radius:12px}
+[data-look=horizon] .tabbar{border-radius:26px 26px 0 0}
+[data-look=horizon] .fab{border-radius:50%}
+/* Fliser */
+[data-look=tiles] #s-today :is(h1,.section-top h2){font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.035em}
+[data-look=tiles] #s-today h1{font-size:36px}
+[data-look=tiles] #wk button{border-radius:12px;min-height:51px}
+[data-look=tiles] #kcal{background:var(--ink);color:var(--card);border:0}
+[data-look=tiles] .summary{display:block;background:none;padding:17px 18px 10px}
+[data-look=tiles] .summary>div{display:grid;grid-template-columns:1fr auto;align-items:center}
+[data-look=tiles] #kcal h2{grid-column:1/3;font-weight:500;opacity:.85}
+[data-look=tiles] #gedit{margin:0;padding:0 10px;background:color-mix(in srgb,currentColor 10%,transparent);border-radius:16px;font-weight:550}
+[data-look=tiles] .energy strong{font-size:34px}
+[data-look=tiles] #kburn,[data-look=tiles] #balance{grid-column:1/3}
+[data-look=tiles] .nutrients{border-top:1px solid #9995;color:inherit;padding-block:12px;gap:4%}
+[data-look=tiles] .nutrients b,[data-look=tiles] #kcal .nutrients small{color:inherit;margin:2px 0}
+[data-look=tiles] .nutrients i{display:none}
+[data-look=tiles] .nutrients>div+div{padding-left:8px;border-left:1px solid #9995}
+[data-look=tiles] #meals{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+[data-look=tiles] #meals .meal:not(.tile-pair){grid-column:1/-1}
+[data-look=tiles] #meals .meal.tile-pair .meal-add{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;text-align:left;justify-items:start}
+[data-look=tiles] .meal.tile-pair .meal-add>span{grid-row:2;grid-column:1/-1;font-size:clamp(14px,4vw,16px)}
+[data-look=tiles] .meal-add .plus-icon{align-self:start;width:30px;height:30px}
+[data-look=tiles] .meal-art{border-radius:50%}
+[data-look=tiles] .meal:nth-child(1){--pastel:#ffcf77}
+[data-look=tiles] .meal:nth-child(2){--pastel:#91d7a8}
+[data-look=tiles] .meal:nth-child(3){--pastel:#bfacf3}
+[data-look=tiles] .meal:nth-child(4){--pastel:#f99d85}
+[data-look=tiles] #meals .meal{background:color-mix(in srgb,var(--pastel) 17%,var(--card))}
+[data-look=tiles] .meal.tile-pair .meal-art{background:color-mix(in srgb,var(--pastel) 34%,var(--card))!important}
+[data-look=tiles] .meal-add .plus-icon{background:var(--card)}
+/* Kompakt */
+[data-look=compact] #s-today{gap:9px}
+[data-look=compact] #s-today h1{font-size:28px}
+[data-look=compact] .journal-head{padding-top:2px}
+[data-look=compact] #wk{background:var(--card);border-radius:14px;gap:0}
+[data-look=compact] #wk button{flex-basis:calc(100% / 7);min-height:48px;gap:1px;border-radius:13px}
+[data-look=compact] #wk button[aria-pressed=true]{background:var(--acc);color:white}
+[data-look=compact] #wk .has[aria-pressed=true]:after{background:white}
+[data-look=compact] #kcal{display:grid;grid-template-columns:40% 1fr;padding:14px 0;align-items:center}
+[data-look=compact] :is(#kcal,#meals,.daily .lcard,.weekly .card){border-radius:14px}
+[data-look=compact] .summary{display:block;padding:0 6px 0 14px;background:none}
+[data-look=compact] .energy{font-size:13px}
+[data-look=compact] .energy strong{font-size:26px}
+[data-look=compact] #gedit{font-size:12px;gap:3px;padding-right:0;justify-content:start}
+[data-look=compact] #gedit svg{margin:0;width:13px}
+[data-look=compact] .nutrients{display:grid;grid-template-columns:1fr;padding:0 12px;gap:7px;border-left:1px solid var(--line);font-size:12px}
+[data-look=compact] .nutrients>div{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center}
+[data-look=compact] .nutrients b{font-size:13px;margin:0;text-align:right}
+[data-look=compact] .nutrients i{grid-column:1/3;height:3px}
+[data-look=compact] .nutrients em{height:3px}
+[data-look=compact] .section-top{margin:0 2px}
+[data-look=compact] .section-top h2{font-size:18px}
+[data-look=compact] #meals .meal-add{min-height:50px;padding:8px 12px;gap:10px;font-size:15px}
+[data-look=compact] #meals .meal-add>span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+[data-look=compact] .meal-add .plus-icon{width:30px;height:30px;border-radius:9px;padding:5px}
+[data-look=compact] .meal-art{width:30px;height:30px;padding:3px;border-radius:9px}
+[data-look=compact] .daily :is(.lrow,.dnote){padding:8px 12px;min-height:48px;gap:5px}
+[data-look=compact] .daily .lrow b{font-size:15px}
+[data-look=compact] .daily .rowicon{width:19px;height:19px}
+@media(max-width:365px){
+ [data-look=horizon] .nutrients>div{padding:7px;font-size:11.5px}
+ [data-look=horizon] .summary{padding-left:14px}
+ [data-look=horizon] .summary:after{background:linear-gradient(90deg,#18162ffa 6%,#18162fdb 44%,transparent 78%)}
+ [data-look=tiles] #meals .meal.tile-pair .meal-add{padding:10px}
+ [data-look=compact] .nutrients{padding-inline:7px}
+ [data-look=compact] .summary{padding-left:9px}
+ [data-look=compact] #gedit svg{display:none}
+ [data-look=compact] #kcal .nutrients small{display:block;font-size:10px}
+}
+/* Direkte forhåndsvisning */
+#designer{
+ position:fixed;inset:auto 0 0;z-index:32;margin:auto;width:min(100%,560px);
+ padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);
+ border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -8px 36px #16102621;
+ max-height:72dvh;overflow:auto;overscroll-behavior:contain
+}
+body.designing .app{padding-bottom:calc(275px + env(safe-area-inset-bottom))}
+body.designing :is(.tabbar,.toast){display:none}
+.design-head,.design-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.design-head{margin:0 2px 9px}
+.design-head h2{font-size:18px;letter-spacing:-.03em}
+#colorName{font-size:13px;font-weight:550;color:var(--mute)}
+#looks,#skins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#looks button{padding:4px 4px 5px;font-size:12px;border-radius:13px;gap:4px;background:none;display:flex;flex-direction:column;border:2px solid transparent;line-height:1.2}
+#looks svg{display:block;width:100%;max-width:84px;border-radius:8px}
+#looks button[aria-pressed=true]{border-color:var(--accent-text,var(--acc));color:var(--accent-text,var(--acc));background:var(--tint)}
+#skins{grid-template-columns:repeat(7,1fr);margin:7px 0;gap:0}
+#skins button{background:none;min-height:44px;padding:0}
+#skins span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--swatch);border:1px solid #83838d55;color:var(--tick,#fff)}
+#skins svg{visibility:hidden;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#skins button[aria-pressed=true] span{outline:2px solid var(--ink);outline-offset:3px}
+#skins button[aria-pressed=true] svg{visibility:visible}
+.design-actions button{flex:1;font-size:15px;border-radius:14px}
+#saveLook{background:var(--ink);color:var(--card);flex:1.35}
+@media(max-width:365px){
+ #designer{padding-inline:9px}
+ #looks{gap:3px}
+ #looks button{font-size:11px}
+}
+@media(max-height:640px){
+ #looks svg{display:none}
+ #designer{padding-top:8px}
+ .design-head{margin-bottom:4px}
+ #skins{margin-block:3px}
+}
+@media(max-height:440px) and (min-width:620px){
+ #designer{display:grid;grid-template-columns:1fr 210px;gap:4px 12px;width:min(100%,740px)}
+ .design-head{grid-column:2;grid-row:1;margin:0}
+ #looks{grid-column:1;grid-row:1}
+}
 </style>
-<meta name="kt-build" content="1797791862">
+<meta name="kt-build" content="1797792358">
 </head>
 <body>
 <div class="app">
@@ -583,6 +740,9 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  <header class="journal-head">
   <div><h1>Madlog</h1><time id="dsub"></time></div>
   <button id="today" type="button" hidden>I dag</button>
+  <button id="chooseDesign" type="button" aria-label="Vælg design" aria-haspopup="dialog" aria-controls="designer" title="Vælg design">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/></svg><span>Design</span>
+  </button>
   <button id="scanNow" type="button" aria-label="Scan stregkode" title="Scan stregkode">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>
   </button>
@@ -600,6 +760,25 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     <small class="goal-detail" id="balance"></small>
     <small id="kburn" hidden>Inkl. <span id="burnv"></span> kcal fra motion</small>
    </div>
+   <svg class="horizon-art" viewBox="0 0 420 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="evening" x2="0" y2="1"><stop stop-color="#292553"/><stop offset=".54" stop-color="#7466b0"/><stop offset=".86" stop-color="#f8aca1"/></linearGradient>
+     <linearGradient id="haze"><stop stop-color="#17152d"/><stop offset=".38" stop-color="#1b1937" stop-opacity=".85"/><stop offset=".75" stop-color="#211b45" stop-opacity="0"/></linearGradient>
+     <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#b079a7"/><stop offset="1" stop-color="#423e75"/></linearGradient>
+     <path id="pine" d="M0 0-3 9-1 8-5 15-2 14-7 21-1 20-1 24 1 24 1 20 7 21 2 14 5 15 1 8 3 9Z"/>
+    </defs>
+    <path fill="url(#evening)" d="M0 0h420v150H0z"/>
+    <g fill="#ffeccd"><circle cx="318" cy="63" r="42" opacity=".09"/><circle cx="318" cy="63" r="32" opacity=".17"/><circle cx="318" cy="63" r="24"/></g>
+    <path d="M120 123 217 70 240 77 264 64 306 86 338 73 373 54 420 90V150H120Z" fill="#7663a5"/>
+    <path d="m148 86 62-24 47 27 24-7 34 14 36-9 40-19 29 9v73H148Z" fill="#50478a"/>
+    <path fill="url(#lake)" d="M170 100h250v50H170z"/>
+    <path d="M300 102h35m-44 4h26m-8 4h21m-33 5h28m-11 5h15m-33 6h26m-16 6h10" stroke="#ffd1a1" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <path d="M0 57Q180 56 229 94L294 107Q251 113 216 110L0 140ZM420 55 385 83 337 103H420Z" fill="#383367"/>
+    <path d="M0 127Q173 74 251 118L309 150H0ZM420 88 384 113 333 131 282 150H420Z" fill="#211e47"/>
+    <g fill="#211e47"><use href="#pine" transform="translate(405 58) scale(2.2)"/><use href="#pine" transform="translate(385 83) scale(1.4)"/><use href="#pine" transform="translate(375 98)"/><use href="#pine" transform="translate(236 87) scale(1.5)"/><use href="#pine" transform="translate(251 104)"/><use href="#pine" transform="translate(218 68) scale(2.1)"/></g>
+    <g fill="#fff6eb"><circle cx="239" cy="34" r="1.2"/><circle cx="288" cy="18" r="1"/><circle cx="392" cy="31" r="1.3"/><circle cx="359" cy="45" r="1"/><circle cx="279" cy="49" r="1"/><circle cx="352" cy="10" r=".8"/><path d="m260 13 1 5 4 1-4 1-1 5-1-5-4-1 4-1Zm112 7 1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/></g>
+    <path fill="url(#haze)" d="M0 0h420v150H0z"/>
+   </svg>
    <svg class="fruit" viewBox="0 0 178 126" aria-hidden="true">
     <defs>
      <radialGradient id="peel" cx=".28" cy=".2" r=".82"><stop stop-color="#ffce53"/><stop offset=".6" stop-color="#ff8b16"/><stop offset="1" stop-color="#ef5314"/></radialGradient>
@@ -782,14 +961,7 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
    </details>
 </div>
  <h2 class="sec">Udseende</h2>
- <div class="card">
-   <div class="skins" id="skins" role="radiogroup" aria-label="Tema">
-    <button type="button" role="radio" data-skin="warm"><i style="background:#faf8f4"><b style="background:#fff"></b><b style="background:#fff"></b><b style="background:#ec5f2b"></b></i>Orange</button>
-    <button type="button" role="radio" data-skin="navy"><i style="background:#141925"><b style="background:#1f2534"></b><b style="background:#1f2534"></b><b style="background:#3d8bff"></b></i>Navy og blå</button>
-    <button type="button" role="radio" data-skin="white"><i style="background:#fff"><b style="background:#f2f2f7"></b><b style="background:#f2f2f7"></b><b style="background:#111"></b></i>Hvid</button>
-    <button type="button" role="radio" data-skin="red"><i style="background:#000"><b style="background:#1c1c1c"></b><b style="background:#1c1c1c"></b><b style="background:#e5262b"></b></i>Rød og sort</button>
-   </div>
- </div>
+ <button type="button" id="designSettings" aria-controls="designer" aria-haspopup="dialog">Vælg design<small id="designName"></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
  <h2 class="sec">Sikkerhedskopi</h2>
  <div class="card f">
    <p class="status" id="sync" style="margin:0;font-weight:600;color:var(--ink)">Henter din log…</p>
@@ -879,6 +1051,52 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  </details>
  <button class="pri" id="edsave" type="button">Gem ændring</button>
  <button id="eddel" type="button">Slet fra dagbogen</button>
+</div>
+<div id="designer" role="dialog" aria-modal="true" aria-labelledby="designTitle" hidden>
+ <div class="design-head">
+  <h2 id="designTitle">Vælg design</h2>
+  <span id="colorName" aria-live="polite"></span>
+ </div>
+ <div id="looks" role="group" aria-label="Layout">
+  <button type="button" data-look="classic">
+   <svg viewBox="0 0 80 46" aria-hidden="true">
+    <rect width="80" height="46" rx="8" fill="#faf6ee"/><rect x="6" y="5" width="68" height="19" rx="4" fill="#ffe1b9"/>
+    <circle cx="60" cy="15" r="7" fill="#fc8a1b"/><circle cx="53" cy="17" r="5" fill="#ffcc5e" stroke="white"/><path d="M58 10q5-6 10-4-4 5-10 4" fill="#34794d"/>
+    <path d="M12 12h16m-16 5h10M17 31h30m-30 7h23" stroke="#75543c" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M10 31h.1M10 38h.1M69 31h.1M69 38h.1" stroke="#ec712b" stroke-width="4" stroke-linecap="round"/>
+   </svg>Klassisk
+  </button>
+  <button type="button" data-look="horizon">
+   <svg viewBox="0 0 80 46" aria-hidden="true">
+    <rect width="80" height="46" rx="8" fill="#151425"/><rect x="5" y="5" width="70" height="22" rx="4" fill="#55468c"/>
+    <circle cx="56" cy="14" r="6" fill="#ffdab6"/><path d="M30 27 43 18 51 21 66 13 75 20V27Z" fill="#9285d4"/><path d="M18 27Q33 15 49 23L70 17 75 19V27Z" fill="#30285e"/>
+    <path d="M11 12h18m-18 5h11" stroke="#e1dcff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M10 36h11m13 0h12m13 0h11" stroke="#9489cc" stroke-width="8" stroke-linecap="round"/>
+   </svg>Horisont
+  </button>
+  <button type="button" data-look="tiles">
+   <svg viewBox="0 0 80 46" aria-hidden="true">
+    <rect width="80" height="46" rx="8" fill="#e1eadf"/>
+    <rect x="6" y="5" width="68" height="10" rx="4" fill="#306450"/>
+    <path d="M12 10h13m10 0h5m8 0h5m8 0h5" stroke="#fffffa" stroke-width="2" stroke-linecap="round"/>
+    <path d="M11 23h21m16 0h21M11 36h21m16 0h21" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M12 23h.1m36 0h.1M12 36h.1m36 0h.1" stroke="#80a78c" stroke-width="5" stroke-linecap="round"/>
+   </svg>Fliser
+  </button>
+  <button type="button" data-look="compact">
+   <svg viewBox="0 0 80 46" aria-hidden="true">
+    <rect width="80" height="46" rx="8" fill="#ecf1fc"/><rect x="5" y="5" width="70" height="36" rx="4" fill="#fff"/>
+    <path d="M10 11h13m10 0h6m7 0h6m7 0h6" stroke="#3463d3" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 19h60m-60 6h60m-60 6h60m-60 6h60" stroke="#ccd4e5" stroke-width="2"/>
+    <path d="M10 19h15m-15 6h21m-21 6h18m-18 6h16" stroke="#586884" stroke-width="2"/>
+   </svg>Kompakt
+  </button>
+ </div>
+ <div id="skins" role="group" aria-label="Farve"></div>
+ <div class="design-actions">
+  <button id="cancelLook" type="button">Annuller</button>
+  <button id="saveLook" type="button">Gem design</button>
+ </div>
 </div>
 <nav class="tabbar" aria-label="Faner"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>I dag</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Vægt</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Indstillinger</span></button></div><button class="fab" id="fab" aria-label="Tilføj" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
 <div class="cam" id="cam" hidden><div class="camv"><video id="vid" playsinline muted></video><div class="frame"><i></i></div><div class="camtop"><span id="camst">Hold stregkoden inden for rammen</span><b id="camcode"></b></div></div><div class="bar2"><div class="cbtn"><button id="torch" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 6H9z"/><path d="M9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9"/><path d="M12 13v2"/></svg><span>Lygte</span></button><button id="zoom" hidden aria-pressed="false" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20M8 10.5h5M10.5 8v5"/></svg><span>1×</span></button><button id="camx">Luk</button></div><span class="camtip">Tip: Hold telefonen 10–20 cm fra stregkoden. Gå længere væk, hvis den er sløret.</span></div></div>
@@ -1257,10 +1475,13 @@ function render(){
  if(!$("exs").hidden&&!$("exs").classList.contains("out"))renderEx();
  {const sn=steps.get(day);$("strow").hidden=!(sn>0);if(sn>0){$("stv").textContent=fmt(sn);$("stsub").textContent="Fra Apple Health"}}
  const swKeep=swOpen?.isConnected?swOpen.dataset.id:null,swDrag=sw.li&&sw.lock?sw.li.dataset.id:null,swDragTx=sw.li?._tx||0;
- $("meals").innerHTML=MEALS.map(([m,label])=>{
+ // I flisevisning deler to tomme måltider en række. Madposter får altid fuld bredde.
+ const occupied=new Set(list.map(e=>e.meal));
+ $("meals").innerHTML=MEALS.map(([m,label],index)=>{
+  const tilePair=!occupied.has(m)&&!occupied.has(MEALS[index%2?index-1:index+1]?.[0]);
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
   const [bg,icon]=ICONS[MEALICO[m]];
-  return `<div class="meal">
+  return `<div class="meal${tilePair?" tile-pair":""}">
    <button class="meal-add" type="button" data-add="${m}" aria-label="Tilføj til ${label}${es.length?", "+fmt(mk)+" kcal":""}">
     <svg viewBox="0 0 48 48" class="meal-art" style="background:${bg}" aria-hidden="true">${icon}</svg>
     <span>${label}${es.length?`<small>${fmt(mk)} kcal</small>`:""}</span>
@@ -2153,17 +2374,90 @@ function healthImport(){
 }
 healthImport();
 
-// ---------- tema ----------
-const SKINBG={warm:"#faf8f4",navy:null,white:"#ffffff",red:"#000000"};
-function setSkin(t){
- if(!(t in SKINBG))t="navy";
- if(t==="navy")delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=t;
- try{localStorage.setItem("kt-skin",t)}catch{}
- document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=SKINBG[t]||(i?"#141925":"#f2f4f8"));
- $("skins").querySelectorAll("[data-skin]").forEach(b=>b.setAttribute("aria-checked",b.dataset.skin===t));
+// ---------- Design: brug først det valgte udseende permanent ved Gem ----------
+const colors={
+ warm:["Orange","#faf8f4","#ed651e"],plum:["Lavendel","#11111e","#8a6cd9"],
+ sage:["Salvie","#f1f5ed","#327458"],ice:["Isblå","#f0f4fb","#3570e1"],
+ navy:["Navy og blå",null,"linear-gradient(135deg,#141925 50%,#458afa 50%)"],
+ white:["Hvid","#fff","#fff","#111"],red:["Rød og sort","#000","linear-gradient(135deg,#171717 50%,#e5262b 50%)"]
+};
+const looks={classic:"warm",horizon:"plum",tiles:"sage",compact:"ice"};
+const rootEl=document.documentElement;
+const layoutButtons=[...$("looks").querySelectorAll("[data-look]")];
+const designer=$("designer");
+$("skins").innerHTML=Object.entries(colors).map(([id,[label,,swatch,tick]])=>
+ `<button type="button" data-color="${id}" title="${label}" aria-label="${label}">
+    <span style="--swatch:${swatch};--tick:${tick||"#fff"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+   </button>`).join("");
+let chosenLook=rootEl.dataset.look||"classic",chosenColor=rootEl.dataset.skin||"navy";
+let previewLook,previewColor,designSource,previousScroll;
+function paintDesign(layout,color){
+ previewLook=layout;
+ previewColor=color;
+ if(layout==="classic")delete rootEl.dataset.look;else rootEl.dataset.look=layout;
+ if(color==="navy")delete rootEl.dataset.skin;else rootEl.dataset.skin=color;
+ const [name,background]=colors[color];
+ document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=background||(i?"#141925":"#f2f4f8"));
+ for(const b of layoutButtons)b.setAttribute("aria-pressed",b.dataset.look===layout);
+ for(const b of $("skins").children)b.setAttribute("aria-pressed",b.dataset.color===color);
+ $("colorName").textContent=name;
+ $("designName").textContent=layoutButtons.find(b=>b.dataset.look===layout).textContent.trim()+" · "+name;
+ showSelectedDay();
 }
-$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const go=()=>{setSkin(b.dataset.skin);render()};if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()};
-setSkin(document.documentElement.dataset.skin||"navy");
+function openDesigner(e){
+ designSource=e.currentTarget;
+ previousScroll=window.scrollY;
+ if(designSource===$("designSettings"))go("today");
+ menu(false);
+ document.body.classList.add("designing");
+ designer.hidden=false;
+ document.querySelector(".app").inert=true;
+ window.scrollTo(0,0);
+ designer.scrollTop=0;
+ $("looks").querySelector('[aria-pressed=true]').focus({preventScroll:true});
+}
+function finishDesign(save){
+ if(save){
+  try{
+   localStorage.setItem("kt-design",JSON.stringify({layout:previewLook,color:previewColor}));
+  }catch{
+   flash("Kunne ikke gemme designet på denne enhed.");
+   save=false;
+  }
+  if(save){chosenLook=previewLook;chosenColor=previewColor}
+ }
+ if(!save)paintDesign(chosenLook,chosenColor);
+ designer.hidden=true;
+ document.body.classList.remove("designing");
+ document.querySelector(".app").inert=false;
+ if(!save&&designSource===$("designSettings"))go("goal");
+ if(!save)window.scrollTo(0,previousScroll);
+ if(save)window.scrollTo(0,0);
+ (save?$("chooseDesign"):designSource).focus({preventScroll:true});
+}
+$("chooseDesign").onclick=$("designSettings").onclick=openDesigner;
+$("looks").onclick=e=>{
+ const b=e.target.closest("[data-look]");
+ if(!b||!$("looks").contains(b)||b.dataset.look===previewLook)return;
+ const layout=b.dataset.look;
+ paintDesign(layout,layout===chosenLook?chosenColor:looks[layout]);
+ window.scrollTo(0,0);
+};
+$("skins").onclick=e=>{
+ const b=e.target.closest("[data-color]");
+ if(b)paintDesign(previewLook,b.dataset.color);
+};
+$("cancelLook").onclick=()=>finishDesign(false);
+$("saveLook").onclick=()=>finishDesign(true);
+designer.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){e.preventDefault();finishDesign(false)}
+ if(e.key==="Tab"){
+  const first=layoutButtons[0],last=$("saveLook");
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+paintDesign(chosenLook,chosenColor);
 
 // ---------- sikkerhedskopi (fil) ----------
 $("bkout").onclick=async()=>{
