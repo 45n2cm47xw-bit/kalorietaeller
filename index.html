@@ -1601,7 +1601,9 @@ function recent(){
  [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(g?{g,ge:b?.ge}:{})})}});
  return [...seen.values()];
 }
-let showN=15,shown=[],FRIDA=[],fridaState="loading";
+// Keep the FRIDA raw-onion entry searchable while the full catalog loads.
+const rawOnion={n:"Løg, rå",k:43,p:1.2,c:8.4,f:0.1,per100:true,tag:"DTU, pr. 100 g"};
+let showN=15,shown=[],FRIDA=[rawOnion],fridaState="loading";
 fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>({n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"}));fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
 // danske mærkevarer fra Open Food Facts (off-dk.json): [ean, navn, mærke, kcal, protein, kulhydrat, fedt, portion g, mængde], sorteret efter popularitet
 let BRANDS=[],BYEAN=new Map(),brandState="loading";
@@ -1620,7 +1622,7 @@ const amtBase=n=>{let b=String(n).replace(/\s*\((ca\. )?[\d.,½¼¾]+\s*(g|ml|cl
  return b.trim()||String(n)};
 function renderFoods(){
  const COMP={"kyllingebryst":"kylling bryst","kyllingefilet":"kylling bryst","kyllingebrystfilet":"kylling bryst","kyllingelår":"kylling lår","kyllingevinge":"kylling vinge","kyllingevinger":"kylling vinge","kalkunbryst":"kalkun bryst","kalkunfilet":"kalkun bryst","hakket oksekød":"oksekød hakket","hakket svinekød":"svinekød hakket","hakket kylling":"kyllingekød hakket"};
- const q0=norm($("q").value.trim()),q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
+ const input=norm($("q").value.trim()),q0=/^(?:raw\s+)?onions?$/.test(input)?"løg rå":input,q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
  const alts=w=>ALIAS[w]&&ALIAS[w]!==w?[w,ALIAS[w]]:[w];
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v))),hit=n=>hitK(norm(n));
