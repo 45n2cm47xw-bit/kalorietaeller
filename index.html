@@ -44,70 +44,12 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .cap{font-size:13px;color:var(--mute);text-transform:none;margin:6px 4px -6px;font-weight:500}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .empty{color:var(--mute);font-size:15px;margin:4px 0 0}
-.top{display:flex;align-items:center;gap:8px;padding-top:8px}
-.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 4px 0}
-.dhead h2{font:700 34px/1.05 var(--fun);letter-spacing:-.01em;margin:0}
-.dhead small{display:block;color:var(--mute);font-size:16px;margin-top:4px}
-.wk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px 2px;scroll-padding:0 16px}
-.wk::-webkit-scrollbar{display:none}
-.wk button{flex:0 0 calc((100% - 36px) / 7);scroll-snap-align:start;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;min-height:0;border-radius:14px;background:var(--card);font-weight:400}
-.wk span{font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.03em}
-.wk b{font-size:19px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.wk i{width:5px;height:5px;border-radius:50%;background:var(--acc);visibility:hidden}
-.wk .has i{visibility:visible}
-.wk [aria-selected=true]{background:var(--acc);color:#fff}
-.wk [aria-selected=true] span{color:rgba(255,255,255,.85)}
-.wk [aria-selected=true] i{background:#fff}
-.top>div{flex:1;text-align:center}
-.top small{display:block;color:var(--mute);font-size:13px}
-.round{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--card);font-size:22px;color:var(--acc)}
-#today{min-height:34px;padding:0 14px;border-radius:17px;font-size:15px;background:var(--card);color:var(--acc);margin-bottom:2px}
-/* dashboard: ringe */
-:root{--kring:light-dark(#fbd3d0,#3a1413);--pring:light-dark(#e0dfff,#24234a);--cring:light-dark(#fbefb5,#3b3510);--mp:#f3a73a;--mc:#2fc1ad}
-.rings{border-radius:22px;padding:20px 18px 16px}
-.rwrap{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:20px;align-items:center}
-.rwrap svg{width:100%;transform:rotate(-90deg);display:block}
-.rwrap svg circle[id]{transition:stroke-dashoffset .6s ease}
-.leg{display:grid;gap:14px}
-.leg div{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:10px}
-.leg i{width:10px;height:10px;border-radius:50%;margin-top:8px}
-.leg b{font-size:22px;line-height:1.15;font-weight:700}.leg b small{font-size:15px;color:var(--mute);font-weight:600}
-.leg div>span{grid-column:2;color:var(--mute);font-size:13px}
-.rfoot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:.5px solid var(--line);font-size:14px;color:var(--mute);flex-wrap:wrap}
-.rfoot b{color:var(--ink)}
-@media(max-width:360px){.rwrap{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px}.leg b{font-size:19px}}
-/* ring card */
-.sum{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
-.ring{position:relative;aspect-ratio:1;width:100%}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring .big{font-size:34px;font-weight:700;line-height:1}
-.ring small{font-size:12px;color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stats div{display:grid}
-.stats .num{font-size:20px;font-weight:700}
-.stats span:last-child{font-size:12px;color:var(--mute)}
-.mac{display:grid;gap:10px;margin-top:16px}
-.mac .row{display:grid;grid-template-columns:5.4em minmax(0,1fr) 6.6em;gap:10px;align-items:center;font-size:13px}
-.mac .row span{color:var(--mute)}
-.bar{height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:4px;transition:width .4s}
-.mac .row:nth-child(1) i{background:#5e5ce6}.mac .row:nth-child(2) i{background:var(--sun)}.mac .row:nth-child(3) i{background:#ff375f}
-.mac em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
 .status{font-size:12px;color:var(--mute);margin:12px 0 0;text-align:center}
-@media(max-width:400px){.sum{grid-template-columns:minmax(0,1fr)}.ring{max-width:170px;margin:0 auto}}
 /* meals */
 .k{font-weight:600;font-variant-numeric:tabular-nums}
 /* måltider: tegneseriestil */
 :root{--fun:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
 .meal{background:var(--card);border-radius:22px;padding:14px 16px}
-.mh{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:4px}
-.mh h3{flex:1;font:600 23px/1.1 var(--fun);letter-spacing:.005em}
-.mh .mk{font:700 20px/1 var(--fun);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh .mk small{font:600 13px var(--fun);color:var(--mute);margin-left:3px}
-.addm{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--acc);border:0;display:grid;place-items:center;flex:none;transition:transform .08s}
-.addm:active{transform:scale(.92)}
-.addm svg{width:22px;height:22px}
 .meal ul{list-style:none;margin:8px 0 -4px;padding:0;border-top:.5px solid var(--line)}
 .meal li button.it{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;background:none;border-radius:0;min-height:0;text-align:start;font-weight:inherit;justify-content:stretch}
 .pic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
@@ -194,39 +136,9 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .list button b{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .list button b i{font-style:normal;font-weight:600;font-size:13px;color:var(--mute);margin-left:3px}
 .filt button{font-weight:600}
-/* forside: farvet top med bue-måler, makrokort og madlog */
+/* Forside */
 :root{--mf:#a978eb;--hero:light-dark(#d6e6ff,#1c3466)}
-.hero{margin:calc(-12px - env(safe-area-inset-top)) -16px 0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;background:linear-gradient(180deg,var(--hero) 0%,color-mix(in srgb,var(--hero) 55%,var(--bg)) 55%,var(--bg) 100%)}
-.hero .wk button{background:color-mix(in srgb,var(--card) 70%,transparent)}
-.hero .wk [aria-selected=true]{background:var(--acc)}
-.gauge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) minmax(0,1fr);align-items:center;gap:4px;margin-top:14px}
-.gside{display:grid;justify-items:center;text-align:center;gap:2px;padding-top:24px}
-.gside span{font-size:15px;color:color-mix(in srgb,var(--ink) 75%,transparent)}
-.gside b{font-size:30px;font-weight:600;line-height:1.1}
-.gmid{position:relative}
-.gmid svg{width:100%;display:block}
-.gtrack,.gbar{fill:none;stroke-width:13;stroke-linecap:round}
-.gtrack{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
-.gbar{stroke:var(--acc);transition:stroke-dashoffset .6s ease}
-.gin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding-top:6px}
-.gin span{font-size:15px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
-.gin b{font-size:52px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
-.gin small{font-size:14px;color:var(--mute);margin-top:2px}
-.macs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.macs div{background:var(--card);border-radius:16px;padding:12px 12px 13px;display:grid;gap:3px}
-.macs span{font-size:15px;font-weight:600}
-.macs b{font-size:16px;font-weight:500;color:var(--mute)}
-.macs i{display:block;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:6px}
-.macs em{display:block;height:100%;width:0;border-radius:3px;transition:width .5s}
 .sec{font-size:22px;font-weight:600;margin:14px 4px -2px}
-.mh{gap:14px}
-.mico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none}
-.mico svg{width:44px;height:44px}
-.mh .mt{flex:1;min-width:0}
-.mh .mt h3{font:600 21px/1.15 var(--fun)}
-.mh .mt small{display:block;font-size:14.5px;color:var(--mute);margin-top:3px}
-.addm{border-radius:50%;background:var(--fill);width:46px;height:46px;min-height:46px}
-.addm svg path{stroke:var(--ink)}
 /* søgeskærm: måltidsvælger som titel, faner, store knapper og kort med hurtig-tilføj */
 #s-add .shead{grid-template-columns:48px minmax(0,1fr) 48px}
 .aback{width:48px;height:48px;min-height:48px;border-radius:50%;background:var(--card)}
@@ -418,19 +330,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 /* kompakt størrelse, tættere på MyFitnessPal */
 .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .screen{gap:12px}
-.dhead h2{font-size:28px}.dhead small{font-size:14.5px;margin-top:2px}
-.wk{margin-top:10px}.wk button{padding:6px 0 5px;border-radius:12px;gap:2px}.wk span{font-size:10.5px}.wk b{font-size:16.5px}
-.gauge{grid-template-columns:minmax(0,1fr) minmax(0,190px) minmax(0,1fr);margin-top:8px}
-.gside{padding-top:18px}.gside span{font-size:13.5px}.gside b{font-size:24px}
-.gin span{font-size:13.5px}.gin b{font-size:42px}.gin small{font-size:12.5px}
-.macs{gap:6px}.macs div{border-radius:12px;padding:9px 10px 10px;gap:2px}.macs span{font-size:13.5px}.macs b{font-size:13.5px}.macs i{height:4px;margin-top:4px}
 .sec{font-size:19px;margin:8px 4px -4px}
-#meals{gap:8px!important}
 .meal{border-radius:16px;padding:10px 12px}
-.mh{gap:12px;min-height:44px;margin-bottom:0}
-.mico{width:42px;height:42px}.mico svg{width:30px;height:30px}
-.mh .mt h3{font-size:17px}.mh .mt small{font-size:13px;margin-top:1px}
-.addm{width:34px;height:34px;min-height:34px}.addm svg{width:17px;height:17px}
 .meal ul{margin-top:6px}
 .meal li button.it{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:6px 0}
 .pic{width:42px;height:42px;border-radius:12px}.pic svg{width:30px;height:30px}
@@ -454,43 +355,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .fr>button:first-child{padding:9px 0}
 #flist .fr b,#onlist button b{font-size:15.5px}#flist .fr small,#onlist button small{font-size:13px;margin-top:1px}
 #flist .qadd{width:36px;height:36px;min-height:36px}.qadd svg{width:18px;height:18px}
-.meal .logb{width:auto;height:34px;min-height:34px;padding:0 16px;border-radius:17px;background:light-dark(#e1ecff,#26375c);color:var(--acc);font-size:15px;font-weight:600}
-.meal .mh{min-height:40px;padding-left:4px}
-/* toppen som MyFitnessPal: ugedage med cirkler, kalorie- og makrokort */
-.hero .wk{margin-top:12px;gap:6px}
-.hero .wk button,.hero .wk [aria-selected=true]{background:none;color:var(--ink);padding:0 0 2px;gap:3px;border-radius:10px;position:relative}
-.wk i{width:4px;height:4px;border-radius:50%;background:var(--ink);visibility:hidden}
-.wk .td i{visibility:visible}
-.wk span{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
-.hero .wk [aria-selected=true] span{color:var(--ink);font-weight:700}
-.wk .cir{position:relative;width:34px;height:34px;display:block;font-style:normal}
-.wk svg{width:34px;height:34px;transform:rotate(-90deg);display:block}
-.wk circle{fill:none;stroke-width:2.4}
-.wk .t{stroke:color-mix(in srgb,var(--ink) 30%,transparent)}
-.wk .td .t{stroke-dasharray:5.5 4.5;stroke:color-mix(in srgb,var(--ink) 75%,transparent)}
-.wk .p{stroke:var(--acc);stroke-linecap:round}
-.wk .cir b{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-weight:500;color:var(--mute)}
-.hero .wk [aria-selected=true] .cir{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:50%}
-.hero .wk [aria-selected=true] .cir b{color:var(--ink);font-weight:700}
-.kcard{background:var(--card);border-radius:16px;padding:14px 16px 16px;margin-top:12px}
-.hero .kcard:first-of-type{margin-top:20px}
-.kt{font-size:15px;font-weight:500}
-.krow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px}
-.krow b{font-size:26px;font-weight:700;letter-spacing:-.01em}
-.krow small{font-size:14px;color:var(--mute);font-weight:400}
-.kl b{font-size:20px}
-.kbar{display:block;height:8px;border-radius:4px;background:var(--fill);margin-top:12px;overflow:hidden}
-.kbar em{display:block;height:100%;width:0;border-radius:4px;background:var(--acc);transition:width .5s}
-.kburn{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
-.kburn[hidden]{display:none}
-.macs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.macs2 span{font-size:14.5px;font-weight:500}
-.macs2 b{display:block;font-size:18px;font-weight:700;margin-top:2px;white-space:nowrap}
-.macs2 b small{font-size:13px;font-weight:400;color:var(--mute)}
-.macs2 i{display:block;height:6px;border-radius:3px;background:var(--fill);margin-top:10px;overflow:hidden}
-.macs2 em{display:block;height:100%;width:0;border-radius:3px;transition:width .5s}
-.hero{padding-bottom:2px}
-/* madlog uden billeder, som MyFitnessPal */
 .meal li button.it.it2{display:block;padding:7px 0 7px 4px}
 .meal .it2 .n{font-size:15.5px;font-weight:400;color:color-mix(in srgb,var(--ink) 82%,transparent);-webkit-line-clamp:1}
 .meal .it2 .s{font-size:13.5px;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -543,8 +407,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .skins i b{display:block;height:10px;border-radius:4px}
 .skins i b:last-child{width:16px;height:16px;border-radius:50%;justify-self:end}
 /* rette næringsværdier i loggen */
-:root[data-skin=white] .meal .logb{background:#f2f2f7;color:#111}
-:root[data-skin=red] .meal .logb{background:#2a1012;color:#ff3b3f}
 #ednut summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
 #ednut summary::-webkit-details-marker{display:none}
 #ednut .grid4{margin-top:4px}
@@ -579,10 +441,10 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #calcd>summary::after,#ednut>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .32s cubic-bezier(.34,1.3,.64,1)}
 #calcd.isopen>summary::after,#ednut.isopen>summary::after{transform:translateY(2px) rotate(-135deg)}
 /* knapper giver efter, når man trykker */
-.pri,.acts2 button,.meal .logb,.skins button,.exchips button,.menu button,.lrow,.it2,.pill button,.wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
-.pri:active,.acts2 button:active,.meal .logb:active,.skins button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
+.pri,.acts2 button,.meal-add,.skins button,.exchips button,.menu button,.lrow,.it2,.pill button,#wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
+.pri:active,.acts2 button:active,.meal-add:active,.skins button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
 .menu button:active,.lrow:active,.it2:active{transform:scale(.98)}
-.pill button:active,.wk button:active,.tabs2 button:active{transform:scale(.93)}
+.pill button:active,#wk button:active,.tabs2 button:active{transform:scale(.93)}
 /* stryg en vare til venstre for at slette, som i iOS: rækken går helt ud til kortets kant, og den røde knap ligger bagved */
 .meal{overflow:hidden}
 .meal ul{margin:4px -12px -10px}
@@ -604,90 +466,200 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #flist .fr>button[data-f] b,#flist .fr>button[data-f] small{grid-column:2}
 #flist .fr .emo,.meal .it2 .emo{font-size:27px}
 .meal li.sw>button.it2 .n{-webkit-line-clamp:2}
-/* "Orange": appens eget look (standard) */
-.kring2,.memo,.goals4,.addrow{display:none}.mbox{display:contents}
-:root[data-skin=warm]{color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#fff;--mute:#9a9aa0;--line:#2c2c2e;--fill:#2c2c2e;--acc:#ec5f2b;--hero:#000;--cam:#ec5f2b;--blue:#ec5f2b;--mc:#4f8fe0;--mp:#d9824f;--mf:#4cb871}
-:root[data-skin=warm] .pkpage{--pkbg:#000;--pkline:#2c2c2e;--pkbox:#3a3a3c;--pkfill:#1c1c1e;--pkacc:#ec5f2b;--pkmute:#9a9aa0}
-:root[data-skin=warm] #kcal,:root[data-skin=warm] .macs2{display:none}
-:root[data-skin=warm] .dhead h2{font:700 30px/1.05 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em}
-:root[data-skin=warm] .dhead small{font-size:15px;color:var(--mute)}
-:root[data-skin=warm] .hero .wk button,:root[data-skin=warm] .hero .wk [aria-selected=true]{padding:7px 0 8px;gap:2px;border-radius:14px;background:none}
-:root[data-skin=warm] .hero .wk [aria-selected=true]{background:linear-gradient(#d9522a,#b8401d);color:#fff;box-shadow:0 2px 10px rgba(236,95,43,.35)}
-:root[data-skin=warm] .wk>button>i,:root[data-skin=warm] .wk svg{display:none}
-:root[data-skin=warm] .wk span{font-size:13px;color:var(--mute)}:root[data-skin=warm] .wk [aria-selected=true] span{color:#fff}
-:root[data-skin=warm] .wk .cir{width:auto;height:auto}
-:root[data-skin=warm] .wk .cir b{position:static;font-size:22px;font-weight:600;color:var(--ink)}
-:root[data-skin=warm] .wk [aria-selected=true] .cir b{color:#fff}
-:root[data-skin=warm] .goals4{display:block;margin-top:18px}
-.ghead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px}
-.ghead h3{font-size:21px;font-weight:700;margin:0}
-.ghead button{color:var(--acc);font-size:17px;background:none;min-height:0;padding:4px}
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ggrid>div{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:22px;padding:14px 14px 14px 16px}
-.ggrid span{min-width:0}.ggrid b{display:block;font-size:16px;font-weight:600}
-.ggrid small{display:block;color:var(--mute);font-size:14px;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ggrid svg{width:40px;height:40px;flex:none;transform:rotate(-90deg)}
-.ggrid circle{fill:none;stroke-width:5}.ggrid .t{opacity:.3}.ggrid .v{stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .6s cubic-bezier(.2,.9,.3,1)}
-.ggrid .v.ov{stroke:#ff453a!important}
-:root[data-skin=warm] .sec{font-size:21px;font-weight:700;margin:16px 6px -4px}
-:root[data-skin=warm] #meals{gap:16px!important;margin-top:12px!important}:root[data-skin=warm] .msec{display:none}
-:root[data-skin=warm] .meal{background:none;padding:0;border-radius:0;overflow:visible}
-:root[data-skin=warm] .meal .mh{min-height:0;padding:0 6px 8px;margin:0}
-:root[data-skin=warm] .meal .mh .mt h3{font:700 19px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-:root[data-skin=warm] .meal .mh small,:root[data-skin=warm] .meal .logb{display:none}
-:root[data-skin=warm] .mbox{display:block;background:var(--card);border-radius:22px;overflow:hidden}
-:root[data-skin=warm] .meal ul{margin:0;border-top:0}
-:root[data-skin=warm] .meal li.sw>button.it2{padding:12px 16px}
-:root[data-skin=warm] .meal li.sw+li.sw>button.it2{box-shadow:inset 0 .5px 0 var(--line)}
-:root[data-skin=warm] .addrow{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;min-height:0;padding:17px 18px;color:var(--acc);font-size:17px;font-weight:500;border-radius:0}
-:root[data-skin=warm] ul+.addrow{box-shadow:inset 0 .5px 0 var(--line)}
-.addrow i{font-style:normal;color:var(--mute);letter-spacing:1px}
-.addrow:active{background:var(--fill)}
-:root[data-skin=warm] .lcard,:root[data-skin=warm] .card{border-radius:22px}
-:root[data-skin=warm] .pill{background:rgba(36,36,38,.9)}
-:root[data-skin=warm] .pill button[aria-current=page]{background:rgba(255,255,255,.08)}
-:root[data-skin=warm] .menu{background:rgba(28,28,30,.97)}
-:root[data-skin=warm] .fab{background:#ec5f2b;color:#fff;box-shadow:0 6px 20px rgba(236,95,43,.45)}
+/* Madlog */
+:root[data-skin=warm]{
+ color-scheme:light;--bg:#faf8f4;--card:#fff;--ink:#27251f;--mute:#716e66;--fill:#f4f1eb;--line:#eeeae2;
+ --acc:#cb480f;--blue:#be4109;--cam:#f16226;--hero:#ffe6c7;--action:#f36121;--tint:#fff0e6
+}
+:root[data-skin=warm] .pkpage{--pkacc:var(--acc);--pkbg:var(--bg);--pkline:var(--line);--pkbox:#d7d2ca;--pkfill:var(--card);--pkmute:var(--mute)}
+.skins{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root{--surface-edge:light-dark(#4126040d,#ffffff12);--lift:0 3px 14px #39250d07;--tint:color-mix(in srgb,var(--acc) 11%,var(--card));--action:var(--acc)}
+:root[data-skin=red]{--accent-text:#ff756d}
+:root:not([data-skin]){--accent-text:light-dark(#135bc0,#86b9ff)}
+.journal-column{display:contents}
+#kcal{order:1}
+.food-diary{order:2}
+.daily{order:3}
+.weekly{order:4}
+#s-today{gap:14px;--label:var(--accent-text,var(--acc))}
+#s-today svg:not(.fruit,.meal-art){fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#s-today h1,#s-today h2{line-height:1.15;letter-spacing:-.04em;font-weight:750}
+.journal-head{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
+.journal-head>div{flex:1}
+.journal-head time{font-size:14px;color:var(--mute);display:block;margin-top:3px}
+#today,#scanNow{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--surface-edge);box-shadow:var(--lift);border-radius:16px;min-height:44px;margin:0}
+#scanNow{width:46px;height:46px;padding:0}
+#scanNow svg{width:25px;height:25px}
+#wk{display:flex;position:relative;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#wk::-webkit-scrollbar{display:none}
+#wk button{position:relative;flex:0 0 calc((100% - 24px) / 7);min-height:60px;scroll-snap-align:start;flex-direction:column;gap:3px;background:none;border-radius:17px;padding:6px 0 10px;line-height:1.15}
+#wk span{font-size:12px;font-weight:500;color:var(--mute)}
+#wk b{font-size:17px;font-weight:680}
+#wk button[aria-pressed=true]{color:var(--card);background:var(--ink)}
+#wk [aria-pressed=true] span{color:inherit}
+#wk .has:after{content:"";position:absolute;bottom:5px;width:4px;height:4px;background:var(--action);border-radius:50%}
+#wk button:focus-visible,#meals button:focus-visible{outline-offset:-3px}
+#kcal,#meals,.daily .lcard,.weekly .card{background:var(--card);box-shadow:var(--lift);border:1px solid var(--surface-edge);border-radius:24px;overflow:hidden}
+.summary{display:grid;grid-template-columns:1fr 44%;align-items:center;padding:15px 10px 11px 20px;background:linear-gradient(115deg,color-mix(in srgb,var(--hero) 48%,var(--card)),var(--hero))}
+#kcal h2{font-size:14px;font-weight:600;letter-spacing:0}
+.energy{font-size:17px;font-weight:550;letter-spacing:-.03em;line-height:1.15;margin:4px 0 0;overflow-wrap:anywhere}
+.energy strong{font-size:clamp(36px,10.5vw,44px);font-weight:750;letter-spacing:-.055em}
+#gedit{margin:-3px 0 -7px -6px;padding:0 6px;min-height:44px;font-size:13px;font-weight:500;gap:4px;background:none;flex-wrap:wrap}
+#gedit svg{width:15px;height:15px;margin-left:3px}
+#kburn,#balance{display:block;font-size:12px;margin:4px 0}
+#kcal .nutrients small{font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap}
+:root[data-skin=warm] #kcal .goal-detail{display:none}
+.fruit{width:100%;max-height:126px;justify-self:center;display:block}
+.nutrients{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:6%;padding:14px 20px 18px;font-size:13px;color:var(--mute);font-weight:500}
+.nutrients b{display:block;font-size:17px;letter-spacing:-.025em;font-weight:680;color:var(--ink);margin:2px 0 7px}
+.nutrients i,.nutrients em{display:block;border-radius:8px;height:5px;background:color-mix(in srgb,var(--tone) 23%,var(--card))}
+.nutrients em{background:var(--tone);transition:width .32s ease}
+.section-top{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px;min-height:40px}
+.section-top h2{font-size:22px}
+#findFood{background:none;color:var(--label);min-height:44px;padding:0 2px 0 8px;gap:6px;font-size:14px}
+#findFood svg{width:18px;height:18px}
+#meals .meal{border-radius:0;padding:0;box-shadow:none}
+.meal+.meal,.daily .dnote,#meals ul{border-top:1px solid var(--line)}
+#meals .meal-add{padding:10px 16px 10px 14px;display:flex;gap:13px;background:none;text-align:left;width:100%;border-radius:0;min-height:66px}
+.meal-art{width:45px;height:45px;border-radius:15px;flex:none;padding:5px}
+.meal-add>span{flex:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.meal-add small{display:block;font-size:13px;letter-spacing:0;font-weight:450;margin-top:2px;color:var(--mute)}
+.meal-add .plus-icon{color:var(--label);width:34px;height:34px;flex:none;border-radius:50%;background:var(--tint);padding:7px}
+#meals ul{margin:0}
+#meals li.sw>button.it.it2{padding:10px 14px;row-gap:0}
+#meals li.sw+li.sw>button.it2{box-shadow:inset 0 1px 0 var(--line)}
+#meals .it2 .s{font-size:12.5px}
+.daily .lrow,.daily .dnote{grid-template-columns:26px minmax(0,1fr) auto;gap:13px;padding:12px 18px}
+.daily .dnote{min-height:56px;grid-template-columns:26px minmax(0,1fr);align-items:center}
+.daily .rowicon{width:23px;height:23px;color:var(--label);margin:0}
+.daily .lrow b{font-weight:600}
+.daily .chev{width:17px;height:17px}
+.daily .dnote:focus-within{box-shadow:inset 0 -2px var(--acc)}
+.daily textarea{font-size:16px;color:var(--ink)}
+.daily textarea::placeholder{color:var(--mute)}
+.weekly .week{height:135px;margin:10px 0 8px;gap:4px}
+.weekly .week .b{width:min(55%,28px);justify-self:center;background:var(--action);min-height:3px}
+.weekly .week .sel .b{box-shadow:none}
+.weekly .week .sel span{color:var(--label)}
+.weekly .note{margin:12px 0 0;font-size:13px}
+html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.tabbar{bottom:0;padding:8px 16px calc(9px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);gap:12px;box-shadow:0 -4px 22px #291b0805}
+.tabbar .pill{border:0;background:none;box-shadow:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tabbar .pill button{border-radius:16px;color:var(--mute);font-size:11px;gap:4px}
+.tabbar .pill svg{width:23px;height:23px}
+.tabbar .pill button[aria-current=page]{background:var(--tint);color:var(--accent-text,var(--acc))}
+.tabbar .fab{background:var(--action);border-radius:18px;width:50px;height:50px;min-height:50px;box-shadow:0 4px 12px color-mix(in srgb,var(--action) 22%,transparent)}
+.tabbar .fab svg{width:26px;height:26px}
+#meals .meal-add:active,#findFood:active,#scanNow:active,#gedit:active{background:var(--fill)}
+@media(hover:hover){
+ #meals .meal-add:hover,#scanNow:hover,.daily .lrow:hover,#wk button[aria-pressed=false]:hover{background:var(--fill)}
+ #findFood:hover,#gedit:hover{text-decoration:underline}
+}
+@media(min-width:561px){.tabbar{border-radius:24px 24px 0 0}}
+@media(max-width:365px){
+ .journal-head h1{font-size:29px}.journal-head time{font-size:12px}
+ .summary{padding-left:14px;grid-template-columns:1fr 40%}
+ .nutrients{padding:13px 14px 16px;gap:4%;font-size:12px}
+ .tabbar{padding-inline:9px;gap:4px}.tabbar .pill button{font-size:10px}
+ #meals .meal-add{gap:9px;padding-inline:11px;font-size:15px}
+ .weekly .week .c b{font-size:9px}
+}
+@media(min-width:860px){
+ .app:has(#s-today:not([hidden])){max-width:1080px;padding-inline:32px}
+ #s-today{grid-template-columns:1fr 1.12fr;gap:20px 30px;padding-top:16px;align-items:start}
+ .journal-head{grid-column:1/3;padding:0}
+ #wk{grid-row:2;grid-column:1/3}
+ .journal-column{display:grid;gap:18px}
+ .food-diary .section-top{margin-top:-10px}
+ .weekly .week{height:110px}
+}
+@media(prefers-reduced-motion:reduce){.nutrients em,.dayswap{animation:none;transition:none}}
 </style>
-<meta name="kt-build" content="1797717954">
+<meta name="kt-build" content="1797791862">
 </head>
 <body>
 <div class="app">
 <section class="screen" id="s-today">
- <div class="hero">
-  <div class="dhead"><div><h2 id="dlabel">I dag</h2><small id="dsub">Kalorietæller</small></div><button id="today" type="button" hidden>I dag</button></div>
-  <div class="wk" id="wk" role="tablist" aria-label="Vælg dag"></div>
-  <div class="kcard" id="kcal">
-   <div class="kring2" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" id="arc2" cx="60" cy="60" r="50" pathLength="100"/></svg><div><b class="num" id="left2">0</b><small id="left2l">kcal tilbage</small></div></div>
-   <span class="kt">Kalorier</span>
-   <div class="krow"><span><b class="num" id="eaten">0</b> <small>kcal / <span class="num" id="goalv">2.000</span></small></span><span class="kl"><b class="num" id="left">2.000</b> <small id="leftlbl">tilbage</small></span></div>
-   <i class="kbar"><em id="arc"></em></i>
-   <small class="kburn" id="kburn" hidden>Inkl. <span class="num" id="burnv">0</span> kcal forbrændt</small>
+ <header class="journal-head">
+  <div><h1>Madlog</h1><time id="dsub"></time></div>
+  <button id="today" type="button" hidden>I dag</button>
+  <button id="scanNow" type="button" aria-label="Scan stregkode" title="Scan stregkode">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>
+  </button>
+ </header>
+ <div id="wk" role="group" aria-label="Vælg dag"></div>
+ <div class="journal-column">
+ <section id="kcal" aria-label="Dagens oversigt">
+  <div class="summary">
+   <div>
+    <h2>Registreret</h2>
+    <div class="energy"><strong id="eaten">0</strong> kcal</div>
+    <button id="gedit" type="button" title="Rediger mål" aria-label="Rediger mål">Mål <span id="goalv"></span> kcal
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+    </button>
+    <small class="goal-detail" id="balance"></small>
+    <small id="kburn" hidden>Inkl. <span id="burnv"></span> kcal fra motion</small>
+   </div>
+   <svg class="fruit" viewBox="0 0 178 126" aria-hidden="true">
+    <defs>
+     <radialGradient id="peel" cx=".28" cy=".2" r=".82"><stop stop-color="#ffce53"/><stop offset=".6" stop-color="#ff8b16"/><stop offset="1" stop-color="#ef5314"/></radialGradient>
+     <linearGradient id="segment" x2=".8" y2="1"><stop stop-color="#ffce53"/><stop offset="1" stop-color="#ff871c"/></linearGradient>
+     <g id="wedge"><path d="M-2-5Q0-3 2-5L12-28Q13-31 10-32Q0-35-10-32Q-13-31-12-28Z" fill="url(#segment)"/><path d="m-7-28 2 6m5-7v11m6-10-3 9" stroke="#ffe494" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>
+     <g id="berry"><circle r="10" fill="#343a66"/><circle cx="-1" cy="-2" r="8" fill="#58629c"/><path d="M-6-4l3-1 1-3 2 3 3 1-3 2-1 3-2-3-3-1Z" fill="#2c3158"/></g>
+    </defs>
+    <ellipse cx="92" cy="111" rx="74" ry="7" fill="#b14b20" opacity=".13"/>
+    <path d="M106 36Q101 13 77 13Q82 38 106 36" fill="#225e44"/>
+    <path d="M106 34Q118 3 154 8Q141 42 106 34" fill="#659746"/>
+    <path d="M106 34Q126 18 154 8Q139 41 106 34" fill="#397647"/>
+    <path d="M108 38q-1-12 5-19" fill="none" stroke="#6c5428" stroke-linecap="round" stroke-width="4"/>
+    <path d="M106 31C158 22 166 106 115 110C55 120 47 23 106 31" fill="url(#peel)"/>
+    <path d="M124 50l1 1m10 11 1 1m-21-19 1 1m11 16 1 1m9 12 1 1m-4-22 1 1" stroke="#ee7215" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(66 75) rotate(-17) scale(1 .92)">
+     <circle cx="4" cy="3" r="42" fill="#ed5d0c"/><circle r="42" fill="#ffa52e"/><circle r="38" fill="#fff5cf"/>
+     <use href="#wedge"/><use href="#wedge" transform="rotate(45)"/><use href="#wedge" transform="rotate(90)"/><use href="#wedge" transform="rotate(135)"/><use href="#wedge" transform="rotate(180)"/><use href="#wedge" transform="rotate(225)"/><use href="#wedge" transform="rotate(270)"/><use href="#wedge" transform="rotate(315)"/>
+    </g>
+    <path d="M38 104Q32 78 4 83Q12 110 38 104" fill="#659746"/><path d="M38 104Q20 88 4 83Q10 108 38 104" fill="#24724a"/>
+    <use href="#berry" transform="translate(112 102) scale(1.13)"/><use href="#berry" transform="translate(131 105) rotate(34) scale(.91)"/><use href="#berry" transform="translate(29 111) scale(.83)"/>
+    <path d="M32 10q0 11 9 11-9 0-9 11 0-11-9-11 9 0 9-11m125 67q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7" fill="#ffac29"/>
+   </svg>
   </div>
-  <div class="goals4"><div class="ghead"><h3>Mål</h3><button type="button" id="gedit">Rediger</button></div><div class="ggrid">
-   <div><span><b>Kalorier</b><small id="g4k">0 / 0</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#f0643a"/><circle class="v" id="g4rk" cx="22" cy="22" r="17" pathLength="100" style="stroke:#f0643a"/></svg></div>
-   <div><span><b>Kulhydrater</b><small id="g4c">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4f8fe0"/><circle class="v" id="g4rc" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4f8fe0"/></svg></div>
-   <div><span><b>Fedt</b><small id="g4f">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#4cb871"/><circle class="v" id="g4rf" cx="22" cy="22" r="17" pathLength="100" style="stroke:#4cb871"/></svg></div>
-   <div><span><b>Protein</b><small id="g4p">0 / 0 g</small></span><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="17" style="stroke:#d9824f"/><circle class="v" id="g4rp" cx="22" cy="22" r="17" pathLength="100" style="stroke:#d9824f"/></svg></div>
-  </div></div>
-  <div class="kcard macs2">
-   <div><span>Kulhydrater</span><b class="num"><span id="rc">0</span> g <small>/ <span id="rcg">220</span></small></b><i><em id="bc" style="background:var(--mc)"></em></i></div>
-   <div><span>Fedt</span><b class="num"><span id="rf">0</span> g <small>/ <span id="rfg">70</span></small></b><i><em id="bf" style="background:var(--mf)"></em></i></div>
-   <div><span>Protein</span><b class="num"><span id="rp">0</span> g <small>/ <span id="rpg">120</span></small></b><i><em id="bp" style="background:var(--mp)"></em></i></div>
+  <div class="nutrients">
+   <div style="--tone:#ee8d32"><span>Kulhydrater</span><b><span id="rc">0 g</span><small class="goal-detail" id="target-c"></small></b><i><em id="bc"></em></i></div>
+   <div style="--tone:#3da290"><span>Protein</span><b><span id="rp">0 g</span><small class="goal-detail" id="target-p"></small></b><i><em id="bp"></em></i></div>
+   <div style="--tone:#9283de"><span>Fedt</span><b><span id="rf">0 g</span><small class="goal-detail" id="target-f"></small></b><i><em id="bf"></em></i></div>
   </div>
+ </section>
+ <section class="daily">
+  <div class="section-top"><h2>Min dag</h2></div>
+  <div class="lcard">
+   <button type="button" class="lrow" id="exrow">
+    <svg class="rowicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg>
+    <span><b>Motion</b><small id="exsub"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+   </button>
+   <div class="lrow" id="strow" hidden>
+    <svg class="rowicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13c-4-7 3-12 4-6v6zM5 16h4c0 6-4 5-4 0zM15 10V4c1-5 8-1 4 6zm0 3h4c0 6-4 6-4 0z"/></svg>
+    <span><b>Skridt</b><small id="stsub"></small></span><b id="stv" class="stv"></b>
+   </div>
+   <button type="button" class="lrow" id="wtrow">
+    <svg class="rowicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9q5-4 10 0m-5 3 2-4"/></svg>
+    <span><b id="wtv"></b><small id="wtsub"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+   </button>
+   <label class="dnote">
+    <svg class="rowicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6M9 12l9-9a2 2 0 0 1 3 3l-9 9-4 1Z"/></svg>
+    <textarea id="dnote" rows="1" maxlength="1000" placeholder="Tilføj en note" aria-label="Note for dagen"></textarea>
+   </label>
+  </div>
+ </section>
  </div>
- <p class="sec msec">Madlog</p>
- <div id="meals" style="display:grid;gap:12px;margin-top:-4px"></div>
- <p class="sec">Sunde vaner</p>
- <div class="lcard"><button type="button" class="lrow" id="exrow"><span><b>Motion</b><small id="exsub">Ingen motion i dag</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lrow" id="strow" hidden><span><b>Skridt</b><small id="stsub"></small></span><b id="stv" class="stv"></b></div></div>
- <p class="sec">Vægt</p>
- <div class="lcard"><button type="button" class="lrow" id="wtrow"><span><b id="wtv">Ingen vægt endnu</b><small id="wtsub">Tryk for at logge din vægt</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
- <p class="sec">Noter</p>
- <label class="lcard dnote"><textarea id="dnote" rows="1" maxlength="1000" placeholder="Tilføj en note" aria-label="Note for dagen"></textarea><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></label>
- <p class="cap">Sidste 7 dage</p>
- <div class="card">
-  <div class="week" id="week"></div>
-  <p class="note" id="wavg"></p>
+ <div class="journal-column">
+ <section class="food-diary">
+  <div class="section-top"><h2>Måltider</h2><button id="findFood" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>Søg mad</button></div>
+  <div id="meals"></div>
+ </section>
+ <section class="weekly">
+  <div class="section-top"><h2>Sidste 7 dage</h2></div>
+  <div class="card"><div class="week" id="week"></div><p class="note" id="wavg"></p></div>
+ </section>
  </div>
 </section>
 
@@ -812,7 +784,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  <h2 class="sec">Udseende</h2>
  <div class="card">
    <div class="skins" id="skins" role="radiogroup" aria-label="Tema">
-    <button type="button" role="radio" data-skin="warm"><i style="background:#000"><b style="background:#1c1c1e"></b><b style="background:#1c1c1e"></b><b style="background:#ec5f2b"></b></i>Orange (ny)</button>
+    <button type="button" role="radio" data-skin="warm"><i style="background:#faf8f4"><b style="background:#fff"></b><b style="background:#fff"></b><b style="background:#ec5f2b"></b></i>Orange</button>
     <button type="button" role="radio" data-skin="navy"><i style="background:#141925"><b style="background:#1f2534"></b><b style="background:#1f2534"></b><b style="background:#3d8bff"></b></i>Navy og blå</button>
     <button type="button" role="radio" data-skin="white"><i style="background:#fff"><b style="background:#f2f2f7"></b><b style="background:#f2f2f7"></b><b style="background:#111"></b></i>Hvid</button>
     <button type="button" role="radio" data-skin="red"><i style="background:#000"><b style="background:#1c1c1c"></b><b style="background:#1c1c1c"></b><b style="background:#e5262b"></b></i>Rød og sort</button>
@@ -1127,8 +1099,7 @@ const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"S
 "McDonald's Kanelsnegl":80,"McDonald's Pommes Frites, lille":80,"McDonald's Pommes Frites, mellem":114,"McDonald's Pommes Frites, stor":150,"McDonald's McFlurry Daim":180,"Five Guys BLT":180,"Five Guys Grillet ost (sandwich)":115,"Five Guys Grøn sandwich":220,"Five Guys Grøn sandwich med ost":240};
 for(const a of [FOODS,MCD,FG])for(const f of a)if(!f.g&&!f.per100&&ESTG[f.n]){f.g=ESTG[f.n];f.ge=1}
 
-// anbefalet andel af dagens mål pr. måltid, og madbillede pr. måltid
-const MEALREC={Breakfast:[.25,.3],Lunch:[.3,.35],Dinner:[.3,.35],Snacks:[.05,.1]},MEALICO={Breakfast:"bowl",Lunch:"salad",Dinner:"plate",Snacks:"banana"};
+const MEALICO={Breakfast:"bowl",Lunch:"salad",Dinner:"plate",Snacks:"banana"};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1256,23 +1227,27 @@ function foodEmo(n){const t=String(n).replace(/^(McDonald's|Five Guys|Max) /,"")
 let animDay=null,swOpen=null,rowIn=null;const swHide=new Set(),SWW=84,sw={li:null,pid:0,x0:0,y0:0,tx0:0,lock:"",lx:0,lt:0,vx:0};
 function render(){
  const today=key(new Date());
- if(animDay!==null&&animDay!==day&&!$("s-today").hidden){const dx=day>animDay?"22px":"-22px";for(const el of [$("kcal"),document.querySelector(".macs2"),$("meals"),...document.querySelectorAll("#s-today .lcard")]){el.style.setProperty("--dx",dx);replay(el,"dayswap")}}
+ if(animDay!==null&&animDay!==day&&!$("s-today").hidden){const dx=day>animDay?"22px":"-22px";for(const el of [$("kcal"),$("meals"),...document.querySelectorAll("#s-today .lcard")]){el.style.setProperty("--dx",dx);replay(el,"dayswap")}}
  animDay=day;
- const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),old=day<shift(today,-1);
- $("dlabel").textContent=day===today?"I dag":day===shift(today,-1)?"I går":cap(parse(day).toLocaleDateString("da-DK",{weekday:"long"}));
- $("dsub").textContent=cap(parse(day).toLocaleDateString("da-DK",{...(old?{}:{weekday:"long"}),day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})}));
- if(document.documentElement.dataset.skin==="warm"){$("dlabel").textContent="Madlog";$("dsub").textContent=(day===today?"I dag, ":"")+parse(day).toLocaleDateString("da-DK",{day:"numeric",month:"short",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})})}
- $("today").hidden=day===today;renderStrip(today);
- const list=dayEntries(day).filter(e=>!swHide.has(e.id)),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0),left=goal.k+burn-t.k;
- $("left").textContent=fmt(Math.abs(left));
- $("leftlbl").textContent=left>=0?"tilbage":"over";
- $("eaten").textContent=fmt(t.k);$("goalv").textContent=fmt(goal.k);
- const frac=(v,g)=>Math.min(1,g?v/g:0);
- $("arc").style.width=frac(t.k,goal.k+burn)*100+"%";$("arc2").style.strokeDasharray=`${(frac(t.k,goal.k+burn)*100).toFixed(1)} 100`;$("arc2").style.stroke=left<0?"var(--sun)":"";$("left2").textContent=fmt(Math.abs(left));$("left2l").textContent=left>=0?"kcal tilbage":"kcal over";$("burnv").textContent=fmt(burn);$("kburn").hidden=!(burn>0);
- $("arc").style.background=left<0?"var(--sun)":"var(--acc)";
- {const L=(id,rid,have,want,unit)=>{const d=Math.round(want-have);$(id).textContent=fmt(Math.round(have))+(unit||" kcal");const r=$(rid);r.style.strokeDasharray=`${(frac(have,want)*100).toFixed(1)} 100`;r.classList.toggle("ov",d<0)};L("g4k","g4rk",t.k,goal.k+burn);L("g4c","g4rc",t.c,goal.c," g");L("g4f","g4rf",t.f,goal.f," g");L("g4p","g4rp",t.p,goal.p," g")}
- $("rp").textContent=fmt(t.p);$("rpg").textContent=fmt(goal.p);$("rc").textContent=fmt(t.c);$("rcg").textContent=fmt(goal.c);$("rf").textContent=fmt(t.f);$("rfg").textContent=fmt(goal.f);
- $("bc").style.width=frac(t.c,+goal.c)*100+"%";$("bp").style.width=frac(t.p,+goal.p)*100+"%";$("bf").style.width=frac(t.f,+goal.f)*100+"%";
+ const date=parse(day).toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",...(day.slice(0,4)!==today.slice(0,4)?{year:"numeric"}:{})});
+ $("dsub").dateTime=day;
+ $("dsub").textContent=date.charAt(0).toUpperCase()+date.slice(1);
+ $("today").hidden=day===today;
+ renderStrip(today);
+ const list=dayEntries(day).filter(e=>!swHide.has(e.id)),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0);
+ $("eaten").textContent=fmt(t.k);
+ $("goalv").textContent=fmt(goal.k+burn);
+ const balance=goal.k+burn-t.k;
+ $("balance").textContent=fmt(Math.abs(balance))+(balance>=0?" kcal tilbage":" kcal over");
+ $("gedit").setAttribute("aria-label",`Rediger mål, ${fmt(goal.k+burn)} kcal`);
+ $("burnv").textContent=fmt(burn);
+ $("kburn").hidden=!(burn>0);
+ for(const nutrient of ["c","p","f"]){
+  const value=t[nutrient],target=goal[nutrient];
+  $("r"+nutrient).textContent=fmt(value)+" g";
+  $("target-"+nutrient).textContent=target>0?" / "+fmt(target)+" g":"";
+  $("b"+nutrient).style.width=(target>0?Math.max(0,Math.min(1,value/target))*100:0)+"%";
+ }
  // sunde vaner, vægt og note for den viste dag
  $("exsub").textContent=xs.length?`${fmt(burn)} kcal · ${xs.map(x=>x.min?`${x.a} ${fmt(x.min)} min`:x.a).join(", ")}`:(day===today?"Ingen motion i dag":"Ingen motion denne dag");
  const lw=[...weights.entries()].filter(([d,kg])=>kg>0&&d<=day).sort((a,b)=>a[0]<b[0]?1:-1)[0];
@@ -1284,8 +1259,15 @@ function render(){
  const swKeep=swOpen?.isConnected?swOpen.dataset.id:null,swDrag=sw.li&&sw.lock?sw.li.dataset.id:null,swDragTx=sw.li?._tx||0;
  $("meals").innerHTML=MEALS.map(([m,label])=>{
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
-  const [lo,hi]=MEALREC[m].map(x=>Math.round(goal.k*x/10)*10);
-  return `<div class="meal"><div class="mh"><span class="memo" aria-hidden="true">${{Breakfast:"🥣",Lunch:"🥗",Dinner:"🍲",Snacks:"🍎"}[m]}</span><div class="mt"><h3>${label}</h3><small>${es.length?`${fmt(mk)} kcal · anbefalet ${fmt(lo)}–${fmt(hi)}`:`Anbefalet: ${fmt(lo)}–${fmt(hi)} kcal`}</small></div><button class="addm logb" data-add="${m}" aria-label="Tilføj til ${label}">Tilføj</button></div><div class="mbox">${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}<button type="button" class="addrow" data-add="${m}" aria-label="Tilføj mad til ${label}"><span>Tilføj mad</span><i aria-hidden="true">•••</i></button></div></div>`}).join("");
+  const [bg,icon]=ICONS[MEALICO[m]];
+  return `<div class="meal">
+   <button class="meal-add" type="button" data-add="${m}" aria-label="Tilføj til ${label}${es.length?", "+fmt(mk)+" kcal":""}">
+    <svg viewBox="0 0 48 48" class="meal-art" style="background:${bg}" aria-hidden="true">${icon}</svg>
+    <span>${label}${es.length?`<small>${fmt(mk)} kcal</small>`:""}</span>
+    <svg class="plus-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+   </button>
+   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}
+  </div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
   if(li.dataset.id===swDrag){sw.li=li;li.classList.add("on");swMove(li,"none");swPos(li,swDragTx)}
@@ -1520,7 +1502,7 @@ function renderWeek(){
  const max=Math.max(goal.k*1.25,...tot);
  const logged=tot.filter(x=>x>0);
  $("week").innerHTML=days.map((d,i)=>`<button class="c${tot[i]>goal.k?" over":""}${d===day?" sel":""}" data-day="${d}" aria-label="${d}: ${fmt(tot[i])} kcal"><div class="b" style="height:${tot[i]/max*100}%"></div><b>${tot[i]?fmt(tot[i]):"–"}</b><span>${parse(d).toLocaleDateString("da-DK",{weekday:"short"})}</span></button>`).join("")+`<div class="goal" style="bottom:calc(${goal.k/max} * (100% - 44px) + 44px)"><b>Mål ${fmt(goal.k)}</b></div>`;
- $("wavg").textContent=logged.length?`Gennemsnit ${fmt(logged.reduce((a,b)=>a+b,0)/logged.length)} kcal på de ${logged.length} dag${logged.length>1?"e":""}, du har registreret. Tryk på en dag for at åbne den.`:"De dage, du registrerer, vises her.";
+ $("wavg").textContent=logged.length?`Gennemsnit ${fmt(logged.reduce((a,b)=>a+b,0)/logged.length)} kcal · ${logged.length===1?"1 registreret dag":logged.length+" registrerede dage"}. Tryk på en dag for at åbne den.`:"De dage, du registrerer, vises her.";
 }
 
 // ---------- handlinger ----------
@@ -1588,32 +1570,44 @@ let noteT=null;
 $("dnote").addEventListener("input",()=>{clearTimeout(noteT);const d=day,v=$("dnote").value;noteT=setTimeout(()=>S().setNote(d,v.trim()).catch(()=>{}),600)});
 $("dnote").addEventListener("blur",()=>{clearTimeout(noteT);const v=$("dnote").value.trim();if(v!==(notes.get(day)||""))S().setNote(day,v).catch(()=>{})});
 // ugestrimmel: de sidste 60 dage, kan rulles tilbage; prik = dage med registreret mad
-const WD=["S","M","T","O","T","F","L"];
-let wkSig="";
-function renderStrip(today){
- const kd=new Map();for(const e of entries.values())kd.set(e.date,(kd.get(e.date)||0)+e.k*e.q);const has=new Set(kd.keys()),days=[];
- for(let i=59;i>=0;i--)days.push(shift(today,-i));
- const sig=today+day+goal.k+days.filter(d=>has.has(d)).map(d=>d+":"+Math.round(kd.get(d))).join();if(sig===wkSig)return;wkSig=sig;
- const el=$("wk"),keep=el.scrollLeft,same=el.dataset.day===day;el.dataset.day=day;
- el.innerHTML=days.map(d=>{const dt=parse(d);return `<button type="button" role="tab" data-day="${d}" aria-selected="${d===day}" class="${has.has(d)?"has":""}${d===today?" td":""}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"><i></i><span>${(document.documentElement.dataset.skin==="warm"?["Søn","Man","Tir","Ons","Tor","Fre","Lør"]:WD)[dt.getDay()]}</span><em class="cir"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.5" pathLength="100"/>${kd.get(d)>0?`<circle class="p" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${Math.max(2,Math.min(100,kd.get(d)/goal.k*100)).toFixed(1)} 100"${kd.get(d)>goal.k?' style="stroke:var(--sun)"':""}/>`:""}</svg><b>${dt.getDate()}</b></em></button>`}).join("");
- const sel=el.querySelector('[aria-selected="true"]');
- // samme dag: behold rulningen; ny dag: vis den valgte dag yderst til højre (eller så langt som muligt)
- el.scrollLeft=keep;
- if(same&&sel)return;
- if(sel&&keep>0){const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left>=c.left&&r.right<=c.right)return}
- const go=()=>{if(sel)el.scrollLeft=Math.max(0,sel.offsetLeft+sel.offsetWidth+16-el.clientWidth)};go();requestAnimationFrame(go);
+const WD=["Søn","Man","Tir","Ons","Tor","Fre","Lør"];
+function showSelectedDay(){
+ const el=$("wk"),sel=el.querySelector('[aria-pressed=true]');
+ if(!sel||!el.clientWidth)return;
+ const left=sel.offsetLeft,right=left+sel.offsetWidth;
+ if(left<el.scrollLeft-1||right>el.scrollLeft+el.clientWidth+1)el.scrollLeft=Math.max(0,right-el.clientWidth);
 }
-addEventListener("resize",()=>{const el=$("wk"),sel=el.querySelector('[aria-selected="true"]');if(!sel||!el.clientWidth)return;const r=sel.getBoundingClientRect(),c=el.getBoundingClientRect();if(r.left<c.left||r.right>c.right)el.scrollLeft=Math.max(0,sel.offsetLeft+sel.offsetWidth+16-el.clientWidth)});
+function renderStrip(today){
+ const el=$("wk"),has=new Set([...entries.values()].map(e=>e.date));
+ if(el.dataset.today!==today){
+  el.dataset.today=today;
+  el.innerHTML=Array.from({length:60},(_,i)=>{
+   const d=shift(today,i-59),dt=parse(d);
+   return `<button type="button" data-day="${d}" aria-label="${dt.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}"${d===today?' aria-current="date"':""}><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b></button>`;
+  }).join("");
+ }
+ for(const b of el.children){
+  b.setAttribute("aria-pressed",b.dataset.day===day);
+  b.classList.toggle("has",has.has(b.dataset.day));
+ }
+ if(el.dataset.day!==day){el.dataset.day=day;showSelectedDay()}
+}
+addEventListener("resize",showSelectedDay);
+$("findFood").onclick=openFoodSearch;
+$("scanNow").onclick=openScanner;
 $("gedit").onclick=()=>document.querySelector('.pill [data-s="goal"]').click();
 $("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!==day){day=b.dataset.day;render()}};
 $("today").onclick=()=>{day=key(new Date());render()};
-$("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render()}};
+$("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render();window.scrollTo(0,0)}};
 // ---------- faner ----------
+function openFoodSearch(){go("add");$("q").focus()}
+function openScanner(){go("add");$("t-scan").click()}
 let lastScreen="today";
 function go(k){
  if(k!=="add"){lastScreen=k}else{$("t-search").click()}
  document.body.classList.toggle("adding",k==="add");
  document.querySelectorAll(".screen").forEach(x=>x.hidden=x.id!=="s-"+k);
+ if(k==="today")showSelectedDay();
  document.querySelectorAll(".tabbar [data-s]").forEach(b=>b.dataset.s===k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  k==="add"?$("fab").setAttribute("aria-current","page"):$("fab").removeAttribute("aria-current");
  window.scrollTo(0,0);
@@ -1629,8 +1623,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("fab").getAttribute("aria-
 $("menu").onclick=e=>{
  const b=e.target.closest("[data-act]");if(!b)return;menu(false);
  const a=b.dataset.act;
- if(a==="food"){go("add");$("t-search").click();$("q").focus()}
- else if(a==="scan"){go("add");$("t-scan").click()}
+ if(a==="food")openFoodSearch();
+ else if(a==="scan")openScanner();
  else if(a==="weight"){go("weight");$("wtkg").focus()}
 };
 $("meals").onclick=e=>{
@@ -2160,7 +2154,7 @@ function healthImport(){
 healthImport();
 
 // ---------- tema ----------
-const SKINBG={warm:"#000000",navy:null,white:"#ffffff",red:"#000000"};
+const SKINBG={warm:"#faf8f4",navy:null,white:"#ffffff",red:"#000000"};
 function setSkin(t){
  if(!(t in SKINBG))t="navy";
  if(t==="navy")delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=t;
