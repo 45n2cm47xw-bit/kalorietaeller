@@ -7,12 +7,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalorier">
 <script>
-try{
- const config=JSON.parse(localStorage.getItem("kt-design")||"null");
- const color=config?.color||(localStorage.getItem("kt-look2")?localStorage.getItem("kt-skin"):"warm");
- if(["white","red","warm","plum","ice","sage"].includes(color))document.documentElement.dataset.skin=color;
- if(["horizon","tiles","compact"].includes(config?.layout))document.documentElement.dataset.look=config.layout;
-}catch{document.documentElement.dataset.skin="warm"}
+// Horisont er standard. Gemte valg i designvælgeren har forrang.
+(()=>{
+ let layout="horizon",color="plum";
+ try{
+  const saved=JSON.parse(localStorage.getItem("kt-design")||"null");
+  const legacy=localStorage.getItem("kt-look2")&&localStorage.getItem("kt-skin");
+  if(["classic","horizon","tiles","compact"].includes(saved?.layout)&&
+     ["warm","plum","ice","sage","navy","white","red"].includes(saved.color)){
+   layout=saved.layout;
+   color=saved.color;
+  }else if(["navy","red","white"].includes(legacy)){
+   layout="classic";
+   color=legacy;
+  }
+ }catch{}
+ if(layout!=="classic")document.documentElement.dataset.look=layout;
+ if(color!=="navy")document.documentElement.dataset.skin=color;
+})();
 </script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
 <title>Kalorietæller</title>
 <meta name="claude:search" content="En dansk kalorietæller og madlog. Registrér mad fordelt på måltider fra en liste med typiske danske fødevarer som rugbrød, leverpostej, skyr og frikadeller, scan en vares stregkode med kameraet, eller beskriv et måltid og få et skøn. Viser en ring for dagens kalorier, makroer, de sidste syv dage og en målberegner. Søg i over 1.400 danske fødevarer fra DTU og mærkevarer online. Har også en vægtlog med kurve og målvægt. A Danish calorie counter with barcode lookup, water tracker and weight log.">
@@ -732,7 +744,7 @@ body.designing :is(.tabbar,.toast){display:none}
  #looks{grid-column:1;grid-row:1}
 }
 </style>
-<meta name="kt-build" content="1797792358">
+<meta name="kt-build" content="1797792592">
 </head>
 <body>
 <div class="app">
