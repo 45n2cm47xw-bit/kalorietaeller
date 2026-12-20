@@ -99,10 +99,6 @@ label{font-size:13px;color:var(--mute);display:grid;gap:5px;font-weight:500}
 .pkhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 16px 14px;border-bottom:.5px solid var(--pkline)}
 .pkhd h3{font-size:21px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 .pks{display:block;font-size:14px;color:var(--pkmute);margin-top:4px}
-.pkpic{width:40px;height:40px;display:grid;place-items:center}
-.pkpic svg{width:38px;height:38px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pkpic svg{filter:var(--halo)}}
-:root[data-theme=dark] .pkpic svg{filter:var(--halo)}
 .pkrows{padding:6px 16px 8px}
 .pkr>span{color:var(--ink)}
 .pkr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px;font-size:16px;cursor:pointer}
@@ -381,9 +377,6 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .meal .it2 .s b{font-weight:700;margin-left:4px}
 .meal .it2 .s b:first-of-type{margin-left:0}
 .meal ul{border-top:0;margin-top:4px}
-.pkpic,#edpic{display:none}
-.pkhd{grid-template-columns:minmax(0,1fr)}
-#ed .hd{grid-template-columns:minmax(0,1fr) auto}
 /* søgning som MyFitnessPal */
 #s-add .aback{background:none;width:40px;height:40px;min-height:40px}
 .mealsel2 select{color:var(--ink);font-size:18px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
@@ -471,13 +464,17 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .meal .sdel{position:absolute;top:0;bottom:0;left:100%;width:100%;z-index:0;display:block;visibility:hidden;min-height:0;padding:0;border-radius:0;background:#ff3b30;background:light-dark(#ff3b30,#ff453a);color:#fff;font-size:16px;font-weight:600}
 .meal .sdel span{position:absolute;top:0;left:0;bottom:0;width:84px;display:flex;align-items:center;justify-content:center;transform:translate3d(-42px,0,0)}
 .meal li.sw.on .sdel,.meal li.sw.open .sdel{visibility:visible}
-/* madbilleder (Apples 3D-emoji på iPhone) */
-.emo{font-size:27px;line-height:1;width:36px;text-align:center;grid-row:1/3;align-self:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* Lokale 3D-ikoner. Den samme grafik bruges på alle enheder. */
+[data-art]::before{content:"";display:block;width:100%;height:100%;background:center/contain no-repeat}
+.emo{display:block;width:36px;height:36px;grid-row:1/3;align-self:center}
+#onlist button[data-o]{grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+#onlist .emo{grid-row:1}
+#ed .hd{grid-template-columns:44px minmax(0,1fr) auto;gap:12px}
+#edpic,.pkpic{display:block;width:44px;height:44px}
 .meal li.sw>button.it.it2{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
 .meal li.sw>button.it2 .n,.meal li.sw>button.it2 .s{grid-column:2}
 #flist .fr>button[data-f]{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;text-align:start}
 #flist .fr>button[data-f] b,#flist .fr>button[data-f] small{grid-column:2}
-#flist .fr .emo,.meal .it2 .emo{font-size:27px}
 .meal li.sw>button.it2 .n{-webkit-line-clamp:2}
 /* Madlog */
 :root[data-skin=warm]{
@@ -494,7 +491,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .daily{order:3}
 .weekly{order:4}
 #s-today{gap:14px;--label:var(--accent-text,var(--acc))}
-#s-today svg:not(.fruit,.meal-art,.horizon-art){fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#s-today svg:not(.fruit,.horizon-art){fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #s-today h1,#s-today h2{line-height:1.15;letter-spacing:-.04em;font-weight:750}
 .journal-head{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
 .journal-head>div{flex:1}
@@ -533,8 +530,8 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #meals .meal{border-radius:0;padding:0;box-shadow:none}
 .meal+.meal,.daily .dnote,#meals ul{border-top:1px solid var(--line)}
 #meals .meal-add{padding:10px 16px 10px 14px;display:flex;gap:13px;background:none;text-align:left;width:100%;border-radius:0;min-height:66px}
-.meal-art{width:45px;height:45px;border-radius:15px;flex:none;padding:5px}
-.meal-add>span{flex:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.meal-art{display:block;width:45px;height:45px;border-radius:15px;flex:none;padding:5px}
+.meal-add>span:not(.meal-art){flex:1;letter-spacing:-.02em;overflow-wrap:anywhere}
 .meal-add small{display:block;font-size:13px;letter-spacing:0;font-weight:450;margin-top:2px;color:var(--mute)}
 .meal-add .plus-icon{color:var(--label);width:34px;height:34px;flex:none;border-radius:50%;background:var(--tint);padding:7px}
 #meals ul{margin:0}
@@ -653,7 +650,7 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 [data-look=tiles] #meals{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 [data-look=tiles] #meals .meal:not(.tile-pair){grid-column:1/-1}
 [data-look=tiles] #meals .meal.tile-pair .meal-add{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;text-align:left;justify-items:start}
-[data-look=tiles] .meal.tile-pair .meal-add>span{grid-row:2;grid-column:1/-1;font-size:clamp(14px,4vw,16px)}
+[data-look=tiles] .meal.tile-pair .meal-add>span:not(.meal-art){grid-row:2;grid-column:1/-1;font-size:clamp(14px,4vw,16px)}
 [data-look=tiles] .meal-add .plus-icon{align-self:start;width:30px;height:30px}
 [data-look=tiles] .meal-art{border-radius:50%}
 [data-look=tiles] .meal:nth-child(1){--pastel:#ffcf77}
@@ -686,7 +683,7 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 [data-look=compact] .section-top{margin:0 2px}
 [data-look=compact] .section-top h2{font-size:18px}
 [data-look=compact] #meals .meal-add{min-height:50px;padding:8px 12px;gap:10px;font-size:15px}
-[data-look=compact] #meals .meal-add>span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+[data-look=compact] #meals .meal-add>span:not(.meal-art){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 [data-look=compact] .meal-add .plus-icon{width:30px;height:30px;border-radius:9px;padding:5px}
 [data-look=compact] .meal-art{width:30px;height:30px;padding:3px;border-radius:9px}
 [data-look=compact] .daily :is(.lrow,.dnote){padding:8px 12px;min-height:48px;gap:5px}
@@ -744,7 +741,8 @@ body.designing :is(.tabbar,.toast){display:none}
  #looks{grid-column:1;grid-row:1}
 }
 </style>
-<meta name="kt-build" content="1797792592">
+<link rel="stylesheet" href="food-3d.css?v=1">
+<meta name="kt-build" content="1797792827">
 </head>
 <body>
 <div class="app">
@@ -990,7 +988,7 @@ body.designing :is(.tabbar,.toast){display:none}
 <div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 20.000 danske fødevarer og varer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
     <div class="pkpage" id="pick" role="dialog" aria-labelledby="pkttl" hidden>
      <header class="pkbar"><button type="button" class="pkback" id="pkx" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="pkttl">Tilføj fødevare</h2><button type="button" class="pkgo" id="pkadd">Indfør</button></header>
-     <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" id="pkpic"></span></div>
+     <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" aria-hidden="true" id="pkpic"></span></div>
      <div class="pkrows">
       <label class="pkr"><span id="pkulbl">Portionsstørrelse</span><select id="pkunit"></select></label>
       <label class="pkr"><span id="pkglbl">Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"></label>
@@ -1045,7 +1043,7 @@ body.designing :is(.tabbar,.toast){display:none}
 <div class="scrim" id="edscrim" hidden style="z-index:24"></div>
 <div class="prod sheet" id="ed" role="dialog" aria-label="Ret vare" hidden>
  <div class="grab"></div>
- <div class="hd"><span class="pic" id="edpic"></span><div><h3 id="edn">Vare</h3><span class="note" style="margin:2px 0 0;display:block" id="eds"></span></div><button type="button" class="pkx" id="edx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+ <div class="hd"><span class="pic" aria-hidden="true" id="edpic"></span><div><h3 id="edn">Vare</h3><span class="note" style="margin:2px 0 0;display:block" id="eds"></span></div><button type="button" class="pkx" id="edx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
  <div class="row2" style="align-items:end">
   <label><span id="edql">Antal portioner</span><input id="edq" type="text" min="0.25" step="0.25" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
   <div><span class="note" style="margin:0" id="edm"></span><div class="total" id="edt">0 kcal</div></div>
@@ -1329,7 +1327,7 @@ const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"S
 "McDonald's Kanelsnegl":80,"McDonald's Pommes Frites, lille":80,"McDonald's Pommes Frites, mellem":114,"McDonald's Pommes Frites, stor":150,"McDonald's McFlurry Daim":180,"Five Guys BLT":180,"Five Guys Grillet ost (sandwich)":115,"Five Guys Grøn sandwich":220,"Five Guys Grøn sandwich med ost":240};
 for(const a of [FOODS,MCD,FG])for(const f of a)if(!f.g&&!f.per100&&ESTG[f.n]){f.g=ESTG[f.n];f.ge=1}
 
-const MEALICO={Breakfast:"bowl",Lunch:"salad",Dinner:"plate",Snacks:"banana"};
+const MEALICO={Breakfast:["#fff0cf","🥞"],Lunch:["#dcf6dd","🥗"],Dinner:["#e8e4fa","🍝"],Snacks:["#ffe1ef","🍇"]};
 const MEALS=[["Breakfast","Morgenmad"],["Lunch","Frokost"],["Dinner","Aftensmad"],["Snacks","Mellemmåltider"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1384,64 +1382,6 @@ const S=()=>store||local;
 // ---------- visning ----------
 function dayEntries(k){return [...entries.values()].filter(e=>e.date===k).sort((a,b)=>a.t-b.t)}
 function totals(list){return list.reduce((s,e)=>(s.k+=e.k*e.q,s.p+=e.p*e.q,s.c+=e.c*e.q,s.f+=e.f*e.q,s),{k:0,p:0,c:0,f:0})}
-// Tegnede madikoner (48×48, tykke konturer). Hver: [baggrundsfarve, svg-indhold]
-const ICO_O='stroke="#1b1b1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
-const ICONS={
-bowl:["#cfeaff",`<path d="M6 22h36c0 10-8 17-18 17S6 32 6 22z" fill="#5fb8ff" ${ICO_O}/><ellipse cx="24" cy="22" rx="18" ry="4.5" fill="#fffaf0" ${ICO_O}/><path d="M29 21l8-13" ${ICO_O} fill="none"/><ellipse cx="37.6" cy="7.4" rx="2.6" ry="3.6" transform="rotate(32 37.6 7.4)" fill="#d9dde3" ${ICO_O}/><path d="M11 28c1 3 3 5 6 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`],
-bread:["#ffe2bf",`<path d="M10 21c-3-1-4.5-4-3.5-7C8 9.5 14 7 24 7s16 2.5 17.5 7c1 3-.5 6-3.5 7v18c0 1.5-1 2.5-2.5 2.5h-23C11 41.5 10 40.5 10 39z" fill="#8a552a" ${ICO_O}/><path d="M15 22c-2 0-3-1.6-2.2-3.4C14 16 18 14.5 24 14.5s10 1.5 11.2 4.1c.8 1.8-.2 3.4-2.2 3.4v14H15z" fill="#b9814a"/><circle cx="19" cy="25" r="1.3" fill="#5e3517"/><circle cx="27" cy="22" r="1.3" fill="#5e3517"/><circle cx="24" cy="30" r="1.3" fill="#5e3517"/><circle cx="30" cy="31" r="1.3" fill="#5e3517"/><circle cx="18" cy="33" r="1.3" fill="#5e3517"/>`],
-burger:["#ffe0a8",`<path d="M8 22c0-8.5 7-14 16-14s16 5.5 16 14z" fill="#f2a23a" ${ICO_O}/><path d="M6 24.5h36l-3 3.2-3-2.2-3 3-3-2.2-3 3-3-2.2-3 3-3-2.2-3 3-3-2.2-3 3z" fill="#6cc04a" ${ICO_O}/><rect x="7" y="28" width="34" height="7" rx="3.5" fill="#7a3d1c" ${ICO_O}/><path d="M9 28l6 5 5-5 6 5 5-5 6 5 3-5z" fill="#ffd23f" ${ICO_O}/><path d="M8 36.5h32v1.5c0 3-2 4.5-5 4.5H13c-3 0-5-1.5-5-4.5z" fill="#f2a23a" ${ICO_O}/><ellipse cx="18" cy="14" rx="1.4" ry=".9" fill="#fff6dc"/><ellipse cx="25" cy="12" rx="1.4" ry=".9" fill="#fff6dc"/><ellipse cx="31" cy="16" rx="1.4" ry=".9" fill="#fff6dc"/><ellipse cx="22" cy="18" rx="1.4" ry=".9" fill="#fff6dc"/>`],
-fries:["#ffd6d3",`<rect x="13" y="9" width="5" height="18" rx="1.5" transform="rotate(-8 15 18)" fill="#ffd23f" ${ICO_O}/><rect x="19.5" y="6" width="5" height="20" rx="1.5" fill="#ffd23f" ${ICO_O}/><rect x="26" y="8" width="5" height="19" rx="1.5" transform="rotate(6 28 17)" fill="#ffd23f" ${ICO_O}/><rect x="31" y="12" width="5" height="15" rx="1.5" transform="rotate(14 33 19)" fill="#ffd23f" ${ICO_O}/><path d="M10 22h28l-3.5 19.5c-.2 1-1 1.5-2 1.5H15.5c-1 0-1.8-.5-2-1.5z" fill="#ff4f45" ${ICO_O}/><path d="M18 30c2 3 10 3 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`],
-chicken:["#ffe3c4",`<path d="M20.5 27.5l-8 8" stroke="#1b1b1f" stroke-width="8" stroke-linecap="round"/><path d="M20.5 27.5l-8 8" stroke="#fffaf0" stroke-width="3.6" stroke-linecap="round"/><circle cx="9.5" cy="34.5" r="3.4" fill="#fffaf0" ${ICO_O}/><circle cx="13.5" cy="38.5" r="3.4" fill="#fffaf0" ${ICO_O}/><path d="M12.4 35.6l1-1" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><ellipse cx="29" cy="19" rx="13" ry="10.5" transform="rotate(-40 29 19)" fill="#e08a32" ${ICO_O}/><path d="M24 12c3-2 7-2 9 0" stroke="#ffc27a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`],
-apple:["#ffd9d6",`<path d="M24 15c-3-3-12-3.5-14 5-2 9 4 21 10 21 2 0 3-1 4-1s2 1 4 1c6 0 12-12 10-21-2-8.5-11-8-14-5z" fill="#ff4f45" ${ICO_O}/><path d="M24 15c0-3 1-6.5 3-8.5" ${ICO_O} fill="none"/><path d="M27 10c3-3.5 8.5-3.5 10 0-3 3.5-8 3.5-10 0z" fill="#6cc04a" ${ICO_O}/><path d="M15 21c-1 2-1 4 0 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>`],
-berry:["#ffd6dc",`<path d="M24 15c-10 0-16 5-14 13 2 7 8 13 14 13s12-6 14-13c2-8-4-13-14-13z" fill="#ff3d57" ${ICO_O}/><path d="M15 15l4 3 5-5 5 5 4-3-2 6H17z" fill="#6cc04a" ${ICO_O}/><g fill="#ffe37a"><ellipse cx="18" cy="26" rx="1" ry="1.5"/><ellipse cx="24" cy="24" rx="1" ry="1.5"/><ellipse cx="30" cy="26" rx="1" ry="1.5"/><ellipse cx="21" cy="32" rx="1" ry="1.5"/><ellipse cx="27" cy="32" rx="1" ry="1.5"/><ellipse cx="24" cy="37" rx="1" ry="1.5"/></g>`],
-blueberry:["#dcdcff",`<circle cx="17" cy="28" r="9" fill="#4a55c9" ${ICO_O}/><circle cx="31" cy="28" r="9" fill="#5b66e0" ${ICO_O}/><circle cx="24" cy="17" r="9" fill="#4f5bd6" ${ICO_O}/><path d="M22 15l2 2 2-2M15 26l2 2 2-2M29 26l2 2 2-2" stroke="#1b1b1f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20.5" cy="13.5" r="1.6" fill="#fff" opacity=".8"/>`],
-banana:["#fff3b0",`<path d="M9 13c-2 13 6 25 20 26 6 .5 11-2 12-4-1-1-3-1-4-.5-12 3-20-6-21-19 0-2-1-4-3-4-2 0-3 .5-4 1.5z" fill="#ffd23f" ${ICO_O}/><path d="M9 13l-1-4 4 1" ${ICO_O} fill="#7a5a2a"/><path d="M15 18c1 8 6 14 13 16" stroke="#fff6c8" stroke-width="2.4" fill="none" stroke-linecap="round"/>`],
-glass:["#d8f0ff",`<path d="M13 7h22l-3 33c-.1 1.2-1 2-2.2 2H18.2c-1.2 0-2.1-.8-2.2-2z" fill="#f2fbff" ${ICO_O}/><path d="M14.4 19h19.2l-2 21H16.4z" fill="#ffae2b"/><path d="M13 7h22l-3 33c-.1 1.2-1 2-2.2 2H18.2c-1.2 0-2.1-.8-2.2-2z" fill="none" ${ICO_O}/><path d="M27 4l-3 26" stroke="#1b1b1f" stroke-width="5.6" stroke-linecap="round"/><path d="M27 4l-3 26" stroke="#ff5a9a" stroke-width="2.2" stroke-linecap="round"/><path d="M18 23v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`],
-milk:["#e6f2ff",`<path d="M14 15l4-7h12l4 7v25c0 1.2-.8 2-2 2H16c-1.2 0-2-.8-2-2z" fill="#fff" ${ICO_O}/><path d="M14 15h20" ${ICO_O}/><rect x="17" y="22" width="14" height="10" rx="2" fill="#5fb8ff" ${ICO_O}/><path d="M20 27c2-2 6-2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`],
-coffee:["#f2e1cf",`<path d="M35 21h3c3 0 5 2 5 5s-2 5-5 5h-4" fill="none" ${ICO_O}/><path d="M8 17h28v13c0 7-5.5 11-14 11S8 37 8 30z" fill="#fffaf0" ${ICO_O}/><ellipse cx="22" cy="17" rx="14" ry="3.4" fill="#6b3a1e" ${ICO_O}/><path d="M17 11c-2-2 2-4 0-6M23 11c-2-2 2-4 0-6M29 11c-2-2 2-4 0-6" stroke="#8d8d93" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
-egg:["#fff2c2",`<path d="M24 7c8 0 10 6 14.5 8.5s6 8 2 13-6 11.5-15 11.5S10.5 37 8 32.5s-2-11 2-15S16 7 24 7z" fill="#fff" ${ICO_O}/><circle cx="23" cy="24" r="7.5" fill="#ffc21a" ${ICO_O}/><circle cx="20.5" cy="21.5" r="2" fill="#fff" opacity=".9"/>`],
-cheese:["#fff0b3",`<path d="M5 31l29-17 9 6v17H5z" fill="#ffd23f" ${ICO_O}/><path d="M5 31h38" ${ICO_O}/><circle cx="15" cy="36" r="2.2" fill="#f0b400"/><circle cx="28" cy="35" r="3" fill="#f0b400"/><circle cx="37" cy="27" r="1.8" fill="#f0b400"/><circle cx="23" cy="26" r="2" fill="#f0b400"/>`],
-fish:["#d3ecff",`<path d="M6 24c6-9 18-12.5 28-6l8.5-6.5v25L34 30c-10 6.5-22 3-28-6z" fill="#5fb8ff" ${ICO_O}/><circle cx="14" cy="22" r="2.2" fill="#1b1b1f"/><path d="M22 18c2 4 2 8 0 12" stroke="#1b1b1f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 28c3 2 6 3 9 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>`],
-potato:["#f3e0c6",`<path d="M10 20c2-9 14-13 23-9s10 15 4 22-20 9-25 2c-3-4-3-10-2-15z" fill="#d6a062" ${ICO_O}/><g fill="#9b6a35"><circle cx="18" cy="19" r="1.5"/><circle cx="29" cy="17" r="1.3"/><circle cx="25" cy="27" r="1.5"/><circle cx="33" cy="28" r="1.3"/><circle cx="17" cy="31" r="1.3"/></g>`],
-carrot:["#ffe0c7",`<path d="M33 15L9.5 39.5c-.8.8.1 2 1 1.4L37 19z" fill="#ff8a2a" ${ICO_O}/><path d="M33 15c-1-4 0-8 3-10 1 3 1 6 0 8 2-3 6-4 9-3-1 4-5 6-8 6 3 0 6 2 7 5-4 1-8 0-10-3z" fill="#6cc04a" ${ICO_O}/><path d="M19 28l3 2M24 23l3 2M15 33l2.5 1.5" stroke="#1b1b1f" stroke-width="2" stroke-linecap="round"/>`],
-salad:["#dff5d3",`<path d="M6 24h36c0 9.5-8 17-18 17S6 33.5 6 24z" fill="#fff" ${ICO_O}/><path d="M9 24c-1-5 3-8 7-6 1-4 6-6 9-3 3-3 9-2 10 2 4-1 7 3 5 7z" fill="#6cc04a" ${ICO_O}/><circle cx="19" cy="21" r="3" fill="#ff4f45" ${ICO_O}/><circle cx="30" cy="20" r="2.6" fill="#ffd23f" ${ICO_O}/>`],
-cake:["#ffd9e8",`<path d="M12 26h24l-3 15H15z" fill="#ff8fb1" ${ICO_O}/><path d="M17 27l1.2 13M24 27v13M31 27l-1.2 13" stroke="#1b1b1f" stroke-width="2" stroke-linecap="round"/><path d="M10 26c0-6 4-9.5 8-9.5 1-4 4-6 6-6s5 2 6 6c4 0 8 3.5 8 9.5z" fill="#fff6ea" ${ICO_O}/><circle cx="24" cy="9" r="3.4" fill="#ff3d57" ${ICO_O}/><g fill="#5fb8ff"><rect x="15" y="20" width="3" height="1.6" rx=".8" transform="rotate(-30 16 21)"/><rect x="28" y="19" width="3" height="1.6" rx=".8" transform="rotate(25 29 20)"/></g><g fill="#ffd23f"><rect x="21" y="22" width="3" height="1.6" rx=".8" transform="rotate(15 22 23)"/><rect x="31" y="23" width="3" height="1.6" rx=".8"/></g>`],
-icecream:["#e9e0ff",`<path d="M15 22l9 20 9-20z" fill="#f2b765" ${ICO_O}/><path d="M18 26l11 0M20 31l7 0" stroke="#b97a2a" stroke-width="2" stroke-linecap="round"/><path d="M13 22c-2-6 2-11 7-10 1-4 7-6 10-2 4 0 7 5 5 12z" fill="#ff9fc3" ${ICO_O}/><path d="M19 16c2-1 4-1 5 1" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
-pizza:["#ffe9b0",`<path d="M7 12c11-4.5 23-4.5 34 0L24 43z" fill="#ffd23f" ${ICO_O}/><path d="M7 12c11-4.5 23-4.5 34 0l-2 4.5c-10-3.5-20-3.5-30 0z" fill="#e08a32" ${ICO_O}/><circle cx="19" cy="21" r="3" fill="#ff4f45" ${ICO_O}/><circle cx="29" cy="22" r="2.6" fill="#ff4f45" ${ICO_O}/><circle cx="24" cy="31" r="2.6" fill="#ff4f45" ${ICO_O}/>`],
-choc:["#ead7c8",`<rect x="11" y="7" width="26" height="34" rx="3" fill="#6b3a1e" ${ICO_O}/><path d="M11 20h26M11 30h26M24 7v34" stroke="#4a240f" stroke-width="2.2"/><path d="M11 24l26-12v29H14c-1.6 0-3-1.4-3-3z" fill="#e94b3c" ${ICO_O}/><path d="M17 33l14-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`],
-meat:["#ffd9d3",`<path d="M9 22c0-9 9-14 18-13s14 7 13 15-8 14-18 13S9 31 9 22z" fill="#e9505a" ${ICO_O}/><path d="M16 21c2-5 9-7 14-4" stroke="#fff3e8" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="26" rx="3.5" ry="3" fill="#fff3e8" ${ICO_O}/>`],
-plate:["#e6e6ee",`<circle cx="24" cy="25" r="15" fill="#fff" ${ICO_O}/><circle cx="24" cy="25" r="9.5" fill="#f1f1f6" ${ICO_O}/><path d="M5 9v9c0 2 1 3 2.5 3V40M8.5 9v8M3 9v8" ${ICO_O} fill="none"/><path d="M44 9c-3 1.5-4 6-4 10 0 2 1 3 3 3v18" ${ICO_O} fill="#fff"/>`]
-};
-// vælg ikon ud fra navnet
-const ICON_RULES=[
-["burger",/burger|mc ?chicken|mccrispy|big ?mac|cheeseburger|hamburger|maxoumi|mcfeast|mc ?wrap|wrap|sandwich|maxburger|original|frisco|triple cheese|classic '68|tasty|plant beef|pita|hotdog|hot dog|cheese dog|bacon dog/],
-["fries",/pommes|frites|fritter|fries|potato bites|løgringe/],
-["chicken",/kylling|chicken|nugget|wings|tenders|strips|kalkun|\band\b|andebryst/],
-["fish",/fisk|laks|tun|sild|makrel|rejer|torsk|rødspætte|fish/],
-["meat",/oksekød|svinekød|bøf|kød|frikadelle|flæsk|pølse|bacon|skinke|leverpostej|rullepølse|spegepølse|hakket|steak|kotelet|lam/],
-["egg",/æg\b|æg,|omelet|røræg/],
-["cheese",/\bost\b|ost,|cheddar|mozzarella|feta|parmesan|brie|smøreost/],
-["bowl",/skyr|yoghurt|ymer|havregryn|grød|müsli|musli|granola|cornflakes|kvark|a38|cheerios|bowl/],
-["choc",/flødebolle|romkugle/],
-["bread",/brød|rundstykke|bolle|toast|knækbrød|bagel|croissant|tortilla|pita|wienerbrød|kanelsnegl/],
-["coffee",/kaffe|latte|cappuccino|espresso|\bte\b|the,/],
-["milk",/mælk|kakao|kærnemælk|letmælk|sødmælk|skummetmælk/],
-["glass",/juice|sodavand|cola|læskedrik|øl|pilsner|vin|saft|smoothie|shake|drik|vand|energidrik|monster|red bull|lemonade|cider/],
-["icecream",/\bis\b|is,|flødeis|mcflurry|sundae|softice|milkshake/],
-["choc",/chokolade|slik|bolsje|lakrids|snickers|mars|twix|marabou|vingummi|kiks|småkage|cookie/],
-["cake",/kage|muffin|cupcake|donut|tærte|lagkage|brownie|dessert|creme|budding|pandekage|vaffel/],
-["pizza",/pizza|lasagne|pasta|spaghetti|nudler/],
-["blueberry",/blåbær|solbær|brombær|vindruer|druer/],
-["berry",/jordbær|hindbær|kirsebær|bær|tranebær/],
-["banana",/banan/],
-["apple",/æble|pære|appelsin|frugt|mandarin|kiwi|mango|ananas|melon|fersken|blomme|nektarin|citron|rosin|dadel/],
-["potato",/kartof|kartofl/],
-["salad",/salat|spinat|kål|broccoli|blomkål|agurk|tomat|peberfrugt|løg|grønt|ærter|bønner|majs|svampe|squash|aubergine|avocado|asparges|selleri|rødbede|porre/],
-["carrot",/gulerod|gulerødder|pastinak|grønsag/]
-];
-function iconFor(name){const n=" "+String(name).toLowerCase()+" ";for(const [k,re] of ICON_RULES)if(re.test(n))return k;return "plate"}
-function iconSvg(name){const [bg,svg]=ICONS[iconFor(name)];return {bg,svg:`<svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg>`}}
-
 const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
 // del et gemt navn op i titel, mængde og kæde: "Rugbrød, 1 skive (50 g)" -> Rugbrød / 1 skive · 50 g
 function splitName(n){
@@ -1450,10 +1390,98 @@ function splitName(n){
  for(let i=0;i<3;i++){const m=t.match(/(?:,\s*|\s*\()([^,()]*\d[^,()]*?(?:g|ml|cl|l|stk\.?|skive|skiver|kop|portion|glas|st)\b[^,()]*)\)?$/i);if(!m||m.index<2)break;amt.unshift(m[1].trim());t=t.slice(0,m.index).trim()}
  return {t,amt:amt.join(" · "),chain};
 }
-// stryg-for-at-slette: åben række, rækker der er ved at forsvinde, og en række der skal glide ind igen (fortryd)
-// vælg et madbillede ud fra navnet; mere specifikke ord står først
-const EMO=[["kaffe|espresso|cappuccino|latte|americano","☕"],["\\bte\\b|\\bthe\\b|chai","🍵"],["cola|sodavand|læskedrik|fanta|sprite|pepsi","🥤"],["energidrik|red bull|monster","⚡"],["øl\\b|pilsner|lager|\\bale\\b","🍺"],["vin\\b|rødvin|hvidvin","🍷"],["kokosvand|coconut","🥥"],["juice|saft|smoothie","🧃"],["vand\\b|water","💧"],["mælk|milk|mandel.*drik|havredrik|kakao|chocomilk|cacao|ohne zucker","🥛"],["skyr|yoghurt|ymer|kefir|kvark|a38|tykmælk|creme fraiche","🥣"],["smør|butter|lurpak|kærgården","🧈"],["kylling|chicken|nugget|kalkun|mcchicken","🍗"],["(^|[^a-zæøå])æg(?![a-zæøå])|æggen|\\begg|omelet|røræg|spejlæg","🥚"],["bacon","🥓"],["burger|big tasty|cheeseburger|hamburger|bacon king|max burger","🍔"],["pommes|fries|frites|chips","🍟"],["pizza","🍕"],["hotdog|pølse|polse","🌭"],["sushi|maki|nigiri","🍣"],["laks|tun|torsk|fisk|rejer|makrel|sild|salmon|tuna|fish","🐟"],["bøf|oksekød|okse|steak|kød\\b|svinekød|frikadelle|flæsk|hakket|lam|kebab|leverpostej|pålæg|skinke|spegepølse|salami","🥩"],["pasta|spaghetti|lasagne|makaroni|nudler|noodle|drelli|fusilli|penne|tagliatelle","🍝"],["ris\\b|risotto|rice","🍚"],["kartof|potato|kartofl","🥔"],["burrito|wrap|tortilla|taco","🌯"],["sandwich|toast|panini","🥪"],["\\bost\\b|\\boste|cheese(?!burger)|feta|mozzarella|parmesan|brie|hytteost","🧀"],["rugbrød|brød|bolle|baguette|toastbrød|knækbrød|croissant|wienerbrød|bread","🍞"],["havregryn|müsli|musli|granola|cornflakes|cereal|grød|porridge","🥣"],["pandekage|pancake|vaffel|waffle","🥞"],["kage|cake|muffin|brownie|cookie|kiks|småkage|donut","🍰"],["chokolade|chocolate|snickers|mars|twix|kitkat|marabou","🍫"],["slik|vingummi|lakrids|bolsjer|haribo|candy","🍬"],["is\\b|ice cream|softice|mcflurry|sundae|magnum","🍦"],["popcorn","🍿"],["nødder|mandler|cashew|peanut|jordnød|hasselnød|valnød","🥜"],["banan|banana","🍌"],["æble|apple","🍎"],["pære|pear","🍐"],["appelsin|orange|mandarin|clementin","🍊"],["citron|lemon|lime","🍋"],["jordbær|strawberr","🍓"],["blåbær|hindbær|brombær|bær|berr","🫐"],["vindrue|druer|grape","🍇"],["vandmelon|melon","🍉"],["ananas|pineapple","🍍"],["kiwi","🥝"],["fersken|nektarin|peach","🍑"],["mango","🥭"],["avocado","🥑"],["tomat|tomato","🍅"],["agurk|cucumber","🥒"],["gulerod|gulerød|carrot","🥕"],["broccoli","🥦"],["majs|corn","🌽"],["peber|paprika|pepper","🫑"],["løg|onion","🧅"],["salat|salad|spinat|grønkål|kål","🥗"],["suppe|soup","🍲"],["proteinbar|bar\\b|barre","🍫"],["protein|shake|whey","🥤"],["sovs|sauce|dressing|ketchup|mayo|remoulade","🥫"]].map(([k,e])=>[new RegExp(k,"i"),e]);
-function foodEmo(n){const t=String(n).replace(/^(McDonald's|Five Guys|Max) /,"");for(const [r,e] of EMO)if(r.test(t))return e;return "🍽️"}
+// Mere specifikke navne først. Kun faste ikoner bruges i HTML.
+const FOOD_ART=[
+ ["☕",/kaffe|espresso|cappuccino|latte|americano|coffee/],
+ ["🍵",/\bte\b|\bthe\b|chai|\btea\b|matcha/],
+ ["🥤",/cola|sodavand|læskedrik|fanta|sprite|pepsi|energidrik|red bull|monster|milkshake|slush/],
+ ["🍺",/øl\b|pilsner|\blager\b|\bale\b/],
+ ["🍷",/vin\b|rødvin|hvidvin/],
+ ["🥥",/kokos|coconut/],
+ ["🧃",/juice|saft|smoothie/],
+ ["💧",/vand\b|water/],
+ ["🥣",/skyr|yogh?urt|ymer|kefir|kvark|a38|tykmælk|creme fraiche|koldskål|risalamande|øllebrød|havregryn|oatmeal|müsli|musli|granola|cornflakes|cereal|grød|porridge/],
+ ["🍫",/proteinbar|mælkechokolade|pålægschokolade|romkugle|flødebolle|mørk chokolade/],
+ ["🍦",/ice cream|softice|mcflurry|sundae|magnum|flødeis|ispind|isvaffel|\bis\b/],
+ ["🥛",/mælk|milk|mandel.*drik|havredrik|kakao|chocomilk|cacao/],
+ ["🥪",/sandwich|\bblt\b|smørrebrød|toast(?!brød)|panini/],
+ ["🥜",/peanut|jordnød|nødder|mandler|cashew|hasselnød|valnød/],
+ ["🌭",/cheese dog|bacon dog/],
+ ["🍟",/cheese fries/],
+ ["🥩",/burgerbøf/],
+ ["🍞",/hotdog-bolle/],
+ ["🧀",/\bost\b|\boste|smøreost|cheese(?!burger| chicken)|feta|mozzarella|parmesan|brie|hytteost|cheddar/],
+ ["🧈",/smør|butter|lurpak|kærgården/],
+ ["🥞",/pandekage|pancake|æbleskiv/],
+ ["🧇",/vaffel|waffle/],
+ ["🥐",/croissant|wienerbrød|tebirkes|kanelsnegl|spandauer/],
+ ["🍩",/donut|doughnut/],
+ ["🍪",/cookie|kiks|småkage|kammerjunk/],
+ ["🧁",/muffin|cupcake/],
+ ["🍰",/kage|cake|brownie|tærte/],
+ ["🍯",/honning|honey/],
+ ["🍿",/popcorn/],
+ ["🍕",/pizza/],
+ ["🍱",/bento/],
+ ["🍣",/sushi|maki|nigiri/],
+ ["🍜",/nudler|noodle|ramen|udon/],
+ ["🍛",/karry|curry/],
+ ["🍝",/pasta|spaghetti|lasagne|makaroni|drelli|fusilli|penne|tagliatelle/],
+ ["🌯",/burrito|wrap|tortilla/],
+ ["🥙",/pita|falafel|kebab|shawarma/],
+ ["🥗",/salat|salad|coleslaw/],
+ ["🍲",/suppe|soup|biksemad|gryderet/],
+ ["🍟",/pommes|fries|frites|fritter|chips|potato bites|løgringe/],
+ ["🥩",/hamburgerryg|rullepølse|spegepølse/],
+ ["🌭",/hot ?dog|pølse|polse/],
+ ["🍞",/burgerbolle|rugbrød|brød|rundstykke|bolle|knækbrød|bread/],
+ ["🍔",/burger|big tasty|big mac|bigmac|mcchicken|mccrispy|tasty cheese chicken|frisco|bacon king|whopper|quarter pounder|double cheese/],
+ ["🍗",/kylling|chicken|nugget|kalkun|wings|tenders|andebryst/],
+ ["🌮",/taco/],
+ ["🍳",/omelet|røræg|spejlæg|fried egg/],
+ ["🥚",/(^|[^a-zæøå])æg(?![a-zæøå])|ægge|\begg/],
+ ["🥓",/bacon/],
+ ["🍤",/reje|shrimp|prawn/],
+ ["🐟",/laks|\btun|torsk|fisk|makrel|sild|salmon|fish/],
+ ["🥩",/bøf|oksekød|okse|steak|kød\b|svinekød|frikadelle|flæsk|hakket|lamme|\blam\b|leverpostej|pålæg|skinke|salami|roastbeef|kotelet/],
+ ["🍚",/ris\b|risotto|rice/],
+ ["🍠",/søde? kartof|sweet potato/],
+ ["🥔",/kartof|potato/],
+ ["🥖",/baguette|flute/],
+ ["🥯",/bagel/],
+ ["🥨",/pretzel|kringle/],
+ ["🍫",/chokolade|chocolate|snickers|mars\b|twix|kitkat|marabou|bar\b|barre/],
+ ["🍬",/slik|vingummi|lakrids|bolsjer|haribo|candy|skittles/],
+ ["🥤",/protein|shake|whey/],
+ ["🥫",/sovs|sauce|dressing|ketchup|mayo|remoulade|sennep|relish|aioli|bearnaise/],
+ ["🍌",/banan/],["🍎",/æble|\bapple/],["🍐",/pære|\bpear/],
+ ["🍊",/appelsin|orange|mandarin|clementin/],["🍋",/citron|lemon|lime/],
+ ["🍒",/kirsebær|cherr/],["🍓",/jordbær|strawberr|hindbær|raspberr/],
+ ["🫐",/blåbær|brombær|bær|berr/],["🍇",/vindrue|druer|grape|rosin/],
+ ["🍉",/vandmelon|watermelon/],["🍈",/melon/],
+ ["🍍",/ananas|pineapple/],["🥝",/kiwi/],["🍑",/fersken|nektarin|peach/],
+ ["🥭",/mango/],["🥑",/avocado/],["🍅",/tomat/],["🥒",/agurk|cucumber|pickles/],
+ ["🥕",/gulerod|gulerød|carrot/],["🥦",/broccoli/],["🌽",/majs|corn/],
+ ["🫑",/peberfrugt|paprika|bell pepper/],["🌶️",/chili|jalapeño|cajun-krydderi/],["🧄",/hvidløg|garlic/],
+ ["🧅",/løg|onion/],["🥬",/spinat|grønkål|kål|grøntsag|lettuce/],
+ ["🍆",/aubergine|eggplant/],["🫘",/bønne|bønner|beans|linser|kikært/],
+ ["🫒",/oliven|olive/],["🥟",/dumpling|gyoza/],["🍄",/champignon|svamp|mushroom/]
+];
+function foodArt(name){
+ if(/^max /i.test(name)){
+  if(/fries/i.test(name))return "🍟";
+  if(/caesar bowl/i.test(name))return "🥗";
+  if(/krydda/i.test(name))return "🌶️";
+  if(/dip|sweet & sour|sourcream|ranch|hot creole|green & garlic|barbeque|brooklyn tribute/i.test(name))return "🥫";
+  if(/crispy supreme|maxoumi|original|grand chicken|grilled chicken|chicken jr|crispy chicken|fish deluxe|cheese 'n' bacon|triple cheese|classic '68/i.test(name))return "🍔";
+ }
+ const text=String(name).toLowerCase().replace(/^(mcdonald's|five guys|max) /,"");
+ for(const [icon,pattern] of FOOD_ART)if(pattern.test(text))return icon;
+ return "🍽️";
+}
+function foodPicture(name){
+ return `<span aria-hidden="true" class="emo" data-art="${foodArt(name)}"></span>`;
+}
 let animDay=null,swOpen=null,rowIn=null;const swHide=new Set(),SWW=84,sw={li:null,pid:0,x0:0,y0:0,tx0:0,lock:"",lx:0,lt:0,vx:0};
 function render(){
  const today=key(new Date());
@@ -1492,14 +1520,14 @@ function render(){
  $("meals").innerHTML=MEALS.map(([m,label],index)=>{
   const tilePair=!occupied.has(m)&&!occupied.has(MEALS[index%2?index-1:index+1]?.[0]);
   const es=list.filter(e=>e.meal===m),mk=totals(es).k;
-  const [bg,icon]=ICONS[MEALICO[m]];
+  const [bg,icon]=MEALICO[m];
   return `<div class="meal${tilePair?" tile-pair":""}">
    <button class="meal-add" type="button" data-add="${m}" aria-label="Tilføj til ${label}${es.length?", "+fmt(mk)+" kcal":""}">
-    <svg viewBox="0 0 48 48" class="meal-art" style="background:${bg}" aria-hidden="true">${icon}</svg>
+    <span aria-hidden="true" class="meal-art" data-art="${icon}" style="background:${bg}"></span>
     <span>${label}${es.length?`<small>${fmt(mk)} kcal</small>`:""}</span>
     <svg class="plus-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
    </button>
-   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette"><span class="emo" aria-hidden="true">${foodEmo(e.n)}</span><span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}
+   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette">${foodPicture(e.n)}<span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}
   </div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
@@ -1583,7 +1611,7 @@ function renderFoods(){
  if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",fav:"Favoritter",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
  const H=new Map(secs.filter(([i,t])=>t&&i<shown.length&&(i>0||shown.length)).map(([i,t])=>[i,t]));
  if(H.has(0)&&secs[1]&&secs[1][0]===0)H.set(0,secs[1][1]);
- $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}"><span class="emo" aria-hidden="true">${foodEmo(f.n)}</span><b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
+ $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}">${foodPicture(f.n)}<b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
  $("online").hidden=!((sample||!window.claude)&&q.length>=3);
@@ -1630,7 +1658,7 @@ function favs(){try{const a=JSON.parse(localStorage.getItem("kt-fav")||"[]");ret
 function favLbl(){const on=!!picked&&favs().some(f=>f.n.toLowerCase()===picked.n.toLowerCase());$("pkfav").textContent=on?"♥ Favorit":"♡ Gem som favorit";$("pkfav").setAttribute("aria-pressed",String(on))}
 function openPick(f,sources){
  picked=f;$("pkn").textContent=f.n;
- $("pkpic").innerHTML=iconSvg(f.n).svg;
+ $("pkpic").dataset.art=foodArt(f.n);
  const u=isLiquid(f)?"ml":"g";
  $("pk100").textContent=f.per100?`${fmt(f.k)} kcal pr. 100 ${u}${f.serv?` · 1 portion = ${fmt(f.serv)} ${u}`:""}`:`${fmt(f.k)} kcal pr. portion${f.g?` (${f.ge?"ca. ":""}${fmt(f.g)} ${u})`:""}`;
  // skriv mængden direkte i gram/ml, forudfyldt med portionen (eller 100)
@@ -1713,7 +1741,7 @@ $("ongo").onclick=async()=>{
  onBusy=true;$("ongo").textContent="Søger online…";$("onlist").innerHTML="";
  if(!sample){
   try{onRes=await offSearch(q);onQ=norm(q);
-   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span><b>${esc(f.n)}</b><small>${fmt(f.k)} kcal pr. 100 g · online</small></span></button>`).join("")+`<p class="note">Fra Open Food Facts, som brugerne selv udfylder. Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer med næringsindhold. Prøv et andet navn eller scan stregkoden.</p>`;
+   $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}">${foodPicture(f.n)}<span><b>${esc(f.n)}</b><small>${fmt(f.k)} kcal pr. 100 g · online</small></span></button>`).join("")+`<p class="note">Fra Open Food Facts, som brugerne selv udfylder. Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer med næringsindhold. Prøv et andet navn eller scan stregkoden.</p>`;
   }catch{$("onlist").innerHTML=`<p class="empty">Søgningen lykkedes ikke. Tjek din internetforbindelse og prøv igen.</p>`}
   finally{onBusy=false;$("ongo").textContent=ONLBL}
   return;
@@ -1723,7 +1751,7 @@ $("ongo").onclick=async()=>{
 Return JSON only: {"products":[{"name":"Danish product name with brand and size","kcal":per 100 g or ml,"protein":g per 100,"carbs":g per 100,"fat":g per 100,"portion":typical portion g,"url":"https://source page"}]}. Use values from the product's own nutrition table; skip products where you cannot find them.`,{webSearch:true});
   onRes=(Array.isArray(out?.products)?out.products:[]).filter(x=>x&&x.name&&x.kcal!=null).slice(0,6).map(x=>({n:String(x.name).slice(0,100),k:+x.kcal||0,p:+x.protein||0,c:+x.carbs||0,f:+x.fat||0,g:Math.round(+x.portion)||100,url:String(x.url||"")}));
   onQ=norm(q);
-  $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}"><span><b>${esc(f.n)}</b><small>${fmt(f.k)} kcal pr. 100 g · online</small></span></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
+  $("onlist").innerHTML=onRes.length?onRes.map((f,i)=>`<button data-o="${i}">${foodPicture(f.n)}<span><b>${esc(f.n)}</b><small>${fmt(f.k)} kcal pr. 100 g · online</small></span></button>`).join("")+`<p class="note">Tjek værdierne mod pakken. Varer du tilføjer, gemmes til næste gang.</p>`:`<p class="empty">Fandt ingen varer online. Prøv et andet navn eller scan stregkoden.</p>`;
  }catch(err){
   $("onlist").innerHTML=`<p class="empty">${err?.code==="rate_limited"?"For mange søgninger lige nu. Vent et minut.":"Søgningen lykkedes ikke. Prøv igen."}</p>`;
  }finally{onBusy=false;$("ongo").textContent=ONLBL}
@@ -1961,8 +1989,8 @@ const edQ=()=>{const v=nv("edq");return isNaN(v)?0:edG?v/edG:v};
 $("edmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");
 function openEd(id){
  const e=entries.get(id);if(!e)return;edEnt=e;
- const sp=splitName(e.n),ic=iconSvg(e.n);
- $("edpic").style.background=ic.bg;$("edpic").innerHTML=ic.svg;
+ const sp=splitName(e.n);
+ $("edpic").dataset.art=foodArt(e.n);
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
  // kendes portionens vægt, skrives mængden i gram/ml; ellers i antal portioner
  edG=nameG(e.n)||0;edU=/\d\s*(ml|cl|l)\b/i.test(e.n)?"ml":"g";
