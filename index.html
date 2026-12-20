@@ -1602,9 +1602,9 @@ function recent(){
  return [...seen.values()];
 }
 // Keep the FRIDA raw-onion entry searchable while the full catalog loads.
-const rawOnion={n:"Løg, rå",k:43,p:1.2,c:8.4,f:0.1,per100:true,tag:"DTU, pr. 100 g"};
+const rawOnion={n:"Raw onion",kw:"løg rå",k:43,p:1.2,c:8.4,f:0.1,per100:true,tag:"DTU, pr. 100 g"};
 let showN=15,shown=[],FRIDA=[rawOnion],fridaState="loading";
-fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>({n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"}));fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
+fetch("frida.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FRIDA=a.filter(x=>Array.isArray(x)&&x.length>=5).map(([n,k,p,c,f])=>{const food={n:String(n),k:+k,p:+p,c:+c,f:+f,per100:true,tag:"DTU, pr. 100 g"};return food.n==="Løg, rå"?{...food,n:rawOnion.n,kw:rawOnion.kw}:food});if(!FRIDA.some(f=>f.n===rawOnion.n))FRIDA.unshift(rawOnion);fridaState="ok";renderFoods()}).catch(()=>{fridaState="fail";renderFoods()});
 // danske mærkevarer fra Open Food Facts (off-dk.json): [ean, navn, mærke, kcal, protein, kulhydrat, fedt, portion g, mængde], sorteret efter popularitet
 let BRANDS=[],BYEAN=new Map(),brandState="loading";
 const brandP=fetch("off-dk.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
@@ -1622,7 +1622,7 @@ const amtBase=n=>{let b=String(n).replace(/\s*\((ca\. )?[\d.,½¼¾]+\s*(g|ml|cl
  return b.trim()||String(n)};
 function renderFoods(){
  const COMP={"kyllingebryst":"kylling bryst","kyllingefilet":"kylling bryst","kyllingebrystfilet":"kylling bryst","kyllingelår":"kylling lår","kyllingevinge":"kylling vinge","kyllingevinger":"kylling vinge","kalkunbryst":"kalkun bryst","kalkunfilet":"kalkun bryst","hakket oksekød":"oksekød hakket","hakket svinekød":"svinekød hakket","hakket kylling":"kyllingekød hakket"};
- const input=norm($("q").value.trim()),q0=/^(?:raw\s+)?onions?$/.test(input)?"løg rå":input,q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
+ const input=norm($("q").value.trim()),q0=/^(?:raw\s+)?onions?$/.test(input)?"raw onion":input,q=Object.entries(COMP).reduce((a,[k,v])=>a.replace(new RegExp("(^|\\s)"+k+"(?=\\s|$)","g"),"$1"+v),q0),words=q.split(/[\s,]+/).filter(Boolean).map(w=>w.length>5?w.replace(/(erne|ene|er|e|r)$/,""):w),ALIAS={"øl":"pilsner","kartofl":"kartof","kartoffel":"kartof","sodavand":"læskedrik","cola":"læskedrik","pomfrit":"pommes","fritter":"pommes","juice":"juice","yoghurt":"yoghurt","kaffe":"kaffe"};
  const alts=w=>ALIAS[w]&&ALIAS[w]!==w?[w,ALIAS[w]]:[w];
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>v.length<3?wb(k,v):k.includes(v))),hit=n=>hitK(norm(n));
@@ -1632,7 +1632,7 @@ function renderFoods(){
  const qf=a=>q?a.filter(f=>hit(f.n+(f.kw?" "+f.kw:""))).sort((a,b)=>score(b.n)-score(a.n)):a;
  let more=0,hint="";secs=[];
  const brands=(lim=80)=>{const br=BRANDS.filter(f=>hitK(f.kn)).sort((a,b)=>(score(b.n)-score(a.n))||a.i-b.i);if(br.length>lim)more=Math.max(more,br.length-lim);return br.slice(0,lim)};
- const dtu=()=>{const fr=FRIDA.filter(f=>hit(f.n)).sort((a,b)=>(score(b.n)-score(a.n))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
+ const dtu=()=>{const rank=f=>score(f.n)+(f.n===rawOnion.n&&/^løg(?:[,\s]+rå)?$/.test(q)?5:0);const fr=FRIDA.filter(f=>hit(f.n+(f.kw?" "+f.kw:""))).sort((a,b)=>(rank(b)-rank(a))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
   const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys)(\s|$)/.test(q),rest=qf([...MCD,...FG,...MAX]);
   const d2=q.length>=2?dtu():[],b2=q.length>=2?brands(30):[];more=0;
