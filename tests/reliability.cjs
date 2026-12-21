@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const s=fs.readFileSync('index.html','utf8');
+for(const m of s.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))if(!m[0].includes('type="module"'))new Function(m[1]);
+const section=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+const local=new Map(),storage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
+const item={product_name:'Example',nutriments:{'energy-kj_100g':418.4,proteins_100g:0,carbohydrates_100g:10,fat_100g:2}};
+let mode='ok',calls=0;
+const ctx=vm.createContext({localStorage:storage,Date,AbortController,setTimeout,clearTimeout,fetch:async()=>{calls++;return {status:mode==='error'?503:mode==='absent'?404:200,ok:mode==='ok'||mode==='missing',json:async()=>({status:1,product:mode==='missing'?{...item,nutriments:{...item.nutriments,proteins_100g:null}}:item})}}});
+vm.runInContext(section('const numN=','let onBusy=')+section('async function offLookup(code){','\n$("eango").onclick')+section('const validEAN=','const stat='),ctx);
+const run=x=>vm.runInContext(x,ctx);
+(async()=>{
+assert.equal(run('completeNutrition({k:0,p:0,c:0,f:0})'),true);
+for(const value of ['null','""','"  "','undefined','NaN','-1','101','true'])assert.equal(run('completeNutrition({k:80,p:'+value+',c:2,f:0})'),false);
+assert.equal(run('validEAN("4006381333931")'),true);assert.equal(run('validEAN("4006381333932")'),false);
+const p=await run('offLookup("4006381333931")');assert.equal(p.k,100);assert.equal(p.p,0);
+await run('offLookup("4006381333931")');assert.equal(calls,1);
+mode='missing';const missing=await run('offLookup("96385074")');assert.equal(missing.p,null);assert.equal(run('getOffCache("96385074")'),null);
+mode='error';await assert.rejects(run('offLookup("5901234123457")'),/OFF unavailable/);
+mode='absent';assert.equal(await run('offLookup("5901234123457")'),null);
+assert.ok(s.includes('const LS="calorie-tracker-v1"'));assert.ok(s.includes('const LSB=LS+"-bak"'));assert.ok(s.includes('e:[...entries.values()],g:goal,pr:[...products.values()]'));assert.ok(s.includes('kt-off-cache-v1'));assert.ok(!s.includes('goal.k+burn'));
+assert.ok(s.includes('if(session!==camSession){stream.getTracks().forEach(t=>t.stop());return}'));assert.ok(s.includes('if(!camOn||session!==camSession)return;'));
+assert.ok(s.includes('data-goal-free="true"'));assert.ok(s.includes('if(a<19){goalFree=true'));assert.ok(s.includes('aria-modal","true"'));
+console.log('PASS: JS syntax, 8 invalid nutrient cases, barcode checksum, kJ conversion, cache hit, incomplete lookup, HTTP error vs missing, unchanged diary storage, scanner session checks, goal-free and accessibility source checks');
+})().catch(e=>{console.error(e);process.exit(1)});
