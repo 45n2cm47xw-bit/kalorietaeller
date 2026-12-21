@@ -25,7 +25,7 @@
  const demo=new URLSearchParams(window.location?.search||"").get("preview");
  if(["bento","dusk","journal","orbit","horizon"].includes(demo))layout=demo;
  document.documentElement.dataset.look="horizon";
- document.documentElement.dataset.scene=({classic:"dusk",bento:"dusk",tiles:"journal",compact:"orbit",retro:"dusk",aurora:"journal",mono:"orbit"})[layout]||layout;
+ document.documentElement.dataset.scene=({classic:"dusk",tiles:"journal",compact:"orbit",retro:"dusk",aurora:"journal",mono:"orbit"})[layout]||layout;
  if(color!=="navy")document.documentElement.dataset.skin=color;
 })();
 </script><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141925" media="(prefers-color-scheme: dark)">
@@ -975,7 +975,125 @@ html[data-scene=dusk] #designer #skins,html[data-scene=dusk] #designer #colorNam
 @media(min-width:860px){html[data-scene=dusk] #s-today .journal-column:nth-of-type(2){grid-column:2;grid-row:3}html[data-scene=dusk] #s-today .journal-column:last-child{grid-column:1;grid-row:3}html[data-scene=dusk] .journal-head{margin-inline:0;border-radius:24px;overflow:hidden}}
 </style>
 <link rel="stylesheet" href="food-3d.css?v=1">
-<meta name="kt-build" content="1797866078">
+<style>
+/* Dashboard and navigation refresh — existing scenes, one coherent interaction system. */
+:root{--fav-ink:light-dark(#a72757,#ff9cb7);--fav-surface:color-mix(in srgb,var(--fav-ink) 12%,var(--card));--control-edge:color-mix(in srgb,var(--mute) 24%,transparent)}
+#s-today .section-top h2{font-size:21px;letter-spacing:-.035em}
+#s-today .section-top{margin-bottom:8px}
+#findFood{background:var(--card);border:1px solid var(--control-edge);border-radius:14px;padding-inline:12px;min-height:44px}
+#findFood:active{background:var(--tint)}
+#s-today #wk{padding-block:4px}
+#meals .meal-add{min-height:76px;font-weight:650}
+#meals .meal-add .plus-icon{width:37px;height:37px}
+#meals .meal-add>span:not(.meal-art){min-width:0}
+#meals .meal-art{flex-shrink:0}
+html[data-scene=horizon] #wk{background:var(--card);border:1px solid var(--surface-edge);border-radius:23px;padding-inline:4px;gap:3px}
+html[data-scene=horizon] #wk button{flex-basis:calc((100% - 18px)/7);min-height:55px}
+html[data-scene=horizon] #meals{gap:10px;overflow:visible}
+html[data-scene=horizon] #meals .meal{border-radius:22px;border:1px solid var(--control-edge);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 4%,transparent)}
+html[data-scene=horizon] #meals .meal-art{width:55px;height:55px}
+html[data-scene=horizon] #meals .plus-icon{border-radius:14px;background:var(--tint)}
+html[data-scene=horizon] .daily .lcard{border-radius:22px}
+html[data-scene=bento] #meals .meal.tile-pair{min-width:0}
+html[data-scene=bento] #meals{overflow:visible;gap:12px}
+html[data-scene=bento] #meals .tile-pair .meal-add{min-height:145px;gap:10px}
+html[data-scene=bento] #meals .meal .plus-icon{box-shadow:0 2px 6px #0001}
+html[data-scene=bento] .bento-preview,#looks .bento-preview{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;width:100%;aspect-ratio:80/46;padding:5px;border-radius:8px;background:#28213a;max-width:84px}
+#looks .bento-preview i{border-radius:4px;background:#f9aa69}
+#looks .bento-preview i:nth-child(2){background:#89d3b9}
+#looks .bento-preview i:nth-child(3){background:#ae9bea}
+#looks .bento-preview i:nth-child(4){background:#ef9ab5}
+html[data-scene=journal] #meals .meal-add{min-height:74px}
+html[data-scene=journal] #findFood{background:#fbf4e6;border-color:#bcab90;border-radius:7px}
+html[data-scene=journal] #wk{border-bottom:1px solid var(--line);border-radius:0}
+html[data-scene=orbit] #meals .meal-add{padding-inline:15px}
+html[data-scene=orbit] #meals .meal-art{border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--label) 20%,transparent),0 0 0 5px var(--tint)}
+html[data-scene=orbit] #findFood{border-radius:30px}
+html[data-scene=dusk] #meals .meal-add{min-height:84px}
+html[data-scene=dusk] #findFood{background:var(--fill);border-color:#ffffff30;border-radius:22px}
+@media(max-width:859px){
+ html[data-scene=horizon] .food-diary{order:1}
+ html[data-scene=horizon] #kcal{order:3}
+ html[data-scene=horizon] .daily{order:2}
+ html[data-scene=horizon] .weekly{order:4}
+}
+@media(min-width:860px){
+ html[data-scene=horizon] #s-today .journal-column:last-child{grid-column:1;grid-row:3}
+ html[data-scene=horizon] #s-today .journal-column:nth-of-type(2){grid-column:2;grid-row:3}
+ .food-diary .section-top{margin-top:0}
+}
+/* The menu is openable with touch, keyboard and screen readers; each scene retains its own shape. */
+#menu{width:min(360px,calc(100% - 24px));padding:10px;gap:5px;border:1px solid var(--control-edge);background:var(--card);border-radius:24px;max-height:calc(100dvh - 106px - env(safe-area-inset-bottom));overflow-y:auto;box-shadow:0 20px 50px #10071f30}
+#menu:not([hidden]){display:grid}
+#menu button{min-height:66px;gap:12px;padding:10px;border-radius:15px;color:var(--ink);font-weight:650;line-height:1.2}
+#menu button>span{min-width:0}
+#menu small{margin-top:4px;line-height:1.3}
+#menu i{height:42px;width:42px;box-shadow:inset 0 1px 0 #ffffff35,0 3px 7px #00000014}
+#menu .menu-heart{background:var(--fav-surface);color:var(--fav-ink);font-style:normal;font-size:24px}
+#menu button[data-act=fav]{background:color-mix(in srgb,var(--fav-surface) 55%,var(--card))}
+#menu button[data-act=fav]:hover{background:var(--fav-surface)}
+#menu button:focus-visible,#flist .fav-toggle:focus-visible,#pkfav:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+html[data-scene=horizon] #menu{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--tint) 75%,var(--card)));border-radius:28px}
+html[data-scene=bento] #menu{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}
+html[data-scene=bento] #menu button{min-height:105px;border-radius:16px}
+html[data-scene=bento] #menu button:first-child{min-height:66px}
+html[data-scene=bento] #menu button[data-act=weight]{grid-column:1/-1;min-height:60px;flex-direction:row;align-items:center}
+html[data-scene=journal] #menu{border-radius:9px;padding:7px 12px}
+html[data-scene=journal] #menu button{border-radius:5px;font-weight:500}
+html[data-scene=orbit] #menu{border-radius:34px;background:linear-gradient(130deg,var(--tint),var(--card) 76%)}
+html[data-scene=orbit] #menu button{border-radius:24px}
+html[data-scene=dusk] #menu{border-radius:25px;background:#28192f}
+html[data-scene=dusk] #menu .menu-heart{background:#513146;color:#ffb5ce}
+.tabbar .pill button{min-height:48px}
+html[data-scene=bento] .tabbar{border-radius:20px 20px 0 0}
+html[data-scene=bento] .tabbar .fab{border-radius:17px}
+html[data-scene=journal] .tabbar{border-radius:0}
+html[data-scene=journal] .tabbar .pill button[aria-current=page]{box-shadow:inset 0 -2px var(--acc);border-radius:0;background:none}
+html[data-scene=orbit] .tabbar{border-radius:36px 36px 0 0;box-shadow:0 -6px 24px color-mix(in srgb,var(--acc) 10%,transparent)}
+html[data-scene=orbit] .tabbar .fab{border-radius:50%;box-shadow:0 0 0 4px var(--tint),0 4px 18px color-mix(in srgb,var(--acc) 30%,transparent)}
+html[data-scene=dusk] .tabbar .pill button span{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:10px}
+html[data-scene=dusk] .tabbar .pill button{gap:4px}
+html[data-scene=dusk] .tabbar .pill button[aria-current=page]{color:#fff;background:#ffffff13;border-radius:17px}
+/* Favorites are a separate touch target, never part of the row's add action. */
+#p-search .sbox{border:1px solid var(--control-edge);border-radius:18px}
+#p-search .acts2 button{border:1px solid var(--control-edge);border-radius:17px;min-height:68px}
+#p-search #filt.tabs2{gap:6px;border-bottom:0;padding:4px 16px 8px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
+#p-search #filt button{flex:none;min-height:44px;border-radius:15px;padding:7px 12px;border:1px solid var(--control-edge);background:var(--card);box-shadow:none;font-size:14px;scroll-snap-align:start}
+#p-search #filt button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);color:var(--accent-text,var(--acc));box-shadow:none;font-weight:650}
+#p-search #filt .tab-heart{font-size:18px;line-height:1}
+#p-search #filt [data-cat=fav][aria-pressed=true] .tab-heart{color:var(--fav-ink)}
+#p-search #flist.list{gap:7px;margin-top:8px}
+#flist .fr{grid-template-columns:minmax(0,1fr) 44px 44px;gap:2px;background:var(--card);border:1px solid var(--control-edge);border-radius:16px;padding:0 4px 0 10px;min-height:72px}
+#flist .fr>button[data-f]{min-height:64px;gap:0 9px;padding:10px 0;overflow-wrap:anywhere;min-width:0}
+#flist .fr small{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#flist .qadd,#flist .fav-toggle{width:44px;height:44px;min-height:44px;border-radius:13px;padding:0;display:grid;place-items:center;justify-self:center}
+#flist .qadd{background:var(--tint);color:var(--accent-text,var(--acc))}
+#flist .qadd svg path{stroke:currentColor}
+#flist .fav-toggle{background:transparent;color:var(--mute);font-size:24px;line-height:1;transition:background .16s,transform .16s;color:var(--fav-ink)}
+#flist .fav-toggle[aria-pressed=true]{background:var(--fav-surface);color:var(--fav-ink)}
+#flist .fav-toggle:active{transform:scale(.88)}
+#flist .fav-toggle:hover{background:var(--fav-surface)}
+.pkpage #pkfav.pkedit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin:12px auto 16px;background:var(--fav-surface);color:var(--fav-ink);border:1px solid color-mix(in srgb,var(--fav-ink) 24%,transparent);border-radius:15px;font-weight:650}
+#pkfav .heart-icon{font-size:23px;line-height:1}
+.pkpage #pkfav[aria-pressed=true]{background:var(--fav-surface);border-color:var(--fav-ink);color:var(--fav-ink)}
+html[data-scene=journal] #flist .fr,html[data-scene=journal] #filt button{border-radius:7px}
+html[data-scene=orbit] #flist .fr{border-radius:24px}
+html[data-scene=orbit] #flist :is(.fav-toggle,.qadd){border-radius:50%}
+html[data-scene=bento] #flist .fr{border-radius:19px}
+#looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#looks button{padding:7px;font-size:12px;min-height:65px}
+@media(max-width:365px){
+ #s-today .section-top h2{font-size:19px}
+ #findFood{padding-inline:8px}
+ #flist .fr{grid-template-columns:minmax(0,1fr) 44px 44px;padding-left:7px}
+ #flist .fr>button[data-f]{grid-template-columns:29px minmax(0,1fr);column-gap:6px}
+ #flist .emo{width:29px;height:29px}
+ #flist .fr b{font-size:14px}
+}
+@media(max-height:640px){#looks .bento-preview{display:none}#looks button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#menu,#menu *,#flist .fav-toggle,#pkfav{animation:none!important;transition:none!important}}
+</style>
+<meta name="kt-build" content="1797866079">
 </head>
 <body>
 <div class="app">
@@ -1105,7 +1223,7 @@ html[data-scene=dusk] #designer #skins,html[data-scene=dusk] #designer #colorNam
     <div class="tabs2" id="filt" role="tablist" aria-label="Vis">
      <button type="button" data-cat="all" aria-pressed="true">Oversigt</button>
      <button type="button" data-cat="recent" aria-pressed="false">Seneste</button>
-     <button type="button" data-cat="fav" aria-pressed="false">Favoritter</button>
+     <button type="button" data-cat="fav" aria-pressed="false"><span class="tab-heart" aria-hidden="true">♡</span> Favoritter</button>
      <button type="button" data-cat="mine" aria-pressed="false">Min mad</button>
      <button type="button" data-cat="dtu" aria-pressed="false">Fødevarer</button>
      <button type="button" data-cat="brand" aria-pressed="false">Mærkevarer</button>
@@ -1220,10 +1338,11 @@ html[data-scene=dusk] #designer #skins,html[data-scene=dusk] #designer #colorNam
 </div>
 </section>
 </div>
-<div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" hidden><button role="menuitem" data-act="food"><i style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Over 20.000 danske fødevarer og varer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
+<div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" aria-label="Tilføj" hidden><button role="menuitem" data-act="food"><i style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Find fødevarer og mærkevarer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="fav"><i class="menu-heart" aria-hidden="true">♥</i><span>Favoritter<small>Dine gemte fødevarer</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
     <div class="pkpage" id="pick" role="dialog" aria-labelledby="pkttl" hidden>
      <header class="pkbar"><button type="button" class="pkback" id="pkx" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="pkttl">Tilføj fødevare</h2><button type="button" class="pkgo" id="pkadd">Indfør</button></header>
      <div class="pkhd"><div><h3 id="pkn">Vare</h3><span class="pks" id="pk100"></span></div><span class="pkpic" aria-hidden="true" id="pkpic"></span></div>
+     <button type="button" class="pkedit" id="pkfav" aria-pressed="false"><span class="heart-icon" aria-hidden="true">♡</span><span class="fav-label">Gem som favorit</span></button>
      <div class="pkrows">
       <label class="pkr"><span id="pkulbl">Portionsstørrelse</span><select id="pkunit"></select></label>
       <label class="pkr"><span id="pkglbl">Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"></label>
@@ -1237,7 +1356,6 @@ html[data-scene=dusk] #designer #skins,html[data-scene=dusk] #designer #colorNam
       <div class="pkm mpx"><em id="pcp">0%</em><b id="pkp">0 g</b><span>Protein</span></div>
      </div>
      <div class="pkgoal"><h4>Procentdel af daglige mål</h4><div class="pkbars" id="pkbars"></div></div>
-     <button type="button" class="pkedit" id="pkfav" aria-pressed="false">♡ Gem som favorit</button>
      <button type="button" class="pkedit" id="pkedit" hidden>Ret næringsværdier</button>
      <div class="src" id="pksrc"></div>
     </div>
@@ -1312,6 +1430,7 @@ html[data-scene=dusk] #designer #skins,html[data-scene=dusk] #designer #colorNam
     <path d="M10 36h11m13 0h12m13 0h11" stroke="#9489cc" stroke-width="8" stroke-linecap="round"/>
    </svg>Horisont
   </button>
+  <button type="button" data-look="bento"><span class="bento-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bento</button>
   <button type="button" data-look="journal"><svg viewBox="0 0 80 46" aria-hidden="true"><rect width="80" height="46" fill="#171724"/><rect width="80" height="46" fill="#fff6e8"/><path d="M10 9v28" stroke="#dbbca1"/><circle cx="10" cy="10" r="3" fill="#ac5030"/><path d="M20 10h39m10 0h8" stroke="#64412f" stroke-linecap="round" stroke-width="3"/><circle cx="10" cy="23" r="3" fill="#ac5030"/><path d="M20 23h29m10 0h8" stroke="#64412f" stroke-linecap="round" stroke-width="3"/><circle cx="10" cy="36" r="3" fill="#ac5030"/><path d="M20 36h35m10 0h8" stroke="#64412f" stroke-linecap="round" stroke-width="3"/></svg>Journal</button>
   <button type="button" data-look="orbit"><svg viewBox="0 0 80 46" aria-hidden="true"><rect width="80" height="46" fill="#171724"/><g fill="none" stroke="#a3aaff"><ellipse cx="40" cy="18" rx="20" ry="12" transform="rotate(26 40 18)"/><ellipse cx="40" cy="18" rx="20" ry="12" transform="rotate(-26 40 18)"/></g><circle cx="55" cy="8" r="3" fill="#f3b2fb"/><path d="M33 18h14M11 39h12m11 0h12m11 0h12" stroke="#dfdcff" stroke-width="4" stroke-linecap="round"/></svg>Orbit</button>
  </div>
@@ -1853,12 +1972,18 @@ function renderFoods(){
   const mix=[];for(let i=0;i<Math.max(d2.length,b2.length);i++){if(i<d2.length&&i<40)mix.push(d2[i]);if(i<b2.length)mix.push(b2[i])}
   const fv=favs(),mf=[...fv,...mine];
   shown=q?uniq(chainQ?[...qf(mf),...rest,...qf(FOODS),...mix]:[...qf(mf),...qf(FOODS),...mix,...rest]):uniq([...fv,...mine.slice(0,5)]);
-  if(!q){secs=[[0,"Favoritter"],[fv.length,"Seneste"],[shown.length,"Mest populære"]];shown=shown.concat(uniq(POPULAR.map(n=>BYNAME.get(n.toLowerCase())).filter(Boolean)))}
+  if(!q){
+   names.clear();const favorites=uniq(fv),latest=uniq(mine.slice(0,5)),popular=uniq(POPULAR.map(n=>BYNAME.get(n.toLowerCase())).filter(Boolean));
+   shown=[...favorites,...latest,...popular];secs=[];
+   if(favorites.length)secs.push([0,"Favoritter"]);
+   if(latest.length)secs.push([favorites.length,"Seneste"]);
+   if(popular.length)secs.push([favorites.length+latest.length,"Mest populære"]);
+  }
   if(!q&&fridaState==="fail")hint="Fødevaredatabasen kunne ikke hentes lige nu. Du kan stadig søge i portionerne, scanne eller bruge Hurtig tilføjelse.";
  }else if(cat==="mine"){
   shown=uniq(qf([...products.values()].map(prodItem)));if(!shown.length)hint=q?"Ingen af dine gemte varer passer.":"Varer, du scanner eller gemmer, vises her.";
  }else if(cat==="fav"){
-  shown=uniq(qf(favs()));if(!shown.length)hint=q?"Ingen af dine favoritter passer.":"Tryk på en vare og vælg ♡ Gem som favorit, så vises den her.";
+  shown=uniq(qf(favs()));if(!shown.length)hint=q?"Ingen af dine favoritter passer.":"Tryk på hjertet ved en fødevare for at gemme den her.";
  }else if(cat==="recent"){
   shown=uniq(qf(mine));if(!shown.length)hint=q?"Ingen af dine seneste varer passer.":"Varer, du tilføjer eller scanner, vises her.";
  }else if(CHAIN[cat]){
@@ -1879,7 +2004,8 @@ function renderFoods(){
  if(q&&shown.length)secs=[[0,"Resultater"]];else if(!secs.length&&shown.length&&cat!=="all")secs=[[0,{recent:"Seneste",fav:"Favoritter",mine:"Min mad",dtu:"Fødevarer",brand:"Mærkevarer",port:"Portioner"}[cat]||CHAIN[cat]?.[1]||""]];
  const H=new Map(secs.filter(([i,t])=>t&&i<shown.length&&(i>0||shown.length)).map(([i,t])=>[i,t]));
  if(H.has(0)&&secs[1]&&secs[1][0]===0)H.set(0,secs[1][1]);
- $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f);return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}">${foodPicture(f.n)}<b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
+ const favoriteNames=new Set(favs().map(favKey));
+ $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f),on=favoriteNames.has(favKey(f));return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}">${foodPicture(f.n)}<b>${esc(f.n)}</b><small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag?", "+esc(f.tag):""}</small></button><button type="button" class="fav-toggle" data-fav="${i}" aria-pressed="${on}" aria-label="${esc((on?"Fjern fra favoritter: ":"Gem som favorit: ")+f.n)}" title="${on?"Fjern fra favoritter":"Gem som favorit"}"><span aria-hidden="true">${on?"♥":"♡"}</span></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
  $("online").hidden=!((sample||!window.claude)&&q.length>=3);
@@ -1922,8 +2048,24 @@ const pkGrams=()=>pkV()*pkUnitG(pkUnit);
 const pkMul=()=>pkUnit==="p"&&!picked.per100?pkV():pkGrams()/(picked.per100?100:picked.g);
 const hhmm=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
 // favoritter gemmes på telefonen under "kt-fav"
-function favs(){try{const a=JSON.parse(localStorage.getItem("kt-fav")||"[]");return Array.isArray(a)?a.filter(f=>f&&f.n).map(f=>({...f,tag:"favorit"})):[]}catch{return []}}
-function favLbl(){const on=!!picked&&favs().some(f=>f.n.toLowerCase()===picked.n.toLowerCase());$("pkfav").textContent=on?"♥ Favorit":"♡ Gem som favorit";$("pkfav").setAttribute("aria-pressed",String(on))}
+function favs(){try{const a=JSON.parse(localStorage.getItem("kt-fav")||"[]");return Array.isArray(a)?a.filter(f=>f&&typeof f.n==="string"&&f.n.trim()).map(f=>({...f,tag:"favorit"})):[]}catch{return []}}
+function favKey(f){return f.n.toLowerCase()}
+function favLbl(){
+ const on=!!picked&&favs().some(f=>favKey(f)===favKey(picked)),b=$("pkfav");
+ b.querySelector(".heart-icon").textContent=on?"♥":"♡";
+ b.querySelector(".fav-label").textContent=on?"Gemt som favorit":"Gem som favorit";
+ b.setAttribute("aria-pressed",String(on));
+ b.setAttribute("aria-label",on?"Fjern fra favoritter":"Gem som favorit");
+}
+function toggleFavorite(f){
+ if(!f)return false;
+ const a=favs().map(({tag,...food})=>food),key=favKey(f),i=a.findIndex(x=>favKey(x)===key);
+ if(i>=0)a.splice(i,1);else{const {tag,...food}=f;a.unshift(food)}
+ try{localStorage.setItem("kt-fav",JSON.stringify(a))}
+ catch{flash("Kunne ikke gemme favoritter. Prøv igen.");return false}
+ flash(i>=0?"Fjernet fra favoritter":"Gemt som favorit");
+ return true;
+}
 function openPick(f,sources){
  picked=f;$("pkn").textContent=f.n;
  $("pkpic").dataset.art=foodArt(f.n);
@@ -1978,9 +2120,7 @@ $("pkadd").onclick=()=>{
  flash(`Tilføjede ${f.n} til ${mealName()}`,()=>S().del(ent.id));
  pickClose();f.onAdd?.();
 };
-$("pkfav").onclick=()=>{if(!picked)return;const a=favs().map(({tag,...f})=>f),k=picked.n.toLowerCase(),i=a.findIndex(f=>f.n.toLowerCase()===k);
- if(i>=0){a.splice(i,1);flash("Fjernet fra favoritter")}else{const {tag,...f}=picked;a.unshift(f);flash("Gemt som favorit")}
- try{localStorage.setItem("kt-fav",JSON.stringify(a.slice(0,100)))}catch{}favLbl();renderFoods()};
+$("pkfav").onclick=()=>{if(toggleFavorite(picked)){favLbl();renderFoods()}};
 $("pkedit").onclick=()=>{
  const f=picked;if(!f)return;pickClose();
  if(f.per100){showProd({ean:f.save||f.ean||fixId(f.n),n:f.n,k:r01(f.k),p:r01(f.p),c:r01(f.c),f:r01(f.f),g:f.serv||100},"Ret næringsværdier");return}
@@ -2133,7 +2273,11 @@ $("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!=
 $("today").onclick=()=>{day=key(new Date());render()};
 $("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render();window.scrollTo(0,0)}};
 // ---------- faner ----------
-function openFoodSearch(){go("add");$("q").focus()}
+function openFoodSearch(){go("add");$("q").value="";$("filt").querySelector('[data-cat="all"]').click();$("q").focus()}
+function openFavorites(){
+ go("add");$("q").value="";$("filt").querySelector('[data-cat="fav"]').click();
+ $("filt").querySelector('[data-cat="fav"]').focus({preventScroll:true});
+}
 function openScanner(){go("add");$("t-scan").click()}
 let lastScreen="today";
 function go(k){
@@ -2149,7 +2293,18 @@ document.querySelector(".tabbar").onclick=e=>{const b=e.target.closest("[data-s]
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function showA(...ids){for(const id of ids){const el=$(id);clearTimeout(el._t);el.classList.remove("out");el.hidden=false}}
 function hideA(...ids){for(const id of ids){const el=$(id);if(el.hidden)continue;if(RM.matches){el.hidden=true;continue}clearTimeout(el._t);el.classList.add("out");el._t=setTimeout(()=>{el.hidden=true;el.classList.remove("out")},280)}}
-function menu(open){if(open)showA("menu","scrim");else hideA("menu","scrim");$("fab").setAttribute("aria-expanded",open)}
+function menu(open){
+ if(open){showA("menu","scrim");$("menu").querySelector('[role="menuitem"]')?.focus({preventScroll:true})}
+ else{hideA("menu","scrim");if($("menu").contains(document.activeElement))$("fab").focus({preventScroll:true})}
+ $("fab").setAttribute("aria-expanded",open);
+}
+$("menu").addEventListener("keydown",e=>{
+ const items=[...$("menu").querySelectorAll('[role="menuitem"]')],i=items.indexOf(document.activeElement);
+ if(["ArrowDown","ArrowRight","ArrowUp","ArrowLeft","Home","End"].includes(e.key)){
+  e.preventDefault();const step=e.key==="ArrowDown"||e.key==="ArrowRight"?1:-1;
+  items[e.key==="Home"?0:e.key==="End"?items.length-1:(i+step+items.length)%items.length].focus({preventScroll:true});
+ }else if(e.key==="Tab"){e.preventDefault();menu(false)}
+});
 $("fab").onclick=()=>menu($("fab").getAttribute("aria-expanded")!=="true");
 $("scrim").onclick=()=>menu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("fab").getAttribute("aria-expanded")==="true"){menu(false);$("fab").focus()}});
@@ -2158,6 +2313,7 @@ $("menu").onclick=e=>{
  const a=b.dataset.act;
  if(a==="food")openFoodSearch();
  else if(a==="scan")openScanner();
+ else if(a==="fav")openFavorites();
  else if(a==="weight"){go("weight");$("wtkg").focus()}
 };
 $("meals").onclick=e=>{
@@ -2286,6 +2442,19 @@ $("q").oninput=renderFoods;
 $("more").onclick=()=>{showN+=30;renderFoods()};
 $("q").addEventListener("input",()=>{if(!$("q").value)showN=15});
 $("flist").onclick=e=>{
+ const heart=e.target.closest("[data-fav]");
+ if(heart){
+  const n=+heart.dataset.fav,f=shown[n],hadFocus=document.activeElement===heart;
+  if(toggleFavorite(f)){
+   const key=favKey(f);renderFoods();if(picked)favLbl();
+   if(hadFocus){
+    const changed=shown.findIndex(x=>favKey(x)===key);
+    const buttons=$("flist").querySelectorAll("[data-fav]");
+    ($("flist").querySelector(`[data-fav="${changed}"]`)||buttons[Math.min(n,buttons.length-1)]||$("filt").querySelector('[data-cat="fav"]')).focus({preventScroll:true});
+   }
+  }
+  return;
+ }
  const qa=e.target.closest("[data-qa]");if(qa){quickAdd(shown[+qa.dataset.qa]);qa.animate?.([{transform:"scale(.85)"},{transform:"none"}],{duration:180});return}
  const b=e.target.closest("[data-f]");if(!b)return;
  openPick(shown[+b.dataset.f]);
