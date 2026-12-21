@@ -1,0 +1,27 @@
+const {chromium}=require('playwright'); const assert=require('node:assert/strict'); const fs=require('fs');
+(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+const seed={v:1,e:[{id:'old',date:'2026-12-21',meal:'Breakfast',n:'Test food',k:1,p:1,c:1,f:1,q:1,t:1}],g:{k:2200,p:120,c:220,f:70},pr:[{ean:'4006381333931',n:'Saved product',k:1,p:1,c:1,f:1,g:100}],w:{},wt:{'2026-12-20':60},x:[],nt:{'2026-12-21':'note'},st:{}};
+await page.addInitScript(seed=>{localStorage.setItem('calorie-tracker-v1',JSON.stringify(seed));localStorage.setItem('kt-design',JSON.stringify({layout:'horizon',color:'plum'}));},seed);
+let off=0,mode='ok';
+await page.route('http://127.0.0.1:8765/**',async route=>{
+ const u=new URL(route.request().url());if(u.pathname.endsWith('.json'))return route.fulfill({json:u.pathname.includes('off-dk')?[['5901234123457','Missing fields','',100,null,0,0,0,'']]:[]});if(u.pathname.endsWith('.css'))return route.fulfill({body:'',contentType:'text/css'});return route.continue();
+});
+await page.route('https://world.openfoodfacts.org/**',async route=>{off++;if(mode==='error')return route.fulfill({status:503,body:'unavailable'});return route.fulfill({json:{status:1,product:{product_name:'Example',nutriments:{'energy-kcal_100g':80,proteins_100g:mode==='missing'?null:2,carbohydrates_100g:10,fat_100g:2}}}})});
+await page.goto('http://127.0.0.1:8765/index.html');await page.waitForTimeout(300);
+assert.deepEqual(errors,[]);assert.equal(await page.locator('html').getAttribute('data-look'),'horizon');assert.equal(await page.locator('html').getAttribute('data-goal-free'),'true');assert.equal(await page.locator('#gedit').isVisible(),false);
+assert.equal(await page.evaluate(()=>entries.get('old').n),'Test food');assert.equal(await page.evaluate(()=>goal.k),2200);assert.equal(await page.evaluate(()=>products.size),1);assert.equal(await page.evaluate(()=>weights.size),1);assert.equal(await page.evaluate(()=>notes.size),1);
+assert.equal(await page.evaluate(()=>completeNutrition({k:2,p:null,c:0,f:0})),false);
+assert.equal(await page.evaluate(()=>completeNutrition({k:2,p:0,c:0,f:0})),true);
+assert.equal(await page.evaluate(()=>brandFind('5901234123457')),null);
+await page.evaluate(()=>offLookup('5901234123457'));await page.evaluate(()=>offLookup('5901234123457'));assert.equal(off,1);
+mode='missing';const miss=await page.evaluate(()=>offLookup('12345670'));assert.equal(miss.p,null);assert.equal(await page.evaluate(()=>getOffCache('12345670')),null);
+mode='error';await assert.rejects(page.evaluate(()=>offLookup('96385074')),/OFF unavailable/);
+await page.evaluate(()=>{go('goal');$('goalFree').checked=false;$('goalFree').dispatchEvent(new Event('change'));});assert.equal(await page.locator('html').getAttribute('data-goal-free'),'false');
+await page.evaluate(()=>{go('today');exercise.set('ex',{id:'ex',date:day,a:'Walk',min:10,k:200,t:Date.now()});render()});assert.equal(await page.locator('#goalv').textContent(),'2.200');
+await page.evaluate(()=>{go('goal');$('age').value=15;$('age').dispatchEvent(new Event('input'));$('calc').dispatchEvent(new Event('submit',{cancelable:true}));});assert.equal(await page.locator('html').getAttribute('data-goal-free'),'true');assert.equal(await page.locator('#calcout').isVisible(),false);
+await page.evaluate(()=>{let stopped=false;window.__stopped=()=>stopped;Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>new Promise(resolve=>{window.__resolveCamera=()=>resolve({getTracks:()=>[{stop(){stopped=true}}]})})}); $('live').click();camStop();window.__resolveCamera()});await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>window.__stopped()),true);
+await page.evaluate(()=>{lsSave()});const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('calorie-tracker-v1')));assert.deepEqual(saved.e,seed.e);assert.deepEqual(saved.pr,seed.pr);assert.deepEqual(saved.wt,seed.wt);assert.deepEqual(saved.g,seed.g);
+assert.deepEqual(errors,[]);console.log('PASS: Horizon, saved diary/products/weight/notes/goals, goal-free toggle, no exercise compensation, teen goal protection, missing nutrient checks, cached lookup, network errors');
+await browser.close()})().catch(e=>{console.error(e);process.exit(1)});
