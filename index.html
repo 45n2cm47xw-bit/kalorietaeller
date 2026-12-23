@@ -1111,7 +1111,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
 @media(max-height:640px){#looks .bento-preview{display:none}#looks button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#menu,#menu *,#flist .fav-toggle,#pkfav{animation:none!important;transition:none!important}}
 </style>
-<meta name="kt-build" content="1797971535">
+<meta name="kt-build" content="1798068204">
 </head>
 <body>
 <div class="app">
@@ -1931,6 +1931,7 @@ function splitName(n){
 const FOOD_ART=[
  ["☕",/kaffe|espresso|cappuccino|latte|americano|coffee/],
  ["🍵",/\bte\b|\bthe\b|chai|\btea\b|matcha/],
+ ["🍬",/katjes|haribo|malaco|vingummi|gummi|slik|lakrids|playa|alpaka|stænger|chews/],
  ["🥤",/cola|sodavand|læskedrik|fanta|sprite|pepsi|energidrik|red bull|monster|milkshake|slush/],
  ["🍺",/øl\b|pilsner|\blager\b|\bale\b/],
  ["🍷",/vin\b|rødvin|hvidvin/],
@@ -2092,7 +2093,7 @@ const fixed=f=>{if(!f||f.save)return f;const p=(f.ean&&products.get(f.ean))||pro
 const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
- [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<8){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(b?.estimate?{kw:b.kw,portionName:b.portionName,estimate:b.estimate,reference:b.reference}:{}),...(g?{g,ge:b?.ge}:{})})}});
+ [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<30){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(b?.estimate?{kw:b.kw,portionName:b.portionName,estimate:b.estimate,reference:b.reference}:{}),...(g?{g,ge:b?.ge}:{})})}});
  return [...seen.values()];
 }
 // Keep the FRIDA raw-onion entry searchable while the full catalog loads.
@@ -2108,7 +2109,7 @@ const strandlyst={
 };
 strandlyst.kn=[strandlyst.n.toLowerCase(),strandlyst.kw,strandlyst.ean].join(" ");
 let BRANDS=[strandlyst],BYEAN=new Map([[strandlyst.ean,strandlyst]]),brandState="loading";
-const brandP=fetch("off-dk.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
+const brandP=fetch("off-dk.json?v=1798068145").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
  BRANDS=a.filter(x=>Array.isArray(x)&&x.length>=7).map(([ean,n,b,k,p,c,f,sv,q],i)=>{
   n=String(n);b=String(b||"");const nm=b&&!n.toLowerCase().includes(b.toLowerCase())?`${b} ${n}`:n;
   return {n:nm,k:+k,p:+p,c:+c,f:+f,per100:true,serv:+sv||0,g:+sv||0,tag:q?`mærkevare, ${q}`:"mærkevare",ean:String(ean),i,kn:nm.toLowerCase().normalize("NFC")};
@@ -2214,7 +2215,7 @@ const pkV=()=>+String($("pkg").value).replace(",",".")||0,pkSet=n=>$("pkg").valu
 // portionens vægt i gram (0 = ukendt). per100-varer har kun portioner, når serveringsstørrelsen er kendt (serv)
 const pkPG=f=>f.per100?(f.serv||0):(f.g||0);
 // drikkevarer vises i ml
-const isLiquid=f=>{if(f.group&&f.g)return false;const n=(f.n+" "+(f.tag||"")).toLowerCase();return /\d\s*(ml|cl|l|liter)\b/.test(n)||/(mælk|milk|juice|vand|water|drik|sodavand|cola|øl|pilsner|kaffe|smoothie|shake|saft|kakao|drink|limonade|iste|kefir|ylette)(\b|$)/.test(n)};
+const isLiquid=f=>{if(f.group&&f.g)return false;const n=(f.n+" "+(f.tag||"")).toLowerCase();if(/katjes|haribo|malaco|slik|vingummi|gummi|lakrids|pastil|bolsje|chews|playa|alpaka|stænger|skum|karamel|chokolade|bland selv/.test(n))return false;return /\d\s*(ml|cl|l|liter)\b/.test(n)||/(mælk|milk|juice|vand|water|drik|sodavand|cola|øl|pilsner|kaffe|smoothie|shake|saft|kakao|drink|limonade|iste|kefir|ylette)(\b|$)/.test(n)};
 const pkU=()=>picked&&isLiquid(picked)?"ml":"g";
 const pkUnits=f=>{const PG=pkPG(f),u=isLiquid(f)?"ml":"g",o=[],kc=x=>fmt(Math.round(f.per100?f.k*x/100:f.k*x/(f.g||x)));
  const hasG=f.per100||f.g;
