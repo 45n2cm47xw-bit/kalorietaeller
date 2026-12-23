@@ -1119,7 +1119,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
 .edsug b{font-weight:700}.edsug small{display:block;color:var(--acc);font-size:13px;margin-top:2px}
 .edfav{width:100%;margin:0 0 10px}.edfav[aria-pressed=true]{color:#ff3b5c}
 </style>
-<meta name="kt-build" content="1798068906">
+<meta name="kt-build" content="1798069604">
 </head>
 <body>
 <div class="app">
@@ -2642,7 +2642,9 @@ function openEd(id){
  $("edpic").dataset.art=foodArt(e.n);
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
  // kendes portionens vægt, skrives mængden i gram/ml; ellers i antal portioner
- const bn=BYNAME.get(e.n.toLowerCase());edKnown=Math.round(nameG(e.n)||bn?.g||0);edU=/\d\s*(ml|cl|l)\b/i.test(e.n)?"ml":"g";$("edpw").value="";
+ const bn=BYNAME.get(e.n.toLowerCase());edKnown=Math.round(nameG(e.n)||bn?.g||0);
+ // ældre registreringer gemte værdier pr. 100 g under pakkens navn: så er en portion 100 g
+ if(typeof BRANDS!=="undefined"&&!/\(\d/.test(e.n)){const kn=e.n.toLowerCase().normalize("NFC"),kb=kn.replace(/,\s*[\d.,]+\s*(g|ml|kg|l|cl)$/,""),pr=BRANDS.find(x=>x.kn===kn||x.kn===kb);if(pr&&Math.abs(pr.k-e.k)<1)edKnown=100}edU=/\d\s*(ml|cl|l)\b/i.test(e.n)?"ml":"g";$("edpw").value="";
  $("enk").value=dv(e.k);$("enp").value=dv(e.p);$("enc").value=dv(e.c);$("enf").value=dv(e.f);$("ednut").open=false;edTot();
  edSwap=null;edMode=edKnown||edMatch(e.n)?"g":"p";$("edq").value=edKnown?String(Math.round(edKnown*e.q)):r1(e.q);edSetMode(edMode,false);$("edmeal").value=e.meal;edFavLbl();
  showA("ed","edscrim");
