@@ -1119,7 +1119,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
 .edsug b{font-weight:700}.edsug small{display:block;color:var(--acc);font-size:13px;margin-top:2px}
 .edfav{width:100%;margin:0 0 10px}.edfav[aria-pressed=true]{color:#ff3b5c}
 </style>
-<meta name="kt-build" content="1798068707">
+<meta name="kt-build" content="1798068906">
 </head>
 <body>
 <div class="app">
@@ -1427,7 +1427,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
  <div class="hd"><span class="pic" aria-hidden="true" id="edpic"></span><div><h3 id="edn">Vare</h3><span class="note" style="margin:2px 0 0;display:block" id="eds"></span></div><button type="button" class="pkx" id="edx" aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
  <div class="edmode" id="edmode" role="group" aria-label="Enhed"><button type="button" data-m="p">Portioner</button><button type="button" data-m="g">Gram</button></div>
  <label class="edpw" id="edpwl" hidden><span>1 portion vejer (g)</span><input id="edpw" type="text" inputmode="decimal" autocomplete="off" placeholder="fx 100"></label>
- <button type="button" class="edsug" id="edsug" hidden></button>
+ <div class="edsug" id="edsug" hidden></div>
  <div class="row2" style="align-items:end">
   <label><span id="edql">Antal portioner</span><input id="edq" type="text" min="0.25" step="0.25" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
   <div><span class="note" style="margin:0" id="edm"></span><div class="total" id="edt">0 kcal</div></div>
@@ -2628,8 +2628,9 @@ const edQ=()=>{const v=nv("edq");if(isNaN(v))return 0;if(edMode!=="g")return v;c
 function edSetMode(m,keep){const q=keep?edQ():null;edMode=m;edG=m==="g"?(edKnown||edPW()):0;
  for(const b of $("edmode").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.m===m));
  $("edpwl").hidden=!(m==="g"&&!edKnown);
- edCand=m==="g"&&!edKnown&&!edSwap?edMatch(edEnt.n):null;const sg=$("edsug");sg.hidden=!edCand;
- if(edCand){const k100=Math.round(edCand.per100?edCand.k:edCand.k*100/edCand.g);sg.innerHTML=`Brug <b>${esc(edCand.n)}</b><small>${fmt(k100)} kcal pr. 100 g · tryk her</small>`}$("edchips").hidden=m==="g";
+ if(m==="g"&&!edKnown&&!edSwap){const f=edMatch(edEnt.n);if(f){edApply(f);return}}
+ const sg=$("edsug");sg.hidden=!(m==="g"&&edSwap);
+ if(!sg.hidden)sg.innerHTML=`Bruger <b>${esc(edSwap.n)}</b><small>${fmt(Math.round(edSwap.k))} kcal pr. 100 g</small>`;$("edchips").hidden=m==="g";
  $("edql").textContent=m==="g"?`Mængde (${edU})`:"Antal portioner";
  $("ednl").textContent=edKnown?`Pr. portion (${fmt(edKnown)} ${edU})`:"Pr. portion";
  if(q!=null&&q>0){const w=edKnown||edPW();$("edq").value=m==="g"?(w?String(Math.round(q*w)):""):r1(q)}
@@ -2642,8 +2643,8 @@ function openEd(id){
  $("edn").textContent=sp.t;$("eds").textContent=[sp.amt,sp.chain].filter(Boolean).join(" · ")||"1 portion";
  // kendes portionens vægt, skrives mængden i gram/ml; ellers i antal portioner
  const bn=BYNAME.get(e.n.toLowerCase());edKnown=Math.round(nameG(e.n)||bn?.g||0);edU=/\d\s*(ml|cl|l)\b/i.test(e.n)?"ml":"g";$("edpw").value="";
- edSwap=null;edMode=edKnown?"g":"p";$("edq").value=edKnown?String(Math.round(edKnown*e.q)):r1(e.q);edSetMode(edMode,false);$("edmeal").value=e.meal;edFavLbl();
  $("enk").value=dv(e.k);$("enp").value=dv(e.p);$("enc").value=dv(e.c);$("enf").value=dv(e.f);$("ednut").open=false;edTot();
+ edSwap=null;edMode=edKnown||edMatch(e.n)?"g":"p";$("edq").value=edKnown?String(Math.round(edKnown*e.q)):r1(e.q);edSetMode(edMode,false);$("edmeal").value=e.meal;edFavLbl();
  showA("ed","edscrim");
 }
 const edClose=()=>{hideA("ed","edscrim");edEnt=null};
@@ -2654,10 +2655,11 @@ const edFood=()=>{if(!edEnt)return null;const b=BYNAME.get(edEnt.n.toLowerCase()
 function edFavLbl(){const f=edFood(),on=!!f&&favs().some(x=>favKey(x)===favKey(f)),b=$("edfav");b.querySelector(".heart-icon").textContent=on?"♥":"♡";b.querySelector(".fav-label").textContent=on?"Gemt som favorit":"Gem som favorit";b.setAttribute("aria-pressed",String(on))}
 $("edfav").onclick=()=>{if(toggleFavorite(edFood())){edFavLbl();if(typeof renderFoods==="function")renderFoods()}};
 $("edq").addEventListener("input",edTot);$("edmode").onclick=e=>{const b=e.target.closest("[data-m]");if(b&&b.dataset.m!==edMode)edSetMode(b.dataset.m,true)};$("edpw").addEventListener("input",()=>{edG=edPW();edTot()});
-$("edsug").onclick=()=>{const f=edCand;if(!f)return;const r=f.per100?1:100/f.g,grams=nv("edq");
+function edApply(f){const r=f.per100?1:100/f.g;
  edSwap={n:f.n,k:f.k*r,p:f.p*r,c:f.c*r,f:f.f*r};edKnown=100;$("edpw").value="";
  $("enk").value=dv(edSwap.k);$("enp").value=dv(edSwap.p);$("enc").value=dv(edSwap.c);$("enf").value=dv(edSwap.f);
- edSetMode("g",false);if(!(grams>0))$("edq").value=String(Math.round((f.serv||100)));edTot()};["enk","enp","enc","enf"].forEach(id=>$(id).addEventListener("input",edTot));
+ const had=edEnt.k*edEnt.q,grams=had>0&&edSwap.k>0?Math.round(had/edSwap.k*100):Math.round(f.serv||100);
+ $("edq").value=String(grams);edSetMode("g",false)}["enk","enp","enc","enf"].forEach(id=>$(id).addEventListener("input",edTot));
 $("edchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("edq").value=b.dataset.q.replace(".",",");edTot()}};
 $("edx").onclick=edClose;$("edscrim").onclick=edClose;
 $("edsave").onclick=()=>{if(!edEnt)return;const q=edQ();if(!(q>0)){$("edq").focus();return}
