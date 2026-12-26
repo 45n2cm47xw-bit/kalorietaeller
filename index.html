@@ -1215,7 +1215,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatgo{min-height:50px;position:sticky;bottom:0;opacity:1;box-shadow:0 46px 0 var(--card),0 0 0 9px var(--card)}
 #eatgo:disabled{background:var(--fill);color:var(--mute)}
 </style>
-<meta name="kt-build" content="1798269792">
+<meta name="kt-build" content="1798269856">
 </head>
 <body>
 <div class="app">
@@ -1503,6 +1503,7 @@ html[data-style=bars] #s-today .weekly{display:none}
   <div class="eseg" id="eata" role="group" aria-label="How much you ate"><span>How much you ate</span><div><button type="button" data-v="1">All</button><button type="button" data-v=".75">¾</button><button type="button" data-v=".5">Half</button></div></div>
   <div class="eparts"><h4>What's on the plate</h4><div id="eatc"></div>
    <select id="eatadd" aria-label="Add something to the plate"></select></div>
+  <p class="setnote">Every dish here is counted without pork. In Denmark, meatballs, hot dogs, mince and gravy often have pork in them, so ask the restaurant.</p>
   <p class="setnote">Quick guide: a fist of rice, pasta or fries is about 150 g. Meat the size of your palm is about 120 g. A tablespoon of oil, butter or mayo is about 14 g.</p>
   <p class="setnote">This is an estimate. In lab tests, the same dish often had twice as many calories at one place as at another, so trust the range more than the single number. If the menu shows calories, use those with Quick add.</p>
   <label class="srow"><span>Meal</span><select id="eatmeal"></select></label>
@@ -2081,7 +2082,7 @@ const EATC={
  "White rice":[130,2.7,28,.3,.25,"s"],"Fried rice":[175,4.5,27,5.5,.25,"s"],"Pilau rice":[160,3,29,3.5,.25,"s"],"Sushi rice":[145,2.6,32,.3,.2,"s"],
  "Pasta":[157,5.8,31,.9,.25,"s"],"Noodles":[138,4.5,25,2,.25,"s"],"Rice noodles":[108,1.8,24,.2,.25,"s"],"Fries":[290,3.4,38,14,.25,"s"],"Boiled potatoes":[86,1.8,20,.1,.25,"s"],"Mashed potatoes":[115,2,16,4.8,.25,"s"],"Roast potatoes":[150,2.7,24,5,.25,"s"],
  "Bread":[265,9,49,3.2,.2,"s"],"Burger bun":[280,9,49,5,.12,"s"],"Pita or flatbread":[275,9,55,1.5,.2,"s"],"Naan":[300,9,50,7,.2,"s"],"Tortilla":[305,8,50,8,.15,"s"],"Pizza base":[265,8.5,51,2.8,.25,"s"],"Couscous":[112,3.8,23,.2,.25,"s"],"Beans":[110,7,18,.6,.25,"s"],"Lentils":[116,9,20,.4,.25,"s"],
- "Grilled chicken":[165,31,0,3.6,.2,"m"],"Fried chicken":[270,20,12,16,.2,"m"],"Beef steak":[220,27,0,12,.18,"m"],"Beef patty":[255,25,0,17,.15,"m"],"Minced beef":[235,24,0,15,.25,"m"],"Kebab meat":[265,19,4,19.5,.25,"m"],"Pork":[240,26,0,15,.2,"m"],"Spare ribs meat":[300,25,3,21,.25,"m"],"Lamb":[260,25,0,17,.2,"m"],"Sausage":[300,14,3,26,.15,"m"],"Bacon":[480,34,1.5,38,.2,"m"],"Pepperoni":[490,20,2,45,.25,"m"],"Ham":[125,19,1.5,4.5,.2,"m"],
+ "Grilled chicken":[165,31,0,3.6,.2,"m"],"Fried chicken":[270,20,12,16,.2,"m"],"Beef steak":[220,27,0,12,.18,"m"],"Beef patty":[255,25,0,17,.15,"m"],"Minced beef":[235,24,0,15,.25,"m"],"Kebab meat":[265,19,4,19.5,.25,"m"],"Beef ribs meat":[300,25,3,21,.25,"m"],"Lamb":[260,25,0,17,.2,"m"],"Beef or chicken sausage":[270,14,4,22,.15,"m"],"Beef or turkey bacon":[300,28,2,20,.2,"m"],"Beef pepperoni":[490,20,2,45,.25,"m"],"Turkey slices":[110,20,2,2.5,.2,"m"],
  "Salmon":[206,22,0,12.5,.18,"m"],"White fish":[105,23,0,1,.18,"m"],"Fried fish in batter":[235,14.5,14,13.5,.2,"m"],"Tuna":[130,28,0,1,.2,"m"],"Shrimp":[100,23,.5,.8,.2,"m"],"Squid, fried":[250,14,18,13.5,.25,"m"],"Mussels":[100,15,5,2.5,.25,"m"],"Tofu, fried":[200,15,6,13.5,.2,"m"],"Falafel":[320,12,31,17,.2,"m"],"Egg":[150,12.5,1,10.5,.1,"m"],
  "Mozzarella":[290,21,2.5,22,.3,"m"],"Cheese":[380,24,1.5,31,.3,"m"],"Parmesan":[400,36,3,28,.35,"m"],"Feta":[265,14,4,21,.3,"m"],"Halloumi":[320,22,2,25,.2,"m"],"Paneer":[300,19,4,23,.25,"m"],
  "Oil or butter":[850,0,0,94,.5,"o"],"Tomato sauce":[50,1.5,7,1.8,.3,"v"],"Creamy sauce":[230,3,6,21.5,.35,"o"],"Curry sauce":[130,2.2,8,10,.35,"o"],"Coconut curry sauce":[155,2,7,13.5,.35,"o"],"Sweet and sour sauce":[140,.5,34,.3,.35,"v"],"Teriyaki or soy glaze":[130,3,28,.4,.35,"v"],"Gravy":[60,2,5,3.5,.35,"v"],"Peanut sauce":[300,10,16,22.5,.35,"o"],"Pesto":[460,5,6,46,.35,"o"],
@@ -2089,23 +2090,20 @@ const EATC={
  "Salad and vegetables":[25,1.4,4.5,.3,.3,"v"],"Cooked vegetables":[45,2.2,7,1,.3,"v"],"Soup broth":[18,1.5,1.5,.6,.2,"v"],"Olives":[150,1,5,14.5,.3,"v"],
  "Croissant":[410,8,45,21.5,.12,"s"],"Pancakes":[225,6.5,29,9,.2,"s"],"Waffle":[300,7,36,14,.2,"s"],"Syrup or jam":[280,.2,70,0,.35,"v"],"Whipped cream":[330,2.3,6,33,.35,"o"],"Ice cream":[205,3.6,24,11,.2,"s"],"Cake":[370,5,47,18,.2,"s"],"Cheesecake":[325,5.8,26,22,.2,"s"],"Tiramisu":[290,5,29,17,.2,"s"],"Fruit":[55,.7,13,.2,.25,"v"],"Dough, fried":[380,6,46,19,.2,"s"],"Chocolate sauce":[320,4,55,9.5,.35,"v"],
  "Rye bread":[215,6,42,1.5,.2,"s"],"Caramelised potatoes":[150,1.8,27,4,.25,"s"],"Puff pastry shell":[540,7,45,37,.15,"s"],"Danish pastry":[424,6,46,24,.15,"s"],
- "Crispy pork belly":[490,24,0,44,.25,"m"],"Roast pork with crackling":[290,25,0,21,.25,"m"],"Danish meatballs":[227,15,8,15,.2,"m"],"Fish cakes":[190,13,10,11,.2,"m"],"Breaded fish fillet":[219,15,15,11,.2,"m"],"Liver pâté":[257,11,6,21,.25,"m"],
+ "Beef meatballs":[227,15,8,15,.2,"m"],"Fish cakes":[190,13,10,11,.2,"m"],"Breaded fish fillet":[219,15,15,11,.2,"m"],
  "Parsley sauce":[94,3,8,5.5,.35,"o"],"Remoulade":[390,.9,16,36,.35,"o"],"Crispy fried onions":[589,6,40,45,.4,"o"],"Pickles, beetroot or red cabbage":[72,1.1,16.5,.2,.3,"v"],"Buttermilk dessert (koldskål)":[86,4,13,2,.2,"s"],
  "Soft drink":[42,0,10.5,0,.08,"d"],"Juice":[45,.5,10.5,.1,.08,"d"],"Milkshake":[150,3.7,21,5.7,.12,"d"],"Milk in coffee":[55,3.4,4.8,2.5,.15,"d"]
 };
 // [navn, billede, gruppe, søgeord, [del, gram]…] for en almindelig restaurantportion
 const EAT=[
- ["Crispy pork belly with parsley sauce (stegt flæsk)","🥓","Danish","flaesk persillesovs kartofler",[["Crispy pork belly",170],["Boiled potatoes",280],["Parsley sauce",200]]],
- ["Roast pork with potatoes and gravy (flæskesteg)","🥩","Danish","flaeskesteg brun sovs julemad christmas dinner",[["Roast pork with crackling",170],["Boiled potatoes",180],["Caramelised potatoes",80],["Gravy",120],["Pickles, beetroot or red cabbage",90]]],
- ["Danish meatballs with potatoes (frikadeller)","🥩","Danish","brun sovs",[["Danish meatballs",180],["Boiled potatoes",220],["Gravy",120],["Pickles, beetroot or red cabbage",60]]],
+ ["Beef meatballs with potatoes (frikadeller)","🥩","Danish","brun sovs veal",[["Beef meatballs",180],["Boiled potatoes",220],["Gravy",120],["Pickles, beetroot or red cabbage",60]]],
  ["Minced beef steak with onions (hakkebøf)","🥩","Danish","hakkeboef bløde løg brun sovs",[["Beef patty",180],["Boiled potatoes",230],["Gravy",130],["Cooked vegetables",60],["Oil or butter",15]]],
- ["Hash with egg (biksemad)","🍳","Danish","",[["Roast potatoes",250],["Beef steak",110],["Cooked vegetables",50],["Egg",55],["Oil or butter",18],["Pickles, beetroot or red cabbage",40]]],
+ ["Beef hash with egg (biksemad)","🍳","Danish","",[["Roast potatoes",250],["Beef steak",110],["Cooked vegetables",50],["Egg",55],["Oil or butter",18],["Pickles, beetroot or red cabbage",40]]],
  ["Gravy burger (bøfsandwich)","🍔","Danish","boefsandwich brun sovs",[["Burger bun",85],["Beef patty",140],["Gravy",150],["Remoulade",25],["Crispy fried onions",15],["Pickles, beetroot or red cabbage",45]]],
  ["Pariserbøf","🥩","Danish","pariserboef",[["Beef patty",160],["Bread",50],["Egg",20],["Pickles, beetroot or red cabbage",60],["Oil or butter",18]]],
- ["Danish hot dog with everything (ristet hotdog)","🌭","Danish","pølsevogn polsevogn sausage",[["Burger bun",45],["Sausage",75],["Remoulade",18],["Ketchup or BBQ",18],["Crispy fried onions",8],["Pickles, beetroot or red cabbage",20]]],
- ["French hot dog (fransk hotdog)","🌭","Danish","7-eleven",[["Bread",65],["Sausage",75],["Mayo or aioli",22]]],
+ ["Danish hot dog, beef or chicken (ristet hotdog)","🌭","Danish","pølsevogn polsevogn sausage",[["Burger bun",45],["Beef or chicken sausage",75],["Remoulade",18],["Ketchup or BBQ",18],["Crispy fried onions",8],["Pickles, beetroot or red cabbage",20]]],
+ ["French hot dog, beef or chicken (fransk hotdog)","🌭","Danish","7-eleven",[["Bread",65],["Beef or chicken sausage",75],["Mayo or aioli",22]]],
  ["Open sandwich, one piece (smørrebrød)","🥪","Danish","smoerrebroed roastbeef æg rejer højtbelagt",[["Rye bread",50],["Beef steak",45],["Remoulade",20],["Crispy fried onions",6],["Oil or butter",6],["Salad and vegetables",20]]],
- ["Open sandwich with liver pâté (leverpostej)","🥪","Danish","smørrebrød smoerrebroed dyrlægens natmad",[["Rye bread",50],["Liver pâté",50],["Bacon",10],["Pickles, beetroot or red cabbage",25],["Oil or butter",5]]],
  ["Fish fillet with remoulade on rye bread (fiskefilet)","🐟","Danish","smørrebrød rødspætte plaice",[["Rye bread",50],["Breaded fish fillet",130],["Remoulade",35],["Oil or butter",10]]],
  ["Shooting star (stjerneskud)","🍤","Danish","fish shrimp toast",[["Bread",60],["Breaded fish fillet",120],["White fish",80],["Shrimp",50],["Mayo or aioli",35],["Salad and vegetables",40],["Oil or butter",15]]],
  ["Fish cakes with remoulade (fiskefrikadeller)","🐟","Danish","",[["Fish cakes",180],["Rye bread",50],["Remoulade",40],["Salad and vegetables",40]]],
@@ -2114,14 +2112,14 @@ const EAT=[
  ["Cold buttermilk soup (koldskål)","🥣","Danish","kammerjunker",[["Buttermilk dessert (koldskål)",300],["Cake",25]]],
  ["Æbleskiver, 5 pieces","🥞","Danish","aebleskiver christmas jam",[["Pancakes",175],["Syrup or jam",35],["Oil or butter",8]]],
  ["Rice pudding with cherry sauce (risalamande)","🍒","Danish","ris a la mande christmas",[["White rice",90],["Whipped cream",70],["Syrup or jam",50]]],
- ["Brunch plate","🍳","Danish","cafe egg bacon pancake",[["Egg",110],["Bacon",30],["Sausage",40],["Bread",70],["Cheese",30],["Pancakes",60],["Syrup or jam",15],["Oil or butter",10],["Fruit",80]]],
+ ["Brunch plate","🍳","Danish","cafe egg pancake",[["Egg",110],["Beef or chicken sausage",50],["Bread",70],["Cheese",40],["Pancakes",60],["Syrup or jam",15],["Oil or butter",10],["Fruit",80]]],
  ["Pizza margherita","🍕","Italian","cheese pizza",[["Pizza base",290],["Tomato sauce",90],["Mozzarella",125],["Oil or butter",12]]],
- ["Pizza pepperoni","🍕","Italian","salami pizza meat",[["Pizza base",300],["Tomato sauce",90],["Mozzarella",130],["Pepperoni",45],["Oil or butter",8]]],
- ["Pizza with ham","🍕","Italian","hawaii vesuvio prosciutto",[["Pizza base",300],["Tomato sauce",90],["Mozzarella",130],["Ham",70],["Oil or butter",8]]],
+ ["Pizza with beef pepperoni","🍕","Italian","salami pizza meat",[["Pizza base",300],["Tomato sauce",90],["Mozzarella",130],["Beef pepperoni",45],["Oil or butter",8]]],
+ ["Pizza with beef or chicken","🍕","Italian","kebab pizza meat",[["Pizza base",300],["Tomato sauce",90],["Mozzarella",130],["Minced beef",80],["Oil or butter",8]]],
  ["Pizza, vegetables","🍕","Italian","vegetarian pizza",[["Pizza base",290],["Tomato sauce",90],["Mozzarella",120],["Cooked vegetables",100],["Oil or butter",12]]],
  ["Pizza, one slice","🍕","Italian","slice",[["Pizza base",60],["Tomato sauce",18],["Mozzarella",27],["Oil or butter",2]]],
  ["Spaghetti bolognese","🍝","Italian","pasta meat sauce",[["Pasta",280],["Minced beef",120],["Tomato sauce",140],["Oil or butter",15],["Parmesan",12]]],
- ["Spaghetti carbonara","🍝","Italian","pasta bacon cream",[["Pasta",280],["Bacon",45],["Creamy sauce",90],["Egg",40],["Parmesan",25]]],
+ ["Creamy carbonara, beef or turkey bacon","🍝","Italian","pasta spaghetti cream",[["Pasta",280],["Beef or turkey bacon",50],["Creamy sauce",90],["Egg",40],["Parmesan",25]]],
  ["Pasta with tomato sauce","🍝","Italian","arrabbiata pomodoro",[["Pasta",300],["Tomato sauce",180],["Oil or butter",18],["Parmesan",12]]],
  ["Pasta with creamy chicken","🍝","Italian","alfredo",[["Pasta",280],["Grilled chicken",120],["Creamy sauce",140],["Oil or butter",8],["Parmesan",12]]],
  ["Pasta with pesto","🍝","Italian","",[["Pasta",300],["Pesto",60],["Parmesan",15]]],
@@ -2131,18 +2129,18 @@ const EAT=[
  ["Caprese salad","🍅","Italian","mozzarella tomato",[["Mozzarella",125],["Salad and vegetables",170],["Oil or butter",15]]],
  ["Cheeseburger with fries","🍔","Burgers and grill","burger menu",[["Burger bun",80],["Beef patty",130],["Cheese",25],["Mayo or aioli",20],["Salad and vegetables",35],["Fries",180]]],
  ["Cheeseburger, no fries","🍔","Burgers and grill","hamburger",[["Burger bun",80],["Beef patty",130],["Cheese",25],["Mayo or aioli",20],["Salad and vegetables",35]]],
- ["Double burger with fries","🍔","Burgers and grill","bacon burger",[["Burger bun",85],["Beef patty",240],["Cheese",45],["Bacon",15],["Mayo or aioli",25],["Salad and vegetables",35],["Fries",180]]],
+ ["Double burger with fries","🍔","Burgers and grill","",[["Burger bun",85],["Beef patty",240],["Cheese",45],["Mayo or aioli",25],["Salad and vegetables",35],["Fries",180]]],
  ["Chicken burger with fries","🍔","Burgers and grill","crispy chicken",[["Burger bun",80],["Fried chicken",140],["Mayo or aioli",25],["Salad and vegetables",35],["Fries",180]]],
  ["Steak with fries","🥩","Burgers and grill","beef entrecote ribeye sirloin",[["Beef steak",220],["Fries",200],["Creamy sauce",50],["Salad and vegetables",60],["Oil or butter",10]]],
  ["Steak with potatoes","🥩","Burgers and grill","beef",[["Beef steak",220],["Roast potatoes",220],["Creamy sauce",50],["Cooked vegetables",80],["Oil or butter",10]]],
  ["Grilled chicken with fries","🍗","Burgers and grill","half chicken",[["Grilled chicken",220],["Fries",180],["Salad and vegetables",60],["Oil or butter",12]]],
  ["Grilled chicken with rice","🍗","Burgers and grill","",[["Grilled chicken",200],["White rice",220],["Cooked vegetables",80],["Oil or butter",12]]],
- ["Spare ribs with fries","🥩","Burgers and grill","ribs bbq",[["Spare ribs meat",280],["Ketchup or BBQ",60],["Fries",180]]],
+ ["Beef ribs with fries","🥩","Burgers and grill","bbq short ribs",[["Beef ribs meat",250],["Ketchup or BBQ",60],["Fries",180]]],
  ["Mixed grill with rice","🥩","Burgers and grill","meat platter",[["Beef steak",100],["Lamb",90],["Grilled chicken",100],["White rice",200],["Salad and vegetables",80],["Oil or butter",15]]],
- ["Schnitzel with fries","🥩","Burgers and grill","wiener schnitzel",[["Pork",170],["Bread",45],["Oil or butter",25],["Fries",190],["Salad and vegetables",40]]],
- ["Sausage and fries","sausage","Burgers and grill","bratwurst currywurst chips",[["Sausage",180],["Fries",230],["Ketchup or BBQ",30]]],
+ ["Chicken schnitzel with fries","🍗","Burgers and grill","veal",[["Fried chicken",200],["Fries",190],["Salad and vegetables",40],["Oil or butter",10]]],
+ ["Beef or chicken sausage with fries","sausage","Burgers and grill","currywurst chips",[["Beef or chicken sausage",190],["Fries",230],["Ketchup or BBQ",30]]],
  ["Chicken nuggets or wings with fries","🍗","Burgers and grill","tenders",[["Fried chicken",200],["Fries",180],["Ketchup or BBQ",30]]],
- ["Hot dog","🌭","Burgers and grill","",[["Burger bun",50],["Sausage",70],["Ketchup or BBQ",20],["Mayo or aioli",10]]],
+ ["Hot dog, beef or chicken","🌭","Burgers and grill","",[["Burger bun",50],["Beef or chicken sausage",70],["Ketchup or BBQ",20],["Mayo or aioli",10]]],
  ["Fries, side","🍟","Burgers and grill","chips",[["Fries",170]]],
  ["Döner kebab in bread","🥙","Kebab and Middle East","doner shawarma",[["Pita or flatbread",150],["Kebab meat",240],["Garlic or yoghurt dressing",65],["Salad and vegetables",90]]],
  ["Dürüm kebab wrap","🌯","Kebab and Middle East","durum roll",[["Tortilla",110],["Kebab meat",190],["Garlic or yoghurt dressing",55],["Salad and vegetables",80]]],
@@ -2151,11 +2149,11 @@ const EAT=[
  ["Shish kebab with rice","🍗","Kebab and Middle East","skewers adana",[["Lamb",180],["Pilau rice",220],["Salad and vegetables",90],["Pita or flatbread",50],["Oil or butter",10]]],
  ["Hummus with bread","🥙","Kebab and Middle East","meze",[["Hummus",150],["Pita or flatbread",100],["Oil or butter",12]]],
  ["Shakshuka with bread","🍳","Kebab and Middle East","eggs tomato",[["Egg",120],["Tomato sauce",220],["Oil or butter",18],["Bread",80]]],
- ["Gyros with fries","🥙","Greek and Spanish","pita souvlaki",[["Pork",170],["Pita or flatbread",80],["Fries",120],["Garlic or yoghurt dressing",60],["Salad and vegetables",60],["Oil or butter",10]]],
+ ["Chicken gyros with fries","🥙","Greek and Spanish","pita souvlaki",[["Grilled chicken",170],["Pita or flatbread",80],["Fries",120],["Garlic or yoghurt dressing",60],["Salad and vegetables",60],["Oil or butter",14]]],
  ["Greek salad","🥗","Greek and Spanish","feta",[["Salad and vegetables",280],["Feta",90],["Olives",30],["Oil or butter",22]]],
  ["Moussaka","🍲","Greek and Spanish","",[["Minced beef",110],["Cooked vegetables",160],["Boiled potatoes",80],["Creamy sauce",100],["Cheese",25],["Oil or butter",18]]],
  ["Paella","🥘","Greek and Spanish","seafood rice",[["White rice",330],["Shrimp",60],["Mussels",40],["Grilled chicken",70],["Oil or butter",25],["Cooked vegetables",50]]],
- ["Tapas, mixed plate","🍤","Greek and Spanish","",[["Bread",70],["Ham",50],["Cheese",40],["Roast potatoes",120],["Olives",30],["Shrimp",50],["Mayo or aioli",25],["Oil or butter",12]]],
+ ["Tapas, mixed plate","🍤","Greek and Spanish","",[["Bread",70],["Cheese",50],["Roast potatoes",120],["Olives",30],["Shrimp",80],["Mayo or aioli",25],["Oil or butter",12]]],
  ["Tortilla española","🥚","Greek and Spanish","spanish omelette potato",[["Egg",130],["Boiled potatoes",140],["Oil or butter",22]]],
  ["Chicken tikka masala with rice","🍛","Indian and Thai","curry butter chicken korma",[["Grilled chicken",180],["Curry sauce",270],["Pilau rice",330],["Oil or butter",18]]],
  ["Butter chicken with rice and naan","🍛","Indian and Thai","curry",[["Grilled chicken",170],["Curry sauce",250],["Pilau rice",250],["Naan",110],["Oil or butter",18]]],
@@ -2168,8 +2166,8 @@ const EAT=[
  ["Sweet and sour chicken with rice","🍗","Chinese and Japanese","",[["Fried chicken",250],["Sweet and sour sauce",200],["Fried rice",400]]],
  ["Beef in sauce with rice","🥩","Chinese and Japanese","stir fry black bean oyster",[["Beef steak",150],["Cooked vegetables",130],["Teriyaki or soy glaze",70],["White rice",280],["Oil or butter",22]]],
  ["Spring rolls","🌯","Chinese and Japanese","starter",[["Dough, fried",100],["Cooked vegetables",60],["Sweet and sour sauce",30]]],
- ["Dumplings, 8 pieces","🥟","Chinese and Japanese","gyoza dim sum",[["Noodles",120],["Pork",80],["Cooked vegetables",40],["Oil or butter",9],["Teriyaki or soy glaze",10]]],
- ["Ramen","🍜","Chinese and Japanese","noodle soup",[["Noodles",240],["Pork",80],["Egg",55],["Soup broth",400],["Oil or butter",20],["Cooked vegetables",50]]],
+ ["Chicken or shrimp dumplings, 8 pieces","🥟","Chinese and Japanese","gyoza dim sum",[["Noodles",120],["Grilled chicken",80],["Cooked vegetables",40],["Oil or butter",12],["Teriyaki or soy glaze",10]]],
+ ["Chicken ramen","🍜","Chinese and Japanese","noodle soup",[["Noodles",240],["Grilled chicken",90],["Egg",55],["Soup broth",400],["Oil or butter",20],["Cooked vegetables",50]]],
  ["Pho","🍜","Chinese and Japanese","vietnamese noodle soup",[["Rice noodles",240],["Beef steak",90],["Soup broth",500],["Cooked vegetables",50],["Oil or butter",5]]],
  ["Sushi, 8 pieces","🍣","Chinese and Japanese","maki rolls nigiri",[["Sushi rice",180],["Salmon",65],["Salad and vegetables",25],["Mayo or aioli",8]]],
  ["Sushi menu, 16 pieces","🍣","Chinese and Japanese","maki rolls nigiri",[["Sushi rice",360],["Salmon",130],["Salad and vegetables",50],["Mayo or aioli",16]]],
@@ -2189,12 +2187,12 @@ const EAT=[
  ["Side salad","🥗","Salads and light","",[["Salad and vegetables",120],["Salad dressing",15]]],
  ["Tomato soup with bread","🍲","Salads and light","",[["Tomato sauce",320],["Creamy sauce",25],["Bread",60],["Oil or butter",6]]],
  ["Creamy soup with bread","🍲","Salads and light","mushroom",[["Creamy sauce",120],["Soup broth",200],["Cooked vegetables",60],["Bread",60],["Oil or butter",6]]],
- ["Club sandwich with fries","🥪","Salads and light","",[["Bread",110],["Grilled chicken",90],["Bacon",25],["Mayo or aioli",30],["Salad and vegetables",50],["Fries",130]]],
- ["Sandwich or panini","🥪","Salads and light","baguette toast ham cheese",[["Bread",130],["Ham",50],["Cheese",45],["Oil or butter",10],["Salad and vegetables",25]]],
+ ["Chicken club sandwich with fries","🥪","Salads and light","",[["Bread",110],["Grilled chicken",120],["Mayo or aioli",30],["Salad and vegetables",50],["Fries",130]]],
+ ["Sandwich or panini, chicken and cheese","🥪","Salads and light","baguette toast turkey",[["Bread",130],["Turkey slices",50],["Cheese",45],["Oil or butter",10],["Salad and vegetables",25]]],
  ["Bread with butter or oil","🥖","Salads and light","bread basket",[["Bread",70],["Oil or butter",12]]],
- ["Hotel breakfast, full plate","🍳","Breakfast","english buffet eggs bacon",[["Egg",120],["Bacon",35],["Sausage",60],["Bread",70],["Oil or butter",15],["Beans",60],["Fruit",80]]],
+ ["Hotel breakfast, full plate","🍳","Breakfast","english buffet eggs",[["Egg",130],["Beef or chicken sausage",60],["Bread",80],["Cheese",25],["Oil or butter",15],["Beans",60],["Fruit",80]]],
  ["Omelette with bread","🍳","Breakfast","omelet",[["Egg",150],["Cheese",25],["Oil or butter",12],["Bread",60]]],
- ["Eggs Benedict","🍳","Breakfast","hollandaise",[["Egg",110],["Burger bun",70],["Ham",50],["Creamy sauce",60],["Oil or butter",25]]],
+ ["Eggs with salmon and hollandaise","🍳","Breakfast","benedict royale",[["Egg",110],["Burger bun",70],["Salmon",50],["Creamy sauce",60],["Oil or butter",25]]],
  ["Avocado toast with egg","🥑","Breakfast","",[["Bread",90],["Guacamole",90],["Egg",55],["Oil or butter",8]]],
  ["Croissant","🥐","Breakfast","",[["Croissant",65]]],
  ["Pancakes with syrup","🥞","Breakfast","crepes",[["Pancakes",210],["Syrup or jam",45],["Oil or butter",10],["Fruit",40]]],
