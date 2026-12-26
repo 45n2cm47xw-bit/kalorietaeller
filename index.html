@@ -334,7 +334,7 @@ body.adding .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .cam{position:fixed;inset:0;background:#090a0d;color:#fff;z-index:30;display:grid;grid-template-rows:minmax(0,1fr) auto;animation:none}
 html:not(:is([data-scene=bento],[data-scene=journal],[data-scene=orbit])) .cam{--beam:var(--cam,#ff6845)}
 .camv{position:relative;overflow:hidden}
-.cam video{display:block;width:100%;height:100%;object-fit:cover}
+.cam video{display:block;width:100%;height:100%;object-fit:cover;opacity:0}.cam.live video,.cam.hit video{opacity:1;transition:opacity .12s linear}
 .cam .frame{position:absolute;inset:0;margin:auto;width:min(86%,540px);height:min(40vw,40%,235px);border:1px solid #ffffff73;border-radius:22px;box-shadow:0 0 0 9999px #04060bc2;pointer-events:none}
 .cam .frame:before{content:"";position:absolute;inset:-2px;border:4px solid white;border-radius:inherit;clip-path:polygon(0 0,15% 0,15% 25%,85% 25%,85% 0,100% 0,100% 100%,85% 100%,85% 75%,15% 75%,15% 100%,0 100%,0 75%,100% 75%,100% 25%,0 25%)}
 .cam .frame i{position:absolute;inset:7% 3%;display:none}
@@ -1199,6 +1199,30 @@ html[data-style=bars] #s-today .weekly{display:none}
 .mps em{font-style:normal;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:0;white-space:nowrap;padding:3px 8px;border-radius:7px;color:color-mix(in srgb,var(--mk) 54%,var(--ink));background:color-mix(in srgb,var(--mk) 18%,transparent)}
 .mps .mc{--mk:#2dbf9f}.mps .mf{--mk:#a06be8}.mps .mp{--mk:#f5a531}
 
+/* ---- Scanner ---- */
+#cam{display:block;background:#0b0b0d}#cam[hidden]{display:none}
+/* billedet er 9:16 i fuld bredde, så kameraet ikke zoomes ind */
+#cam .camv{position:absolute;inset:0 0 auto;height:min(100%,177.8vw)}
+#cam .frame{width:min(84%,440px);height:min(46vw,34%,230px);border:0;border-radius:28px;box-shadow:0 0 0 9999px rgba(0,0,0,.46)}
+#cam .frame:before{inset:-3px;border:0;border-radius:0;clip-path:none;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 41V25A22 22 0 0 1 25 3H41'/%3E%3C/svg%3E") 0 0/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 3H19A22 22 0 0 1 41 25V41'/%3E%3C/svg%3E") 100% 0/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M41 3V19A22 22 0 0 1 19 41H3'/%3E%3C/svg%3E") 100% 100%/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 3V19A22 22 0 0 0 25 41H41'/%3E%3C/svg%3E") 0 100%/44px 44px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 41V25A22 22 0 0 1 25 3H41'/%3E%3C/svg%3E") 0 0/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 3H19A22 22 0 0 1 41 25V41'/%3E%3C/svg%3E") 100% 0/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M41 3V19A22 22 0 0 1 19 41H3'/%3E%3C/svg%3E") 100% 100%/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 3V19A22 22 0 0 0 25 41H41'/%3E%3C/svg%3E") 0 100%/44px 44px no-repeat;transition:background-color .15s}
+#cam .frame i{inset:12% 7%}
+#cam .frame i:after{height:2px;background:linear-gradient(90deg,transparent,var(--beam) 18%,var(--beam) 82%,transparent);box-shadow:none;filter:drop-shadow(0 0 5px var(--beam))}
+#cam.hit .frame{background:rgba(8,40,30,.72)}#cam.hit .frame:before{background:#4fe3a8}#cam.hit .frame i{display:none}
+#camcode{font-weight:650;color:#fff}
+#cam .camsay{position:absolute;left:50%;translate:-50%;width:max-content;max-width:90%;top:calc(50% + min(23vw,17%,115px) + 20px);display:grid;gap:3px;text-align:center;padding:10px 18px;border-radius:20px;background:rgba(20,20,23,.66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#camst{font-size:clamp(14.5px,4.1vw,16px);font-weight:600}
+#cam .camtip{position:static;font-size:14px;text-shadow:none;color:#ffffffc4}
+#cam .cambar{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 26px;text-align:center;font-size:17px;background:linear-gradient(#000a,transparent)}
+#cam .cambar b{font-weight:600}
+#cam button{color:#fff;background:none;border:0;padding:0;transition:transform .14s ease,opacity .2s}#cam button:active{transform:scale(.93)}
+#camx{display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(40,40,44,.62)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}#camx svg{width:20px;height:20px}
+#cam .camrow{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:clamp(10px,5vw,26px);padding:34px 12px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b)}
+#cam .camrow button{display:grid;justify-items:center;gap:7px;width:68px;font:500 13px var(--fun);white-space:nowrap}#cam .camrow button[hidden]{display:none}
+#cam .camrow svg{box-sizing:border-box;width:58px;height:58px;padding:17px;border-radius:50%;background:rgba(40,40,44,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .18s,color .18s}
+#cam .camrow button[aria-pressed=true] svg{background:#fff;color:#111}
+#cam .camrow button:disabled{opacity:.55}
+@media(max-height:480px){#cam .camrow{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}#cam .camrow svg{width:42px;height:42px;padding:11px}#cam .camrow span{display:none}#cam .camsay{gap:0;margin-top:-14px}#camst{font-size:14px}#cam .camtip{font-size:12px}#cam .cambar{padding-bottom:6px}}
+
 /* ---- Restaurant ---- */
 #eatsheet{height:calc(100dvh - 24px - env(safe-area-inset-top));align-content:start}
 #eatone:not([hidden]),#eatpick:not([hidden]){display:grid;gap:14px}
@@ -1233,7 +1257,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798297031">
+<meta name="kt-build" content="1798299573">
 </head>
 <body>
 <div class="app">
@@ -1612,7 +1636,7 @@ html[data-style=bars] #s-today .weekly{display:none}
  </div>
 </div>
 <nav class="tabbar" aria-label="Tabs"><div class="pill"><button data-s="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M3.5 7.5h3M3.5 12h3M3.5 16.5h3M9.5 12.2l2 2 3.6-4"/></svg><span>Today</span></button><button data-s="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/><circle cx="17.5" cy="7.5" r="1.3"/></svg><span>Weight</span></button><button data-s="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button></div><button type="button" class="dusk-cal" id="dcal" aria-label="Choose date"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 2v6m8-6v6M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg></button><button class="fab" id="fab" aria-label="Add" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></nav>
-<div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Scan barcode" hidden><div class="camv"><video id="vid" playsinline muted></video><div class="frame"><i></i></div><div class="camtop" role="status"><span id="camst"></span></div><b id="camcode"></b><span class="camtip"></span></div><div class="bar2"><div class="cbtn"><button id="torch" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 6H9z"/><path d="M9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9"/><path d="M12 13v2"/></svg><span>Light</span></button><button id="zoom" hidden aria-pressed="false" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20M8 10.5h5M10.5 8v5"/></svg><span>1×</span></button><button id="camx">Close</button></div><div class="altScan"><button id="camPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M4 19l5-5 2 2 5-6 5 5"/></svg>Choose photo</button><button id="camManual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Type code</button></div></div></div>
+<div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Scan barcode" hidden><div class="camv"><video id="vid" playsinline muted autoplay></video><div class="frame"><i></i></div><b id="camcode"></b><div class="camsay"><span id="camst" role="status"></span><span class="camtip"></span></div></div><div class="cambar"><button id="camx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Scan barcode</b></div><div class="camrow"><button id="camPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M4 19l5-5 2 2 5-6 5 5"/></svg><span>Photo</span></button><button id="torch" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 6H9z"/><path d="M9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9"/><path d="M12 13v2"/></svg><span>Light</span></button><button id="zoom" hidden aria-pressed="false" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20M8 10.5h5M10.5 8v5"/></svg><span>1×</span></button><button id="camManual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg><span>Type code</span></button></div></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -3457,9 +3481,23 @@ if(!window.claude&&navigator.mediaDevices?.getUserMedia&&window.isSecureContext)
  $("live").hidden=false;$("eanlbl").textContent="Or type the barcode number";
  if(!window.BarcodeDetector&&!navigator.connection?.saveData){
   const warm=()=>loadZW().catch(()=>{});
+  // hent læseren i ro og mag, så den er klar før første scanning
+  addEventListener("load",()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(warm),2500));
   document.querySelectorAll('#scanNow,#t-scan,#live,[data-act="scan"]').forEach(b=>b.addEventListener("pointerdown",warm,{passive:true}));
  }
 }
+// Kameraet startes, når fingeren rammer knappen, ikke først når den slippes. Kun hvis kameraet allerede er tilladt,
+// ellers ville spørgsmålet fra telefonen komme midt i trykket. Bliver det ikke til et tryk, slukkes det igen.
+let camOK=false,camPre=null;
+const camOpen=()=>navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+function camDrop(){const p=camPre;if(!p)return;camPre=null;clearTimeout(p.timer);p.stream.then(x=>x.getTracks().forEach(t=>t.stop()),()=>{})}
+function camPrime(){if(!camOK||camPre||session||document.hidden)return;const p=camPre={stream:camOpen()};p.stream.catch(()=>{});p.timer=setTimeout(()=>{if(camPre===p)camDrop()},1200)}
+if(!$("live").hidden){
+ try{navigator.permissions?.query({name:"camera"}).then(p=>{camOK=p.state==="granted";p.onchange=()=>{camOK=p.state==="granted"}}).catch(()=>{})}catch{}
+ for(const b of document.querySelectorAll('#scanNow,#t-scan,#live,[data-act="scan"]')){b.addEventListener("pointerdown",camPrime,{passive:true});b.addEventListener("pointercancel",camDrop)}
+}
+// hvilke knapper (lys, zoom) kameraet har, så de står der med det samme næste gang
+const camHas=()=>{try{return JSON.parse(localStorage.getItem("kt-cam")||"{}")||{}}catch{return {}}};
 async function scanReader(){
  let native=null,software=null,failed=false;
  if(window.BarcodeDetector)try{
@@ -3498,12 +3536,12 @@ async function scanReader(){
  };
 }
 function releaseCamera(s){
- clearTimeout(s.timer);clearTimeout(s.capTimer);
+ clearTimeout(s.timer);clearTimeout(s.capTimer);clearTimeout(s.slow);
  if(s.frame!=null)vid.cancelVideoFrameCallback?.(s.frame);
  s.stream?.getTracks().forEach(t=>t.stop());
  s.track=null;s.stream=null;vid.srcObject=null;
- cam.classList.remove("active");
- $("torch").hidden=$("zoom").hidden=true;
+ cam.classList.remove("active","live");
+ $("torch").disabled=$("zoom").disabled=true;
 }
 function camStop(){
  const s=session;if(!s)return;
@@ -3516,8 +3554,8 @@ $("camx").onclick=camStop;
 $("camManual").onclick=()=>{camStop();$("ean").focus();$("ean").select()};
 $("camPhoto").onclick=$("scanPhoto").onclick=()=>{camStop();$("barcodeFile").click()};
 addEventListener("keydown",e=>{if(session&&e.key==="Escape")camStop()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)camStop()});
-addEventListener("pagehide",camStop);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){camDrop();camStop()}});
+addEventListener("pagehide",()=>{camDrop();camStop()});
 
 for(const id of ["torch","zoom"])$(id).onclick=async()=>{
  const s=session,b=$(id);if(!s?.track)return;
@@ -3531,11 +3569,14 @@ for(const id of ["torch","zoom"])$(id).onclick=async()=>{
  }catch{if(session===s)b.hidden=true}
  finally{if(session===s)b.disabled=false}
 };
-function cameraControls(s){
+function cameraControls(s,late){
  if(session!==s||!s.track)return;
- let cap;try{cap=s.track.getCapabilities?.()||{}}catch{return}
- if(cap.torch===true||cap.torch?.includes?.(true))$("torch").hidden=false;
- if(cap.zoom?.max>=2&&cap.zoom.min<=1)$("zoom").hidden=false;
+ let cap;try{cap=s.track.getCapabilities?.()||{}}catch{cap={}}
+ const has={torch:cap.torch===true||!!cap.torch?.includes?.(true),zoom:cap.zoom?.max>=2&&cap.zoom.min<=1};
+ // iPhone oplyser først lys og zoom lidt efter start, så knapper skjules først ved det sene tjek
+ for(const id of ["torch","zoom"]){const b=$(id);if(has[id]){if(b.hidden||!s.caps?.[id])b.disabled=false;b.hidden=false}else if(late)b.hidden=true}
+ s.caps={torch:has.torch||s.caps?.torch,zoom:has.zoom||s.caps?.zoom};
+ if(late)try{localStorage.setItem("kt-cam",JSON.stringify(has))}catch{}
  if(!s.focus&&cap.focusMode?.includes("continuous")){
   s.focus=true;s.track.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{});
  }
@@ -3545,7 +3586,9 @@ function scanCrop(v,wide){
  const W=v.videoWidth,H=v.videoHeight,box=v.getBoundingClientRect(),fr=cam.querySelector(".frame").getBoundingClientRect();
  const scale=Math.max(box.width/W,box.height/H);
  const w=Math.min(box.width,fr.width*1.14)/scale,h=Math.min(box.height,fr.height*(wide?1.95:1.16))/scale;
- return [(W-w)/2,(H-h)/2,w,h];
+ // hele pixels: ellers sløres de tynde streger, når udsnittet kopieres
+ const cw=Math.min(W,Math.round(w)),ch=Math.min(H,Math.round(h));
+ return [Math.round((W-cw)/2),Math.round((H-ch)/2),cw,ch];
 }
 async function scanFrames(s,read){
  const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
@@ -3602,23 +3645,31 @@ $("live").onclick=async()=>{
  dingPrime();camStop();cancelLookup();stat("");
  const s=session={errors:0};
  cam.hidden=false;cam.classList.remove("hit");$("camcode").textContent="";
- $("camst").textContent="Starting the camera…";tip.textContent="Get the barcode ready";
+ // rammen, teksten og stregen er der fra første øjeblik; kun billedet toner ind, når kameraet leverer
+ $("camst").textContent="Fit the whole barcode in the frame";tip.textContent="Hold the phone still for a moment.";
+ cam.classList.remove("live");cam.classList.add("active");
+ s.slow=setTimeout(()=>{if(session===s&&!cam.classList.contains("live"))$("camst").textContent="Starting the camera…"},2000);
+ const has=camHas();
  $("camx").focus({preventScroll:true});
- for(const b of [$("zoom"),$("torch")]){b.disabled=false;b.setAttribute("aria-pressed",false)}
+ for(const b of [$("zoom"),$("torch")]){b.hidden=!has[b.id];b.disabled=true;b.setAttribute("aria-pressed",false)}
  $("zoom").querySelector("span").textContent="1×";
  const ready=scanReader().catch(()=>null);
  try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+  const pre=camPre;camPre=null;clearTimeout(pre?.timer);
+  const stream=await (pre?pre.stream:camOpen());camOK=true;
   if(session!==s){stream.getTracks().forEach(t=>t.stop());return}
   s.stream=stream;s.track=stream.getVideoTracks()[0];
   s.track.onended=()=>{if(session===s&&s.track){camStop();stat("The camera stopped. Try again.")}};
-  vid.srcObject=stream;await vid.play();if(session!==s)return;
-  cameraControls(s);s.capTimer=setTimeout(()=>cameraControls(s),600);
-  $("camst").textContent="Getting the scanner ready…";
-  const read=await ready;if(session!==s)return;
+  const shown=()=>{if(session!==s||cam.classList.contains("live"))return;clearTimeout(s.slow);cam.classList.add("live");$("camst").textContent="Fit the whole barcode in the frame"};
+  vid.srcObject=stream;
+  if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(shown);
+  await vid.play();if(session!==s)return;
+  if(!vid.requestVideoFrameCallback)shown();
+  cameraControls(s);s.capTimer=setTimeout(()=>cameraControls(s,true),600);
+  const wait=setTimeout(()=>{if(session===s)$("camst").textContent="Getting the scanner ready…"},1500);
+  const read=await ready;clearTimeout(wait);if(session!==s)return;
   if(!read){camStop();stat("The scanner couldn't be loaded. Check your connection, or type the numbers.");return}
   $("camst").textContent="Fit the whole barcode in the frame";
-  tip.textContent="Hold the phone still for a moment.";cam.classList.add("active");
   scanFrames(s,read);
  }catch(err){
   if(session!==s)return;
