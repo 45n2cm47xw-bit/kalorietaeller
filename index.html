@@ -1497,7 +1497,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
   <label><span id="edql">Antal portioner</span><input id="edq" type="text" min="0.25" step="0.25" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
   <div><span class="note" style="margin:0" id="edm"></span><div class="total" id="edt">0 kcal</div></div>
  </div>
- <div class="chips" id="edchips"><button type="button" data-q="0.5">½</button><button type="button" data-q="1">1</button><button type="button" data-q="1.5">1½</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button></div>
+ <div class="chips" id="edchips"><button type="button" data-q="1">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button><button type="button" data-q="4">4</button></div>
  <label>Måltid<select id="edmeal"></select></label>
  <details id="ednut"><summary>Ret næringsværdier</summary>
   <span class="note" style="margin:0" id="ednl">Pr. portion</span>
@@ -2360,7 +2360,7 @@ function pkChips(){const sel=$("pkunit"),u=sel.value,us=[...sel.options];
  $("pkuchips").innerHTML=shown.length<2?"":shown.map(o=>{const v=o.value,l=v==="p"?(o.text.match(/^1 ([^(·]+)/)?.[1]||"Portion").trim():v==="g100"?(o.text.match(/^100 (g|ml)/)?.[0]||"100 g"):PKU[v]?.[0]||o.text;return `<button type="button" role="radio" data-u="${v}" aria-checked="${v===u}">${esc(l.charAt(0).toUpperCase()+l.slice(1))}</button>`}).join("");
  const un=u==="p"?"portion":u==="g100"?(pkU()==="ml"?"× 100 ml":"× 100 g"):u==="ml1"?"ml":"g";$("pkuname").textContent=un;
  const gm=u==="g1"||u==="ml1",PG=picked?pkPG(picked):0;
- const q=gm?[...new Set([PG?Math.round(PG):0,50,100,150,200,250].filter(x=>x>0))].sort((a,b)=>a-b).slice(0,5):[0.5,1,1.5,2,3];
+ const q=gm?[...new Set([PG?Math.round(PG):0,50,100,150,200,250].filter(x=>x>0))].sort((a,b)=>a-b).slice(0,5):[1,2,3,4];
  $("pkquick").innerHTML=q.map(x=>`<button type="button" data-q="${x}">${gm?fmt(x)+" "+un+(PG&&x===Math.round(PG)?" · portion":""):String(x).replace(".5","½").replace(/^0½$/,"½")}</button>`).join("");
  pkQuickOn()}
 function pkQuickOn(){const v=pkV(),inp=$("pkg");if($("pkunit").value==="p")$("pkuname").textContent=v===1||v<1?"portion":"portioner";inp.style.width=Math.max(2,String(inp.value||"0").length+.6)+"ch";for(const b of $("pkquick").children)b.classList.toggle("on",+b.dataset.q===v)}
@@ -2369,7 +2369,7 @@ function pkMealChips(){pkAccTone();const m=$("pkmeal").value;$("pkmchips").inner
 $("pkuchips").onclick=e=>{const b=e.target.closest("[data-u]");if(!b||b.dataset.u===$("pkunit").value)return;$("pkunit").value=b.dataset.u;$("pkunit").onchange()};
 $("pkquick").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;pkSet(+b.dataset.q);pkTot();pkQuickOn()};
 $("pkmchips").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;$("pkmeal").value=b.dataset.m;$("pkmeal").onchange()};
-const pkStep=d=>{const u=$("pkunit").value,gm=u==="g1"||u==="ml1",st=gm?(pkV()<50&&d<0||pkV()<50&&d>0&&pkV()+10<=50?5:10):0.5;let v=Math.max(0,Math.round((pkV()+d*st)/st)*st);pkSet(v);pkTot();pkQuickOn();try{navigator.vibrate?.(5)}catch{}};
+const pkStep=d=>{const u=$("pkunit").value,gm=u==="g1"||u==="ml1",st=gm?(pkV()<50&&d<0||pkV()<50&&d>0&&pkV()+10<=50?5:10):1;let v=Math.max(gm?0:1,Math.round((pkV()+d*st)/st)*st);pkSet(v);pkTot();pkQuickOn();try{navigator.vibrate?.(5)}catch{}};
 $("pkminus").onclick=()=>pkStep(-1);$("pkplus").onclick=()=>pkStep(1);
 const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 function pkTot(){
