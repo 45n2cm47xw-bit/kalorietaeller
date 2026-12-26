@@ -1286,8 +1286,33 @@ html[data-scene=enkel] .tabbar .fab{border-radius:50%;box-shadow:none!important}
 html[data-scene=enkel][data-skin=white] #s-today{--card:#f4f4f6}
 html[data-scene=enkel] #scanNow{align-self:center;margin:0}html[data-scene=enkel] #chooseDesign{align-self:center;margin:0}
 @media(max-width:859px){html[data-scene=enkel] #kcal{order:0}html[data-scene=enkel] .food-diary{order:1}html[data-scene=enkel] .daily{order:2}html[data-scene=enkel] .weekly{order:3}}
+
+/* Enkel: søgesiden som en almindelig liste */
+html[data-scene=enkel] #p-search .sbox{border:0;border-radius:10px;background:var(--card);min-height:42px}
+html[data-scene=enkel] #p-search .sbox:focus-within{box-shadow:none}
+html[data-scene=enkel][data-skin=white] #p-search .sbox{background:#f0f0f3}
+html[data-scene=enkel] #p-search .acts2{gap:0;margin-top:4px}
+html[data-scene=enkel] #p-search .acts2 button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:46px;padding:0 2px;background:none!important;border:0;border-radius:0;box-shadow:none;font-size:15px;font-weight:400;color:var(--ink)}
+html[data-scene=enkel] #p-search .acts2 button+button{justify-content:flex-end}
+html[data-scene=enkel] #p-search .acts2 svg{width:20px;height:20px;color:var(--mute)}
+html[data-scene=enkel] #p-search .acts2 svg *{stroke:currentColor}
+html[data-scene=enkel] #p-search #filt.tabs2{gap:20px;margin-top:2px;padding:0 16px;border-bottom:.5px solid var(--line)}
+html[data-scene=enkel] #p-search #filt button{background:none;border:0;border-radius:0;min-height:44px;padding:0;font-size:15px;font-weight:400;color:var(--mute)}
+html[data-scene=enkel] #p-search #filt button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+html[data-scene=enkel] #p-search #filt .tab-heart{display:none}
+html[data-scene=enkel] #flist .lh{font-size:13px;font-weight:400;color:var(--mute);margin:18px 0 2px}
+html[data-scene=enkel] #p-search :is(#flist,#onlist).list{gap:0;margin-top:0}
+html[data-scene=enkel] #flist .fr{display:flex;gap:0;min-height:58px;padding:0;background:none;border:0;border-bottom:.5px solid var(--line);border-radius:0}
+html[data-scene=enkel] #flist .fr>button[data-f]{flex:1;display:block;min-height:58px;padding:10px 8px 10px 0}
+html[data-scene=enkel] #flist .fr .emo{display:none}
+html[data-scene=enkel] #flist .fr b{font-size:16px;font-weight:400}
+html[data-scene=enkel] #flist .fr small{font-size:13px;margin-top:2px}
+html[data-scene=enkel] #flist .qadd{background:none;margin-right:-11px;color:var(--label,var(--accent-text,var(--acc)))}
+html[data-scene=enkel] #flist .qadd svg{width:22px;height:22px}
+html[data-scene=enkel] #flist .fav-toggle{background:none;font-size:17px;color:var(--mute);width:36px}
+html[data-scene=enkel] #flist .fav-toggle[aria-pressed=false]{display:none}
 </style>
-<meta name="kt-build" content="1798264460">
+<meta name="kt-build" content="1798265392">
 </head>
 <body>
 <div class="app">
@@ -2367,7 +2392,7 @@ function renderFoods(){
  const H=new Map(secs.filter(([i,t])=>t&&i<shown.length&&(i>0||shown.length)).map(([i,t])=>[i,t]));
  if(H.has(0)&&secs[1]&&secs[1][0]===0)H.set(0,secs[1][1]);
  const favoriteNames=new Set(favs().map(favKey));
- $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f),on=favoriteNames.has(favKey(f));return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}">${foodPicture(f.n)}<b>${esc(f.n)}</b>${f.side?`<small class="mcSide">${esc(f.side)}</small>`:""}<small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag&&!f.group?", "+esc(f.tag):""}</small></button><button type="button" class="fav-toggle" data-fav="${i}" aria-pressed="${on}" aria-label="${esc((on?"Fjern fra favoritter: ":"Gem som favorit: ")+f.n)}" title="${on?"Fjern fra favoritter":"Gem som favorit"}"><span aria-hidden="true">${on?"♥":"♡"}</span></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
+ $("flist").innerHTML=shown.slice(0,lim).map((f,i)=>{const d=defAmt(f),on=favoriteNames.has(favKey(f));return `${H.has(i)?`<h3 class="lh">${H.get(i)}</h3>`:""}<div class="fr"><button type="button" data-f="${i}">${foodPicture(f.n)}<b>${esc(f.n)}</b>${f.side?`<small class="mcSide">${esc(f.side)}</small>`:""}<small>${fmt(d.k)} kcal, ${esc(d.l)}${f.tag&&!f.group&&f.tag!=="senest"?", "+esc(f.tag):""}</small></button><button type="button" class="fav-toggle" data-fav="${i}" aria-pressed="${on}" aria-label="${esc((on?"Fjern fra favoritter: ":"Gem som favorit: ")+f.n)}" title="${on?"Fjern fra favoritter":"Gem som favorit"}"><span aria-hidden="true">${on?"♥":"♡"}</span></button><button type="button" class="qadd" data-qa="${i}" aria-label="Tilføj ${esc(f.n)} med det samme">${PLUS_SVG}</button></div>`}).join("");
  $("fnote").textContent=hint;$("fnote").hidden=!hint;
  $("qx").hidden=!q;
  $("online").hidden=!((sample||!window.claude)&&q.length>=3);
