@@ -473,9 +473,8 @@ html:not(:is([data-scene=bento],[data-scene=journal],[data-scene=orbit])) .cam{-
 
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 /* pile på fold-ud-punkterne, der drejer med */
-#calcd>summary{list-style:none}#calcd>summary::-webkit-details-marker{display:none}
-#calcd>summary::after,#ednut>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .32s cubic-bezier(.34,1.3,.64,1)}
-#calcd.isopen>summary::after,#ednut.isopen>summary::after{transform:translateY(2px) rotate(-135deg)}
+#ednut>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .32s cubic-bezier(.34,1.3,.64,1)}
+#ednut.isopen>summary::after{transform:translateY(2px) rotate(-135deg)}
 /* knapper giver efter, når man trykker */
 .pri,.acts2 button,.meal-add,#looks button,.exchips button,.menu button,.lrow,.it2,.pill button,#wk button,.tabs2 button,#eango,#bkout,#bkin,#live,#usecalc,.pkx,.pkedit{transition:transform .14s ease,background-color .22s,color .22s,box-shadow .22s,opacity .2s}
 .pri:active,.acts2 button:active,.meal-add:active,#looks button:active,.exchips button:active,#eango:active,#bkout:active,#bkin:active,#live:active,#usecalc:active,.pkx:active,.pkedit:active{transform:scale(.96)}
@@ -1311,8 +1310,37 @@ html[data-scene=enkel] #flist .qadd{background:none;margin-right:-11px;color:var
 html[data-scene=enkel] #flist .qadd svg{width:22px;height:22px}
 html[data-scene=enkel] #flist .fav-toggle{background:none;font-size:17px;color:var(--mute);width:36px}
 html[data-scene=enkel] #flist .fav-toggle[aria-pressed=false]{display:none}
+
+/* ---- Indstillinger: rækker, der åbner et ark ---- */
+.setgrp{background:var(--card);border-radius:14px;overflow:hidden}
+#s-goal{gap:18px}
+.setgrp .setrow,.setgrp #designSettings{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px 0 16px;background:none;border:0;border-radius:0;font-size:16.5px;font-weight:400;color:var(--ink);text-align:start;box-shadow:none}
+.setrow+.setrow{border-top:.5px solid var(--line)!important}
+.setrow:active{background:var(--fill)!important}
+.setgrp .setrow small{margin-left:auto;font-size:15px;font-weight:400;color:var(--mute);text-align:right}
+.setgrp .setrow svg{width:17px;height:17px;flex:none;stroke:var(--mute);fill:none;stroke-width:2;stroke:var(--mute)!important}
+:root[data-skin=white]:not([data-scene=dusk]) .setgrp{background:#f4f4f6}
+.setsheet{max-height:calc(100dvh - 24px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
+.setsheet:not([hidden]),.setsheet form{display:grid;gap:14px}
+.setsheet .phd h3{font-size:19px;font-weight:600;margin:0}
+.srow{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;min-height:50px;font-size:16.5px;font-weight:400;color:var(--ink)}
+.srow+.srow{border-top:.5px solid var(--line)}
+.srow>span{flex:1}
+.srow em{font-style:normal;color:var(--mute);width:32px;font-size:15px}
+.setsheet .srow :is(input,select){width:auto;min-width:0;height:36px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:var(--fill);color:var(--ink);font-size:16.5px;font-weight:500;text-align:right;margin:0}
+.setsheet .srow input{flex:none;width:92px}
+.setsheet .srow select{max-width:210px;appearance:none;-webkit-appearance:none;text-align-last:right;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px;background-repeat:no-repeat}
+.setnote{margin:0;font-size:14px;line-height:1.4;color:var(--mute);text-align:start}
+.setnote:empty{display:none}
+.setsheet .phd{align-items:center}.setsheet .phd .pkx{margin:0}
+.setsheet .srow :is(input,select):focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+#calcout{display:grid;gap:5px;animation:none;border-top:.5px solid var(--line);padding-top:14px}
+.calcres{display:flex;justify-content:space-between;align-items:baseline;font-size:16.5px}
+.calcres b{font-size:22px;font-weight:700}
+.calcwarn{color:var(--ink)}
+.setsheet .pri:disabled{opacity:.4}
 </style>
-<meta name="kt-build" content="1798265392">
+<meta name="kt-build" content="1798266588">
 </head>
 <body>
 <div class="app">
@@ -1517,47 +1545,16 @@ html[data-scene=enkel] #flist .fav-toggle[aria-pressed=false]{display:none}
 
 <section class="screen" id="s-goal" hidden>
  <h1>Indstillinger</h1>
- <h2 class="sec">Dagligt mål</h2>
- <div class="card">
-   <form id="gform" class="f">
-    <div class="grid2">
-     <label>Kalorier pr. dag<input id="gk" type="text" min="800" max="6000" step="10" value="2000" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-     <label>Protein g<input id="gp" type="text" min="0" value="120" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-     <label>Kulhydrat g<input id="gc" type="text" min="0" value="220" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-     <label>Fedt g<input id="gf" type="text" min="0" value="70" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-     <label>Målvægt kg<input id="gwt" type="text" min="30" max="300" step="0.1" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" placeholder="valgfri"></label>
-    </div>
-    <button class="pri" type="submit">Gem mål</button>
-   </form>
-   <details id="calcd" style="margin-top:18px">
-    <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Beregn et mål ud fra din krop</summary>
-    <form id="calc" class="f" style="margin-top:8px">
-     <div class="grid2">
-      <label>Køn<select id="sx"><option value="f">Kvinde</option><option value="m">Mand</option></select></label>
-      <label>Alder<input id="age" type="text" min="14" max="100" value="35" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-      <label>Højde cm<input id="hcm" type="text" min="120" max="230" value="170" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-      <label>Vægt kg<input id="wkg" type="text" min="35" max="300" value="70" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*"></label>
-      <label>Aktivitet<select id="act"><option value="1.2">Mest stillesiddende</option><option value="1.375" selected>Let motion 1–3 dage</option><option value="1.55">Moderat 3–5 dage</option><option value="1.725">Hård træning 6–7 dage</option></select></label>
-      <label>Mål<select id="aim"><option value="-500">Tab ca. ½ kg om ugen</option><option value="-250">Tab langsomt</option><option value="0" selected>Hold vægten</option><option value="250">Tag langsomt på</option></select></label>
-     </div>
-     <button type="submit">Beregn</button>
-    </form>
-    <div class="out" id="calcout" hidden></div>
-   </details>
-</div>
- <h2 class="sec">Udseende</h2>
- <button type="button" id="designSettings" aria-controls="designer" aria-haspopup="dialog">Vælg design<small id="designName"></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
- <h2 class="sec">Sikkerhedskopi</h2>
- <div class="card f">
-   <p class="status" id="sync" style="margin:0;font-weight:600;color:var(--ink)">Henter din log…</p>
-   <p class="status" style="margin:0">Din log bliver ikke slettet, når appen opdateres. Gem en kopi, hvis du skifter telefon eller browser.</p>
-   <div class="grid2">
-    <button type="button" id="bkout">Gem kopi</button>
-    <button type="button" id="bkin">Hent kopi</button>
-   </div>
-   <input type="file" id="bkfile" accept="application/json,.json" hidden>
-   <p class="status" id="bkst" style="margin:0" aria-live="polite"></p>
-</div>
+ <div class="setgrp">
+  <button type="button" class="setrow" id="opengoal" aria-haspopup="dialog">Dagligt mål<small id="setgoal"></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button type="button" class="setrow" id="opencalc" aria-haspopup="dialog">Beregn dit kaloriebehov<small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div class="setgrp">
+  <button type="button" class="setrow" id="designSettings" aria-controls="designer" aria-haspopup="dialog">Vælg design<small id="designName"></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div class="setgrp">
+  <button type="button" class="setrow" id="openbk" aria-haspopup="dialog">Sikkerhedskopi<small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
 </section>
 </div>
 <div class="scrim" id="scrim" hidden></div><div class="menu" id="menu" role="menu" aria-label="Tilføj" hidden><button role="menuitem" data-act="food"><i style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></i><span>Søg mad<small>Find fødevarer og mærkevarer</small></span></button><button role="menuitem" data-act="scan"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg></i><span>Scan stregkode<small>Brug kameraet på en vare</small></span></button><button role="menuitem" data-act="fav"><i class="menu-heart" aria-hidden="true">♥</i><span>Favoritter<small>Dine gemte fødevarer</small></span></button><button role="menuitem" data-act="weight"><i style="background:#30b158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17"/><path d="M5 16.5l4-5 3.5 3 5-7"/></svg></i><span>Log vægt<small>Skriv dagens vægt</small></span></button></div>
@@ -1607,6 +1604,36 @@ html[data-scene=enkel] #flist .fav-toggle[aria-pressed=false]{display:none}
      <button class="pri" type="submit">Gem og vælg mængde</button>
      <div class="src" id="psrc"></div>
     </form>
+<div class="scrim" id="setscrim" hidden style="z-index:24"></div>
+<div class="sheet setsheet" id="goalsheet" role="dialog" aria-labelledby="goalsheeth" hidden>
+ <div class="grab"></div><div class="phd"><h3 id="goalsheeth">Dagligt mål</h3><button type="button" class="pkx" data-setx aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+ <form id="gform">
+  <div class="srows"><label class="srow"><span>Kalorier</span><input id="gk" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>kcal</em></label><label class="srow"><span>Protein</span><input id="gp" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>g</em></label><label class="srow"><span>Kulhydrat</span><input id="gc" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>g</em></label><label class="srow"><span>Fedt</span><input id="gf" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>g</em></label><label class="srow"><span>Målvægt</span><input id="gwt" type="text" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" placeholder="valgfri"><em>kg</em></label></div>
+  <p class="setnote" id="gsum" aria-live="polite" hidden></p>
+  <button class="pri" type="submit">Gem</button>
+ </form>
+</div>
+<div class="sheet setsheet" id="calcsheet" role="dialog" aria-labelledby="calcsheeth" hidden>
+ <div class="grab"></div><div class="phd"><h3 id="calcsheeth">Beregn dit kaloriebehov</h3><button type="button" class="pkx" data-setx aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+ <form id="calc">
+  <div class="srows">
+   <label class="srow"><span>Køn</span><select id="sx"><option value="">Vælg</option><option value="m">Mand</option><option value="f">Kvinde</option></select></label>
+   <label class="srow"><span>Alder</span><input id="age" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>år</em></label><label class="srow"><span>Højde</span><input id="hcm" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>cm</em></label><label class="srow"><span>Vægt</span><input id="wkg" type="text" inputmode="decimal" autocomplete="off" pattern="\s*[0-9]*([.,][0-9]+)?\s*" ><em>kg</em></label>
+   <label class="srow"><span>Aktivitet</span><select id="act"><option value="1.2">Stillesiddende</option><option value="1.375" selected>Let, 1–3 dage</option><option value="1.55">Moderat, 3–5 dage</option><option value="1.725">Hård, 6–7 dage</option></select></label>
+   <label class="srow"><span>Mål</span><select id="aim"></select></label>
+  </div>
+  <div id="calcout" aria-live="polite"></div>
+  <button class="pri" type="submit" id="usecalc">Brug som mål</button>
+ </form>
+</div>
+<div class="sheet setsheet" id="bksheet" role="dialog" aria-labelledby="bksheeth" hidden>
+ <div class="grab"></div><div class="phd"><h3 id="bksheeth">Sikkerhedskopi</h3><button type="button" class="pkx" data-setx aria-label="Luk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+ <p class="setnote" id="sync">Henter din log…</p>
+ <p class="setnote">Din log bliver ikke slettet, når appen opdateres. Gem en kopi, hvis du skifter telefon eller browser.</p>
+ <div class="grid2"><button type="button" id="bkout">Gem kopi</button><button type="button" id="bkin">Hent kopi</button></div>
+ <input type="file" id="bkfile" accept="application/json,.json" hidden>
+ <p class="setnote" id="bkst" aria-live="polite"></p>
+</div>
 <div class="scrim" id="exscrim" hidden style="z-index:24"></div>
 <div class="sheet exs" id="exs" role="dialog" aria-labelledby="exh" hidden>
  <div class="grab"></div>
@@ -2251,7 +2278,7 @@ function render(){
  renderStrip(today);
  const list=dayEntries(day).filter(e=>!swHide.has(e.id)),t=totals(list),xs=dayEx(day),burn=xs.reduce((a,x)=>a+(+x.k||0),0);
  $("eaten").textContent=fmt(t.k);
- $("goalv").textContent=fmt(goal.k+burn);
+ $("goalv").textContent=fmt(goal.k+burn);$("setgoal").textContent=fmt(goal.k)+" kcal";
  const balance=goal.k+burn-t.k;
  $("balance").textContent=fmt(Math.abs(balance))+(balance>=0?" kcal tilbage":" kcal over");
  $("gedit").setAttribute("aria-label",`Rediger mål, ${fmt(goal.k+burn)} kcal`);
@@ -2691,7 +2718,7 @@ $("dnext").onclick=()=>{day=shift(day,1);render()};
 $("dcal").onclick=()=>{menu(false);go("today");window.scrollTo(0,0);showSelectedDay();$("wk").querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
 $("findFood").onclick=openFoodSearch;
 $("scanNow").onclick=openScanner;
-$("gedit").onclick=()=>document.querySelector('.pill [data-s="goal"]').click();
+$("gedit").onclick=()=>setOpen("goalsheet");
 $("wk").onclick=e=>{const b=e.target.closest("[data-day]");if(b&&b.dataset.day!==day){day=b.dataset.day;render()}};
 $("today").onclick=()=>{day=key(new Date());render()};
 $("week").onclick=e=>{const b=e.target.closest("[data-day]");if(b){day=b.dataset.day;render();window.scrollTo(0,0)}};
@@ -2926,8 +2953,23 @@ $("gform").onsubmit=e=>{
  const g={k:Math.min(9000,Math.max(800,Math.round(nv("gk"))||2000)),p:Math.round(nv("gp"))||0,c:Math.round(nv("gc"))||0,f:Math.round(nv("gf"))||0,wt:nv("gwt")>=30&&nv("gwt")<=300?Math.round(nv("gwt")*10)/10:null};
  fillGoal_(g);
  S().setGoal(g).then(()=>flash("Mål gemt")).catch(()=>flash("Kunne ikke gemme målet."));
- goal=g;render();
+ goal=g;render();setClose();
 };
+// ---------- indstillinger: hver række åbner sit eget ark ----------
+const SETS=["goalsheet","calcsheet","bksheet"];let setFrom=null;
+function setOpen(id){
+ setFrom=document.activeElement;
+ if(id==="goalsheet"){fillGoal_(goal);goalSum()}
+ if(id==="calcsheet")calcOpen();
+ showA(id,"setscrim");$(id).scrollTop=0;$(id).querySelector("[data-setx]").focus({preventScroll:true});
+}
+function setClose(){if($("setscrim").hidden)return;document.activeElement?.blur?.();hideA(...SETS,"setscrim");setFrom?.focus?.({preventScroll:true});setFrom=null}
+$("opengoal").onclick=()=>setOpen("goalsheet");$("opencalc").onclick=()=>setOpen("calcsheet");$("openbk").onclick=()=>setOpen("bksheet");
+$("setscrim").onclick=setClose;for(const b of document.querySelectorAll("[data-setx]"))b.onclick=setClose;
+addEventListener("keydown",e=>{if(e.key==="Escape")setClose()});
+// sig til, hvis makroerne ikke passer med kaloriemålet
+function goalSum(){const m=Math.round((nv("gp")||0)*4+(nv("gc")||0)*4+(nv("gf")||0)*9),k=nv("gk")||0,off=m>0&&k>0&&Math.abs(m-k)>k*.1;$("gsum").hidden=!off;if(off)$("gsum").textContent=`Protein, kulhydrat og fedt giver tilsammen ${fmt(m)} kcal, så det passer ikke med ${fmt(k)} kcal.`}
+$("gform").addEventListener("input",goalSum);
 // ---------- beregn et mål ----------
 // Voksne (19+): Mifflin–St Jeor (hvileforbrænding) × aktivitetsfaktor.
 // Unge 10–18 år: Institute of Medicines formel for 9–18-årige (EER). Den giver det samlede energibehov
@@ -2947,27 +2989,32 @@ $("age").addEventListener("input",aimOpts);
 // kroppens tal huskes til næste gang; vægten hentes fra vægtloggen, hvis man ikke selv har skrevet en
 let wkgTouched=false;$("wkg").addEventListener("input",()=>wkgTouched=true);
 try{const b=JSON.parse(localStorage.getItem("kt-body")||"null");if(b){setSel("sx",b.sx);if(b.age)$("age").value=b.age;if(b.h)$("hcm").value=dv(b.h);setSel("act",b.act)}aimOpts();if(b)setSel("aim",b.aim)}catch{aimOpts()}
-$("calcd").addEventListener("toggle",()=>{if(!$("calcd").open||wkgTouched)return;const lw=[...weights.entries()].sort((x,y)=>x[0]<y[0]?-1:1).pop();if(lw)$("wkg").value=dv(lw[1])});
-$("calc").onsubmit=e=>{
- e.preventDefault();
- const w=nv("wkg"),h=nv("hcm"),a=Math.floor(nv("age")),m=$("sx").value==="m",aim=+$("aim").value||0;
- if(!(w>=30&&w<=300&&h>=100&&h<=250&&a>=10&&a<=110)){flash("Tjek alder, højde og vægt");return}
- try{localStorage.setItem("kt-body",JSON.stringify({sx:$("sx").value,age:a,h,act:$("act").value,aim:$("aim").value}))}catch{}
+function calcOpen(){if(!wkgTouched){const lw=[...weights.entries()].sort((x,y)=>x[0]<y[0]?-1:1).pop();if(lw)$("wkg").value=dv(lw[1])}calcRun()}
+let calcRes=null;
+function calcRun(){
+ const w=nv("wkg"),h=nv("hcm"),a=Math.floor(nv("age")),sx=$("sx").value,m=sx==="m",aim=+$("aim").value||0,o=$("calcout");
+ calcRes=null;
+ if(!(sx&&w>=30&&w<=300&&h>=100&&h<=250&&a>=10&&a<=110)){o.innerHTML='<p class="setnote">Udfyld køn, alder, højde og vægt.</p>';$("usecalc").disabled=true;return}
+ try{localStorage.setItem("kt-body",JSON.stringify({sx,age:a,h,act:$("act").value,aim:$("aim").value}))}catch{}
  const teen=a<19;let need,how;
  if(teen){
   const pa=TEEN_PA[m?"m":"f"][Math.max(0,ACT.indexOf($("act").value))],hm=h/100;
   need=(m?88.5-61.9*a+pa*(26.7*w+903*hm):135.3-30.8*a+pa*(10*w+934*hm))+25;
-  how=`Dit energibehov er ca. <b>${fmt(need)}</b> kcal om dagen, inkl. energi til vækst. Beregnet med formlen for unge 9–18 år (Institute of Medicine).`;
+  how=`Du bruger ca. ${fmt(need)} kcal om dagen, inkl. energi til at vokse. Formel for 9–18 år (Institute of Medicine).`;
  }else{
   const bmr=10*w+6.25*h-5*a+(m?5:-161);need=bmr*+$("act").value;
-  how=`Hvileforbrænding ca. <b>${fmt(bmr)}</b> kcal, samlet forbrænding ca. <b>${fmt(need)}</b> kcal om dagen. Beregnet med Mifflin–St Jeor-formlen.`;
+  how=`Du bruger ca. ${fmt(need)} kcal om dagen, heraf ${fmt(bmr)} i hvile. Mifflin–St Jeor-formlen.`;
  }
  const target=Math.round((need+aim)/10)*10;
  const p=Math.round(w*1.6),f=Math.round(target*.28/9),c=Math.max(0,Math.round((target-p*4-f*9)/4));
- const o=$("calcout");o.hidden=false;
- o.innerHTML=`${how}<br>Forslag til mål: <b>${fmt(target)} kcal</b> · protein ${p} g · kulhydrat ${c} g · fedt ${f} g.${teen&&aim<0?`<p style="margin:8px 0 0">Du vokser stadig, og kroppen skal have nok energi til det. Vil du tabe dig, så tal med din læge først.</p>`:""}<div style="margin-top:10px"><button class="pri" type="button" id="usecalc">Brug dette mål</button></div>`;
- replay(o);
- $("usecalc").onclick=()=>{$("gk").value=target;$("gp").value=p;$("gc").value=c;$("gf").value=f;$("gform").requestSubmit()};
+ calcRes={target,p,c,f};
+ o.innerHTML=`<div class="calcres"><span>Forslag</span><b>${fmt(target)} kcal</b></div><p class="setnote">Protein ${p} g, kulhydrat ${c} g, fedt ${f} g</p><p class="setnote">${how}</p>${teen&&aim<0?`<p class="setnote calcwarn">Du vokser stadig, og kroppen skal have nok energi til det. Vil du tabe dig, så tal med din læge først.</p>`:""}`;
+ $("usecalc").disabled=false;
+}
+$("calc").addEventListener("input",calcRun);$("calc").addEventListener("change",calcRun);
+$("calc").onsubmit=e=>{
+ e.preventDefault();calcRun();if(!calcRes)return;
+ fillGoal_(goal);$("gk").value=calcRes.target;$("gp").value=calcRes.p;$("gc").value=calcRes.c;$("gf").value=calcRes.f;$("gform").requestSubmit();
 };
 
 // ---------- stregkode ----------
