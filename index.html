@@ -1181,8 +1181,56 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
 .pk2.lightacc .pkgo2,.pk2.lightacc .pkquick button.on,.pk2.lightacc .pkmeals [aria-checked=true]{color:#16121c}
 .pk2.lightacc .pkgo2 b{background:rgba(0,0,0,.1)}
 :root[data-skin=white]:not([data-scene=dusk]) .pkquick button.on,:root[data-skin=white]:not([data-scene=dusk]) .pkmeals [aria-checked=true],:root[data-skin=white]:not([data-scene=dusk]) .pkgo2{color:#fff}
+
+/* ---- pk3: roligere, som rigtige apps ---- */
+.pk2 .pkbar{background:var(--pkbg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:.5px solid var(--pkline)}
+.pk2 .pkbar h2{color:var(--ink);font-size:17px}
+.pkheart{background:none;font-size:22px}
+.pkheart[aria-pressed=true]{background:none}
+.pkhero{grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;text-align:start;column-gap:14px;row-gap:2px;padding:16px 20px 14px;align-items:center}
+.pk2 .pkpic{grid-row:1/3;width:52px;height:52px;border-radius:14px;margin:0;background:var(--pkfill);box-shadow:none}
+.pkhero h3{font-size:18px;font-weight:600;letter-spacing:0;align-self:end}
+.pkhero .pks{font-size:13.5px;align-self:start}
+.pkcard{border-radius:14px;padding:4px 16px}
+.pk2 .pkamt{padding:12px 16px}
+.pkunits{border-radius:9px;padding:2px;gap:0;margin-bottom:6px;background:color-mix(in srgb,var(--pkbg) 60%,transparent)}
+.pkunits button{border-radius:7px;padding:6px 4px;font-size:13.5px}
+.pkunits [aria-checked=true]{box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pkstep{grid-template-columns:minmax(0,1fr);gap:0}
+.pkpm{display:none}
+.pkbig{justify-content:space-between;align-items:center;min-height:46px;border-bottom:0}
+.pkbig:focus-within{box-shadow:none}
+.pkbl{flex:1;font-size:16px;color:var(--ink);font-weight:400}
+.pk2 .pkbig input#pkg{flex:none;font-size:17px;font-weight:600;height:36px;min-height:36px;max-width:110px;padding:0 10px;border-radius:9px;background:var(--pkbg);text-align:right;letter-spacing:0}
+.pkbig em{font-size:16px;font-weight:400;min-width:24px}
+.pkquick{margin:6px -16px 4px;gap:6px}
+.pkquick button{padding:6px 11px;font-size:13px;font-weight:500;background:none;border:1px solid var(--pkline);color:var(--pkmute)}
+.pkquick button.on{background:none;border-color:var(--pkacc);color:var(--pkacc)}
+.pk2.lightacc .pkquick button.on{color:var(--pkacc)}
+:root .pk2 .pkquick button.on{background:none!important;color:var(--pkacc)!important;border-color:var(--pkacc)!important}
+.pk2 .pksum{display:none}
+.pkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-size:16px;color:var(--ink)}
+.pkrow+.pkrow{border-top:.5px solid var(--pkline)}
+.pkrow b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pkrow b span{display:inline}
+.pk2 .pkbig input#pkg{width:96px!important;max-width:96px}
+.pkrow span{display:flex;align-items:center;gap:8px}
+.pkkc b{font-size:17px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.mcx{background:var(--pc)}.dot.mfx{background:var(--pf)}.dot.mpx{background:var(--pp)}
+.pksplit{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;margin:0 0 6px;background:var(--pkbg)}
+.pksplit i{flex:0 0 0;flex-basis:0;min-width:0}
+#spc{background:var(--pc)}#spf{background:var(--pf)}#spp{background:var(--pp)}
+.pkgoalt{font-size:13px;color:var(--pkmute);margin:0;padding:2px 0 12px}
+.pkgoalt:empty{display:none}
+.pkwhen{gap:0}
+.pkrow select,.pk2 .pktime input{width:auto;min-width:0;height:36px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:var(--pkbg);color:var(--ink);font-size:16px;font-weight:500;text-align:right}
+.pkrow select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--pkmute) 50%),linear-gradient(135deg,var(--pkmute) 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px;background-repeat:no-repeat}
+.pk2 .pkedit{border:0;background:none;color:var(--pkacc);min-height:44px;font-weight:500;font-size:16px}
+.pkcta{background:var(--pkbg);border-top:.5px solid var(--pkline);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pkgo2{justify-content:center;min-height:50px;border-radius:12px;font-size:16.5px;font-weight:600;box-shadow:none}
+.pkgo2:active{transform:none;opacity:.8}
 </style>
-<meta name="kt-build" content="1798259205">
+<meta name="kt-build" content="1798260402">
 </head>
 <body>
 <div class="app">
@@ -1437,7 +1485,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
      <div class="pkcard pkamt">
       <span class="pklbl" id="pkulbl">Portionsstørrelse</span><select id="pkunit" class="pkhide" tabindex="-1" aria-hidden="true"></select>
       <div class="pkunits" id="pkuchips" role="radiogroup" aria-label="Enhed"></div>
-      <div class="pkstep"><button type="button" class="pkpm" id="pkminus" aria-label="Mindre">−</button><label class="pkbig"><span class="pklbl" id="pkglbl">Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"><em id="pkuname">g</em></label><button type="button" class="pkpm" id="pkplus" aria-label="Mere">+</button></div>
+      <div class="pkstep"><button type="button" class="pkpm" id="pkminus" aria-label="Mindre">−</button><label class="pkbig"><span class="pkbl" id="pkglbl">Antal portioner</span><input id="pkg" type="text" value="1" inputmode="decimal" autocomplete="off" enterkeyhint="done"><em id="pkuname">g</em></label><button type="button" class="pkpm" id="pkplus" aria-label="Mere">+</button></div>
       <div class="pkquick" id="pkquick"></div>
      </div>
      <div class="pkcard pksum" aria-live="polite">
@@ -1446,11 +1494,12 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
       <div class="pkm mfx"><em id="pcf">0%</em><b id="pkf">0 g</b><span>Fedt</span></div>
       <div class="pkm mpx"><em id="pcp">0%</em><b id="pkp">0 g</b><span>Protein</span></div>
      </div>
-     <div class="pkcard pkgoal"><h4>Af dit dagsmål</h4><div class="pkbars" id="pkbars"></div></div>
-     <div class="pkcard pkwhen"><div class="pkmeals" id="pkmchips" role="radiogroup" aria-label="Måltid"></div><select id="pkmeal" class="pkhide" tabindex="-1" aria-hidden="true"></select><label class="pktime"><span>Tidspunkt</span><input id="pktime" type="time"></label></div>
+     <div class="pkcard pknut"><div class="pkrow pkkc"><span>Kalorier</span><b><span id="pkt2">0</span> kcal</b></div><div class="pksplit" aria-hidden="true"><i id="spc"></i><i id="spf"></i><i id="spp"></i></div><div class="pkrow"><span><i class="dot mcx"></i>Kulhydrater</span><b id="pkc2">0 g</b></div><div class="pkrow"><span><i class="dot mfx"></i>Fedt</span><b id="pkf2">0 g</b></div><div class="pkrow"><span><i class="dot mpx"></i>Protein</span><b id="pkp2">0 g</b></div><p class="pkgoalt" id="pkgoalt"></p></div>
+     <div class="pkcard pkgoal" hidden><h4>Af dit dagsmål</h4><div class="pkbars" id="pkbars"></div></div>
+     <div class="pkcard pkwhen"><div class="pkmeals" id="pkmchips" hidden></div><label class="pkrow"><span>Måltid</span><select id="pkmeal"></select></label><label class="pkrow pktime"><span>Tidspunkt</span><input id="pktime" type="time"></label></div>
      <button type="button" class="pkedit" id="pkedit" hidden>Ret næringsværdier</button>
      <div class="src" id="pksrc"></div>
-     <div class="pkcta"><button type="button" class="pkgo2" id="pkadd"><span>Tilføj</span><b><span id="pkaddk">0</span> kcal</b></button></div>
+     <div class="pkcta"><button type="button" class="pkgo2" id="pkadd"><span id="pkaddl">Tilføj</span><b hidden><span id="pkaddk">0</span> kcal</b></button></div>
     </div>
 <div class="scrim" id="prodscrim" hidden style="z-index:24"></div>
     <form id="prod" class="prod sheet psheet" role="dialog" aria-labelledby="ptitle" hidden>
@@ -2301,7 +2350,7 @@ const pkUnits=f=>{const PG=pkPG(f),u=isLiquid(f)?"ml":"g",o=[],kc=x=>fmt(Math.ro
  if(hasG)o.push(["g100",`100 ${u} · ${kc(100)} kcal`]);
  return o};
 const pkUnitG=u=>u==="g1"||u==="ml1"?1:u==="g100"?100:pkPG(picked);
-const pkLbl=()=>{const gm=pkUnit==="g1"||pkUnit==="ml1";$("pkglbl").textContent=gm?"Mængde":"Antal portioner";$("pkulbl").textContent=gm?"Enhed":"Portionsstørrelse"};
+const pkLbl=()=>{const gm=pkUnit==="g1"||pkUnit==="ml1";$("pkglbl").textContent=gm?"Mængde":"Antal";$("pkulbl").textContent=gm?"Enhed":"Portionsstørrelse"};
 const pkGrams=()=>pkV()*pkUnitG(pkUnit);
 // faktor på varens k/p/c/f
 const pkMul=()=>pkUnit==="p"&&!picked.per100?pkV():pkGrams()/(picked.per100?100:picked.g);
@@ -2352,7 +2401,7 @@ function openPick(f,sources){
 }
 $("pkunit").onchange=()=>{const g=pkGrams(),u=$("pkunit").value,ug=pkUnitG(u);pkUnit=u;if(g&&ug)pkSet(ug===1?Math.round(g):g/ug);pkLbl();pkTot();pkChips()};
 $("pkg").addEventListener("focus",()=>setTimeout(()=>$("pkg").select(),0));
-$("pkmeal").onchange=()=>{$("meal").value=$("pkmeal").value;pkMealChips()};
+$("pkmeal").onchange=()=>{$("meal").value=$("pkmeal").value;pkMealChips();pkTot()};
 // egen indtastning: enhedschips, stor mængde med − / +, hurtige mængder og måltidschips
 const PKU={g1:["Gram","g"],ml1:["Milliliter","ml"],p:["Portion","portion"],g100:["100 g","× 100 g"]};
 function pkChips(){const sel=$("pkunit"),u=sel.value,us=[...sel.options];
@@ -2378,6 +2427,10 @@ function pkTot(){
  const ce=C*4,fe=F*9,pe=P*4,sum=ce+fe+pe;
  const sh=sum>0?[ce/sum*100,fe/sum*100,pe/sum*100]:[0,0,0];
  let pc=sh.map(Math.round);if(sum>0){const d=100-pc.reduce((a,b)=>a+b,0);pc[sh.indexOf(Math.max(...sh))]+=d}
+ {const t=x=>fmt(Math.round(x*10)/10)+" g";$("pkt2").textContent=fmt(k);$("pkc2").textContent=t(C);$("pkf2").textContent=t(F);$("pkp2").textContent=t(P);
+  $("spc").style.flexGrow=sh[0]||0;$("spf").style.flexGrow=sh[1]||0;$("spp").style.flexGrow=sh[2]||0;
+  const gk=pct(k,+goal.k);$("pkgoalt").textContent=gk>0?`${gk}% af dit daglige mål på ${fmt(goal.k)} kcal`:"";
+  const ml=(MEALS.find(m=>m[0]===$("pkmeal").value)||[,""])[1];$("pkaddl").textContent=`Tilføj til ${ml.toLowerCase()} · ${fmt(k)} kcal`}
  $("pcc").textContent=pc[0]+"%";$("pcf").textContent=pc[1]+"%";$("pcp").textContent=pc[2]+"%";
  const n=sh.filter(x=>x>0).length,gap=n>1?1.2:0;let at=0;
  [["rgc",sh[0]],["rgf",sh[1]],["rgp",sh[2]]].forEach(([id,v])=>{const el=$(id),len=Math.max(0,v-gap);el.style.strokeDasharray=v>0?`${len} ${100-len}`:"0 100";el.style.strokeDashoffset=-at;at+=v});
