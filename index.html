@@ -1198,6 +1198,10 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet{height:calc(100dvh - 24px - env(safe-area-inset-top));align-content:start}
 #eatone:not([hidden]),#eatpick:not([hidden]){display:grid;gap:14px}
 #eatq{border-radius:10px}
+#eatpick:not([hidden]){grid-template-columns:minmax(0,1fr)}
+#eatplace{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}#eatplace::-webkit-scrollbar{display:none}
+#eatplace button{flex:none;min-height:38px;padding:0 14px;border-radius:10px;background:color-mix(in srgb,var(--mute) 14%,var(--card));color:var(--ink);font-size:15px;font-weight:500}
+#eatplace button[aria-pressed=true]{background:var(--acc);color:#fff}
 #eatlist h4,.eparts h4{margin:18px 0 2px;font-size:13px;font-weight:400;color:var(--mute)}.eparts h4{margin-top:4px}
 .erow{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center;justify-content:start;width:100%;min-height:62px;padding:8px 0;background:none;border-radius:0;border-bottom:.5px solid var(--line);text-align:start;font-weight:400}
 .erow .emo{width:42px;height:42px;grid-row:1/3}.erow b{font-size:16px;font-weight:500;align-self:end}.erow small{font-size:13px;color:var(--mute);align-self:start}
@@ -1223,7 +1227,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798270030">
+<meta name="kt-build" content="1798270939">
 </head>
 <body>
 <div class="app">
@@ -1359,6 +1363,7 @@ html[data-style=bars] #s-today .weekly{display:none}
      <button type="button" data-cat="dtu" aria-pressed="false">Foods</button>
      <button type="button" data-cat="brand" aria-pressed="false">Brands</button>
      <button type="button" data-cat="mcd" aria-pressed="false">McDonald's</button>
+     <button type="button" data-cat="bk" aria-pressed="false">Burger King</button>
      <button type="button" data-cat="fg" aria-pressed="false">Five Guys</button>
      <button type="button" data-cat="max" aria-pressed="false">Max</button>
      <button type="button" data-cat="port" aria-pressed="false">Portions</button>
@@ -1501,6 +1506,8 @@ html[data-style=bars] #s-today .weekly{display:none}
  <div class="grab"></div><div class="phd"><h3 id="eath">Restaurant meal</h3><button type="button" class="pkx" data-setx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
  <div id="eatpick">
   <input id="eatq" type="search" placeholder="Search dish, e.g. pizza or curry" autocomplete="off" enterkeyhint="search" aria-label="Search dish">
+  <div id="eatplace" role="group" aria-label="Restaurant"></div>
+  <p class="setnote" id="eatpn"></p>
   <div id="eatlist"></div>
  </div>
  <div id="eatone" hidden>
@@ -1994,7 +2001,31 @@ const MAX=[
 ["Chilicheese, Lille", 217.6, 7.2, 17.6, 12.8, ""],
 ["Chilicheese, Stor", 326.4, 10.8, 26.4, 19.2, ""]
 ].map(([n,k,p,c,f,x])=>({n:"Max "+n,k,p,c,f,g:MAXG[n],tag:"Max",kw:"max maxburger burgers"+(x?" "+x:"")}));
-const CHAIN={mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
+// Burger King Danmark, pr. portion, fra Burger Kings egen danske næringsliste (15. december 2026).
+// Varer med bacon er udeladt med vilje. [navn, kcal, protein, kulhydrat, fedt]
+const BK=[
+["Whopper",609,29,52,32],["Double Whopper",840,49,52,49],["Whopper Cheese",702,33,52,40],["Whopper Jr.",358,17,29,19],
+["Plant-based Whopper",606,26,55,30],["Plant-based Whopper Cheese",684,30,56,36],
+["Big King XL 2.0",985,58,53,61],["Big King XL 3.0",1294,82,54,83],
+["Hamburger",298,17,28,13],["Cheeseburger",337,19,29,16],["Double Cheeseburger",511,33,29,29],["Chili Cheeseburger",335,17,27,17],["Extra Long Chili Cheese",816,49,42,50],["Bøfsandwich (gravy burger)",373,17,33,18],["Coleslaw Hamburger",388,17,31,22],
+["Gourmet Katsu",795,35,60,46],["Double Gourmet Katsu",1095,63,60,67],["Gourmet Chicken Katsu",760,27,76,39],
+["Crispy Chicken",479,18,38,28],["Chili Cheese Crispy Chicken",513,18,40,31],["Coleslaw Crispy Chicken",520,18,42,31],["Chicken King",633,26,61,32],["Chicken Royale",540,22,51,27],["Spicy Chicken Royale",616,27,53,32],["Chili Cheese Chicken Wrap",563,21,35,37],["Fish King",474,15,41,27],
+["Chicken Nuggets, 4 pcs",196,12,11,11],["Chicken Nuggets, 6 pcs",294,18,17,16],["Chicken Nuggets, 9 pcs",441,27,25,25],["Chicken Nuggets, 20 pcs",980,60,57,53],
+["Shaking Spicy Nuggets, 4 pcs",203,12,13,11],["Shaking Spicy Nuggets, 6 pcs",301,18,19,16],["Shaking Spicy Nuggets, 9 pcs",448,27,27,25],["Shaking Spicy Nuggets, 20 pcs",791,48,47,43],
+["King Wings, 4 pcs",152,16,1.4,9.2],["King Wings, 6 pcs",228,24,2.1,14],["King Wings, 8 pcs",304,31,2.8,18],
+["King Fries, small",218,3.1,30,9.3],["King Fries, medium",280,4,38,12],["King Fries, large",384,5.5,52,16],["Twister Fries, medium",339,2,40,17],["Twister Fries, large",488,3,58,25],["Shaking Spicy Fries",287,4,40,12],["Chili Cheese Loaded Fries",520,6.1,57,29],["Loaded Fries Chipotle",584,6.1,55,37],["Loaded Fries Sweet Heat",566,7,54,37],
+["Chili Cheese, 4 pcs",213,6.5,17,13],["Chili Cheese, 6 pcs",352,9.4,28,22],["Chili Cheese, 8 pcs",427,13,33,26],
+["Onion Rings, 4 pcs",114,1.8,14,5.5],["Onion Rings, 6 pcs",171,2.8,21,8.2],["Onion Rings, 8 pcs",228,3.7,29,11],
+["Mozzarella Sticks, 4 pcs",264,11,15,17],["Mozzarella Sticks, 6 pcs",397,17,23,26],["Mozzarella Sticks, 8 pcs",550,26,34,34],
+["Pizza Pockets, 4 pcs",274,11,38,8.2],["Pizza Pockets, 6 pcs",410,16,57,12],["Pizza Pockets, 8 pcs",547,22,76,16],
+["BBQ dip",45,0,11,0],["Garlic dip",145,0,.9,16],["Hot cheese dip",175,0,0,20],["Sour cream and onion dip",160,0,0,18],["Curry mayo dip",163,0,1.2,18],["Truffle dip",175,0,.7,19],["Bearnaise dip",187,0,0,21],["Sweet and sour dip",47,0,9.2,.9],["Mayonnaise dip",166,0,.6,18],["Chili mayo dip",148,0,1.1,16],["Cheddar dip XXL",155,6.2,5.8,12],["Ketchup",14,.2,3.3,0],
+["King Jr. Hamburger",294,17,28,13],["King Jr. Cheeseburger",333,19,28,16],
+["Soft ice for dessert",66,1.5,11,1.8],["Sundae caramel",212,3.6,39,4.3],["Sundae chocolate",224,3.9,37,6.3],["Sundae strawberry",210,3.5,39,4.2],["King Fusion Oreo",328,6.5,53,9.4],["King Fusion Smarties",338,6,53,11],["King Fusion Brookie",370,6.5,54,14],["King Fusion Biscoff",397,6,68,11],["Brookie",173,2.1,21,8.6],["Brown Lava Cake",391,6.3,44,20],
+["Milkshake vanilla, small",307,10,50,7.7],["Milkshake vanilla, medium",385,12,63,10],["Milkshake vanilla, large",519,16,84,13],["Milkshake strawberry, small",346,10,60,7.7],["Milkshake strawberry, medium",445,10,72,13],["Milkshake strawberry, large",596,16,104,13],["Milkshake chocolate, small",367,10,64,7.9],["Milkshake chocolate, medium",505,12,91,10],["Milkshake chocolate, large",639,17,112,13],
+["Creamy Shake chocolate",468,10,70,16],["Creamy Shake strawberry",445,9.8,72,13],["Creamy Shake Oreo",484,12,71,17],["Creamy Shake Biscoff",507,11,79,17],["Creamy Shake espresso caramel",374,9,56,14],
+["Coca-Cola, small",126,0,32,0],["Coca-Cola, medium",168,0,42.4,0],["Coca-Cola, large",210,0,53,0],["Fanta Orange, small",150,0,36.9,0],["Fanta Orange, medium",200,0,49.2,0],["Fanta Orange, large",250,0,61.5,0],["Coke Zero, any size",0,0,0,0],["Cocio",201,9,28,6],["Mini milk",135,10,15,2],["Smakis juice",88,1.1,21,.1],["Iced Vanilla Latte",202,9,34,4],["Iced Salted Caramel Latte",198,9,33,4],["Vanilla Latte",175,7,31,3],["Salted Caramel Latte",171,7,30,3],["Cappuccino",46,3,5,2],["Latte",50,4,6,2]
+].map(([n,k,p,c,f])=>({n:"Burger King "+n,k,p,c,f,tag:"Burger King",kw:"bk burgerking fries pommes frites løgringe mælkeshake".split(" ").filter((w,i)=>i<2||(i<4&&/fries/i.test(n))||(i===4&&/onion/i.test(n))||(i===5&&/shake /i.test(n))).join(" ")}));
+const CHAIN={bk:[BK,"Burger King"],mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
 // anslåede portionsvægte for varer uden kendt vægt (vises som "ca.")
 const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"Smørrebrød m. æg og rejer":120,"Smørrebrød m. roastbeef og remoulade":120,"Smørrebrød m. fiskefilet og remoulade":150,"Havregrød m. letmælk, 1 skål":300,"Persillesovs, 1 dl":100,"Brun sovs, 1 dl":100,"Biksemad, 1 portion":350,"Lasagne, 1 portion":350,"Spaghetti m. kødsovs, 1 portion":450,"Hotdog med det hele":200,"Fransk hotdog":150,"Pizza, ¼ almindelig":130,"Wienerbrød / spandauer":90,"Kanelsnegl":100,"Tebirkes":80,"Romkugle":60,"Flødebolle":25,"Æbleskiver, 3 stk":90,"Æble":180,"Banan":120,"Pære":180,"Gulerod":75,"Tomat":100,"Kaffe, sort":250,"Kaffe med mælk":250,"Te":250,
 "McDonald's Kanelsnegl":80,"McDonald's Pommes Frites, lille":80,"McDonald's Pommes Frites, mellem":114,"McDonald's Pommes Frites, stor":150,"McDonald's McFlurry Daim":180,"Five Guys BLT":180,"Five Guys Grillet ost (sandwich)":115,"Five Guys Grøn sandwich":220,"Five Guys Grøn sandwich med ost":240};
@@ -2081,7 +2112,7 @@ const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 
 // del et gemt navn op i titel, mængde og kæde: "Rugbrød, 1 skive (50 g)" -> Rugbrød / 1 skive · 50 g
 function splitName(n){
  let t=en(n),amt=[],chain="";
- const cm=t.match(/^(McDonald's|Five Guys|Max) /);if(cm){chain=cm[1];t=t.slice(cm[0].length)}
+ const cm=t.match(/^(McDonald's|Five Guys|Max|Burger King) /);if(cm){chain=cm[1];t=t.slice(cm[0].length)}
  for(let i=0;i<3;i++){const m=t.match(/(?:,\s*|\s*\()([^,()]*\d[^,()]*?(?:g|ml|cl|l|stk\.?|skive|skiver|kop|portion|glas|st|pcs?|slices?|cup|bowl|glass)\b[^,()]*)\)?$/i);if(!m||m.index<2)break;amt.unshift(m[1].trim());t=t.slice(0,m.index).trim()}
  return {t,amt:amt.join(" · "),chain};
 }
@@ -2127,6 +2158,7 @@ const EATC={
  "Rye bread":[210,5.6,39.5,1.4,.2,"s"],"Caramelised potatoes":[150,1.8,27,4,.25,"s"],"Puff pastry shell":[540,7,45,37,.15,"s"],"Danish pastry":[420,4.6,40.5,26.5,.15,"s"],
  "Beef meatballs":[227,15,8,15,.2,"m"],"Fish cakes":[190,13,10,11,.2,"m"],"Breaded fish fillet":[281,12.7,21.9,15.7,.2,"m"],
  "Parsley sauce":[94,3,8,5.5,.35,"o"],"Remoulade":[299,.8,14.7,26.1,.35,"o"],"Crispy fried onions":[574,6,22.1,48,.4,"o"],"Pickles, beetroot or red cabbage":[67,1,14.4,.3,.3,"v"],"Buttermilk dessert (koldskål)":[72,3.2,10.6,1.9,.2,"s"],
+ "Smoked salmon":[170,20.9,1.6,8.9,.2,"m"],"Tuna salad":[221,8.5,4.3,18.8,.25,"o"],"Burrata":[264,15,1.5,22,.2,"m"],"Plant-based patty":[199,15,10,11,.2,"m"],"Chicken wings":[250,20,6,16,.25,"m"],"Onion rings":[333,5.3,42,16,.2,"s"],"Chili cheese tops":[285,8.8,22.4,17.7,.2,"s"],"Fried risotto balls":[218,6,25,10.5,.2,"s"],"Filled pasta":[189,8,28,5,.2,"s"],"Skyr":[70,11,6,.2,.2,"v"],"Granola":[405,9.4,63.3,11.1,.3,"s"],"Nuts":[603,15.3,29.7,46.4,.3,"o"],"Crème brûlée":[302,4,22,22,.2,"s"],
  "Soft drink":[42,0,10.5,0,.08,"d"],"Juice":[45,.5,10.5,.1,.08,"d"],"Milkshake":[150,3.7,21,5.7,.12,"d"],"Milk in coffee":[55,3.4,4.8,2.5,.15,"d"]
 };
 // [navn, billede, gruppe, søgeord, [del, gram]…] for en almindelig restaurantportion
@@ -2248,6 +2280,99 @@ const EAT=[
  ["Milkshake, 400 ml","shake","Drinks","",[["Milkshake",400]]],
  ["Caffè latte or cappuccino","☕","Drinks","coffee",[["Milk in coffee",220]]]
 ];
+// Bestemte steder. Retterne er fra stedernes egne menukort; mængderne er vores skøn, for de oplyser hverken vægt eller kalorier.
+// Retter med svinekød er udeladt eller regnet uden. "Fries and dip" er 150 g pomfritter og 2 spsk mayo.
+const PLACES={
+ "Louis Burger":"Dishes from Louis Burger's own menu. They don't publish weights or calories, so the amounts are estimates. Drinks are not included.",
+ "Café Vivaldi":"Dishes from the October 2026 menu in Copenhagen. They don't publish calories, so the amounts are estimates. Steak weights on the menu are counted as raw, so 200 g is about 150 g cooked. Dishes with pork are left out.",
+ "Al Shami Shawarma":"Al Shami's menu could not be found online, so these are normal shawarma-shop dishes, with calories per 100 g measured by DTU on Danish takeaway. If you can weigh yours once, it gets much closer."
+};
+{const FD=[["Fries",150],["Mayo or aioli",30]],V=[["Salad and vegetables",45],["Ketchup or BBQ",10]],lb=(m,mayo=20)=>[["Burger bun",75],...m,["Mayo or aioli",mayo],...V],
+ vb=m=>[["Burger bun",85],...m,["Mayo or aioli",25],["Salad and vegetables",55]],P="Cooked vegetables",
+ add=(pl,rows)=>{for(const [n,a,kw,parts] of rows)EAT.push([`${n}, ${pl}`,a,pl,kw,parts])};
+add("Louis Burger",[
+ ["Louis' Burger","🍔","cheeseburger beef",lb([["Beef patty",100],["Cheese",20]])],
+ ["Louis' Burger with fries and dip","🍔","combo menu",[...lb([["Beef patty",100],["Cheese",20]]),["Fries",150],["Mayo or aioli",30]]],
+ ["Double Burger","🍔","",lb([["Beef patty",200],["Cheese",40]])],
+ ["Double Burger with fries and dip","🍔","combo menu",[...lb([["Beef patty",200],["Cheese",40]]),["Fries",150],["Mayo or aioli",30]]],
+ ["Spicy Burger","🍔","chili jalapeno",lb([["Beef patty",100],["Cheese",20]])],
+ ["Chicken Burger","🍔","fried chicken",lb([["Fried chicken",120],["Cheese",20]])],
+ ["Chicken Burger with fries and dip","🍔","combo menu spicy",[...lb([["Fried chicken",120],["Cheese",20]]),["Fries",150],["Mayo or aioli",30]]],
+ ["Spicy Chicken Burger","🍔","chili jalapeno",lb([["Fried chicken",120],["Cheese",20]])],
+ ["Veggie Burger","🍔","vegan plant",lb([["Plant-based patty",110],["Cheese",20]])],
+ ["The Original Toast","🥪","beef patty sandwich",[["Bread",75],["Beef patty",100],["Cheese",20],["Mayo or aioli",20],["Salad and vegetables",45],["Oil or butter",5]]],
+ ["Louis Fries","🍟","paprika",[["Fries",150]]],
+ ["Louis Strips, 4 pieces","🍗","chicken cheese",[["Fried chicken",160],["Cheese",30]]],
+ ["Chicken Nuggets, 4 pieces","🍗","spicy",[["Fried chicken",70]]],
+ ["Chicken Nuggets, 9 pieces","🍗","spicy",[["Fried chicken",157]]],
+ ["Hot Wings, 4 pieces","🍗","chicken",[["Chicken wings",90]]],
+ ["Hot Wings, 9 pieces","🍗","chicken",[["Chicken wings",200]]],
+ ["Onion Rings, 10 pieces","🍟","",[["Onion rings",86]]],
+ ["Chili Cheese Tops, 4 pieces","🧀","",[["Chili cheese tops",75]]],
+ ["Chili Cheese Tops, 9 pieces","🧀","",[["Chili cheese tops",168]]],
+ ["Dip, 1 cup","🥫","mayo chili",[["Mayo or aioli",30]]],
+ ["Milkshake","shake","vanilla chocolate strawberry mango oreo snickers",[["Milkshake",400]]]]);
+add("Café Vivaldi",[
+ ["Vivaldi Burger with fries and dip","🍔","beef",[...vb([["Beef patty",140]]),...FD]],
+ ["Blue Cheese Burger with fries and dip","🍔","beef",[...vb([["Beef patty",140],["Cheese",30]]),...FD]],
+ ["Mexican Burger with fries and dip","🍔","beef guacamole salsa",[["Burger bun",85],["Beef patty",140],["Guacamole",40],["Tomato sauce",25],["Salad and vegetables",55],...FD]],
+ ["Crispy Chicken Burger with fries and dip","🍔","bbq",[["Burger bun",85],["Fried chicken",140],["Ketchup or BBQ",20],["Garlic or yoghurt dressing",30],["Salad and vegetables",55],...FD]],
+ ["Vegetarian Burger with fries and dip","🍔","veggie",[...vb([["Plant-based patty",120]]),...FD]],
+ ["Club Sandwich without bacon, with fries and dip","🥪","chicken curry dressing",[["Bread",120],["Grilled chicken",120],["Garlic or yoghurt dressing",40],["Salad and vegetables",60],...FD]],
+ ["Mexican Sandwich with fries and dip","🥪","chicken guacamole",[["Bread",120],["Grilled chicken",120],["Guacamole",40],["Tomato sauce",25],["Salad and vegetables",60],...FD]],
+ ["Steak Sandwich with fries and dip","🥪","beef",[["Bread",120],["Beef steak",120],["Mayo or aioli",25],["Creamy sauce",30],["Salad and vegetables",60],...FD]],
+ ["Tuna Sandwich with fries and dip","🥪","tun fish",[["Bread",120],["Tuna salad",120],["Pesto",10],["Salad and vegetables",60],...FD]],
+ ["Steak Frites","🥩","beef 200 g",[["Beef steak",150],["Fries",180],[P,80],["Creamy sauce",50],["Oil or butter",10]]],
+ ["Grilled Ribeye with potatoes","🥩","beef 280 g",[["Beef steak",210],["Roast potatoes",200],[P,80],["Creamy sauce",50],["Oil or butter",10]]],
+ ["Chicken breast with potatoes","🍗","kylling",[["Grilled chicken",170],["Roast potatoes",200],[P,80],["Creamy sauce",60],["Oil or butter",10]]],
+ ["Chicken breast with fries","🍗","kylling lunch",[["Grilled chicken",170],["Fries",150],[P,80],["Creamy sauce",60],["Oil or butter",10]]],
+ ["Salmon with potatoes","🐟","laks",[["Salmon",160],["Roast potatoes",200],[P,80],["Creamy sauce",60],["Oil or butter",10]]],
+ ["Fish & Chips","🐟","",[["Fried fish in batter",200],["Fries",180],["Mayo or aioli",35],["Salad and vegetables",30]]],
+ ["Rigatoni with beef","🍝","pasta okse cream mushroom",[["Pasta",280],["Beef steak",100],["Creamy sauce",120],[P,40],["Parmesan",12],["Oil or butter",10]]],
+ ["Rigatoni with tiger prawns","🍝","pasta shrimp reje tomato",[["Pasta",280],["Shrimp",90],["Tomato sauce",140],[P,70],["Oil or butter",18]]],
+ ["Ravioli with spinach","🍝","pasta cream mushroom",[["Filled pasta",270],["Creamy sauce",110],[P,60],["Parmesan",12],["Oil or butter",8]]],
+ ["Orzo pasta with salmon","🍝","laks tomato",[["Pasta",260],["Salmon",120],["Creamy sauce",70],["Tomato sauce",80],[P,60],["Oil or butter",10]]],
+ ["Kids pasta","🍝","børnepasta child",[["Pasta",180],["Tomato sauce",100],["Parmesan",10],["Oil or butter",6]]],
+ ["Pizza Burrata","🍕","",[["Cheese pizza",430],["Burrata",100],["Pesto",15],["Salad and vegetables",40]]],
+ ["Pizza Carpaccio","🍕","beef",[["Cheese pizza",430],["Beef steak",50],["Parmesan",12],["Pesto",15],["Salad and vegetables",25]]],
+ ["Caesar salad with chicken","🥗","cæsar",[["Salad and vegetables",170],["Grilled chicken",120],["Mayo or aioli",25],["Parmesan",20],["Bread",30]]],
+ ["Salmon salad","🥗","laks smoked",[["Salad and vegetables",180],["Smoked salmon",90],["Beans",60],["Egg",55],["Pesto",15],["Salad dressing",15]]],
+ ["Tiger prawn salad with noodles","🥗","shrimp reje",[["Salad and vegetables",180],["Shrimp",100],["Noodles",80],["Beans",40],["Nuts",12],["Salad dressing",35]]],
+ ["Burrata salad","🥗","pesto",[["Burrata",125],["Salad and vegetables",170],["Pesto",20],["Salad dressing",12]]],
+ ["Wok with noodles","🍜","vegetables",[["Noodles",260],[P,150],["Nuts",15],["Teriyaki or soy glaze",45],["Oil or butter",18]]],
+ ["Wok with noodles and chicken or prawns","🍜","vegetables",[["Noodles",260],["Grilled chicken",90],[P,150],["Nuts",15],["Teriyaki or soy glaze",45],["Oil or butter",18]]],
+ ["Nachos","🧀","cheese salsa guacamole",[["Dough, fried",140],["Cheese",80],["Guacamole",50],["Sour cream",50],["Tomato sauce",50]]],
+ ["Tomato soup with bread","🍲","",[["Tomato sauce",280],["Creamy sauce",40],["Bread",70]]],
+ ["Arancini","🍚","truffle mayo risotto",[["Fried risotto balls",90],["Mayo or aioli",15]]],
+ ["Beef carpaccio","🥩","starter",[["Beef steak",70],["Parmesan",15],["Pesto",15],["Salad and vegetables",25],["Oil or butter",5]]],
+ ["Fries with dip","🍟","parmesan",[["Fries",170],["Mayo or aioli",30]]],
+ ["Brunch plate without pork","🍳","brunchtallerken",[["Egg",110],["Smoked salmon",40],["Skyr",100],["Granola",20],["Bread",80],["Cheese",30],["Pancakes",60],["Syrup or jam",35],["Oil or butter",18],["Fruit",60]]],
+ ["Avocado toast","🥑","egg",[["Bread",80],["Guacamole",80],["Egg",55],["Pesto",12],["Parmesan",8],["Salad and vegetables",25]]],
+ ["Spinach omelette with bread","🍳","mushroom cheese",[["Egg",165],["Cheese",30],[P,50],["Oil or butter",12],["Bread",60],["Salad and vegetables",30]]],
+ ["Skyr bowl","🥣","granola honey",[["Skyr",200],["Granola",45],["Syrup or jam",40]]],
+ ["Smoked salmon on rye bread","🥪","laks smørrebrød",[["Rye bread",60],["Smoked salmon",80],["Garlic or yoghurt dressing",25],["Salad and vegetables",35]]],
+ ["Fish fillet on rye bread","🐟","fiskefilet smørrebrød",[["Rye bread",60],["Breaded fish fillet",130],["Remoulade",35],["Oil or butter",8]]],
+ ["Egg and shrimp on sourdough","🍤","æg rejer smørrebrød",[["Bread",60],["Egg",55],["Shrimp",60],["Mayo or aioli",25]]],
+ ["Crème brûlée with ice cream","🍰","dessert",[["Crème brûlée",120],["Ice cream",60]]],
+ ["Pancake with ice cream","🥞","dessert pandekage",[["Pancakes",120],["Ice cream",70],["Syrup or jam",20]]],
+ ["Chocolate fondant with ice cream","🍰","dessert",[["Cake",100],["Ice cream",60],["Chocolate sauce",25],["Fruit",30]]],
+ ["Caffè latte or cappuccino","☕","coffee",[["Milk in coffee",220]]]]);
+add("Al Shami Shawarma",[
+ ["Chicken shawarma in pita","🥙","kylling",[["Pita with chicken",330]]],
+ ["Beef or lamb shawarma in pita","🥙","kebab",[["Pita with kebab",330]]],
+ ["Falafel in pita","🥙","",[["Pita with falafel",340]]],
+ ["Dürüm, chicken","🌯","durum roll shawarma",[["Tortilla",120],["Grilled chicken",150],["Garlic or yoghurt dressing",45],["Salad and vegetables",90]]],
+ ["Dürüm, beef or lamb","🌯","durum roll shawarma kebab",[["Dürüm with kebab",430]]],
+ ["Dürüm, falafel","🌯","durum roll",[["Tortilla",120],["Falafel",120],["Garlic or yoghurt dressing",45],["Salad and vegetables",90]]],
+ ["Shawarma plate with fries","🥙","tallerken kebab",[["Kebab meat",180],["Fries",180],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
+ ["Shawarma plate with rice","🥙","tallerken kebab",[["Kebab meat",180],["Pilau rice",220],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
+ ["Chicken shawarma plate with fries","🍗","tallerken kylling",[["Grilled chicken",180],["Fries",180],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
+ ["Chicken shawarma plate with rice","🍗","tallerken kylling",[["Grilled chicken",180],["Pilau rice",220],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
+ ["Falafel plate with hummus and bread","🥙","tallerken",[["Falafel",150],["Hummus",80],["Pita or flatbread",70],["Salad and vegetables",90]]],
+ ["Fries","🍟","side",[["Fries",170]]],
+ ["Hummus with bread","🥙","",[["Hummus",130],["Pita or flatbread",80],["Oil or butter",10]]],
+ ["Garlic dressing, 2 tablespoons","🥫","",[["Garlic or yoghurt dressing",30]]]]);
+}
 const EATART=new Map(EAT.map(d=>[d[0],d[1]]));EATART.set("My plate","🍽️");
 const EATKEY=new Map(EAT.map(d=>[d[0].toLowerCase(),d]));
 const FOOD_ART=[
@@ -2388,7 +2513,19 @@ function foodArt(name){
   if(/dip|sweet & sour|sourcream|ranch|hot creole|green & garlic|barbeque|brooklyn tribute/i.test(name))return "🥫";
   if(/crispy supreme|maxoumi|original|grand chicken|grilled chicken|chicken jr|crispy chicken|fish deluxe|cheese 'n' bacon|triple cheese|classic '68/i.test(name))return "🍔";
  }
- const text=String(name).toLowerCase().replace(/^(mcdonald's|five guys|max) /,"");
+ if(/^burger king /i.test(name)){
+  if(/fries/i.test(name))return "🍟";
+  if(/ dip\b|ketchup/i.test(name))return "🥫";
+  if(/shake (?!spicy)|milkshake/i.test(name)&&!/shaking/i.test(name))return "shake";
+  if(/fusion|sundae|soft ice/i.test(name))return "🍦";
+  if(/onion rings|chili cheese,|mozzarella sticks/i.test(name))return "🍗";
+  if(/cocio/i.test(name))return "🥛";
+  if(/pizza pockets/i.test(name))return "🍕";
+  if(/wrap/i.test(name))return "🌯";
+  if(/brookie/i.test(name))return "brownie";
+  if(/whopper|big king|burger$|burger\)|chili cheese|katsu|crispy chicken|chicken king|royale|fish king/i.test(name.slice(12)))return "🍔";
+ }
+ const text=String(name).toLowerCase().replace(/^(mcdonald's|five guys|max|burger king) /,"");
  for(const [icon,pattern] of FOOD_ART)if(pattern.test(text))return icon;
  return "🍽️";
 }
@@ -2458,7 +2595,7 @@ const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag
 // rettelser af varer uden stregkode gemmes under et id ud fra det oprindelige navn
 const fixId=n=>{let h=5381;for(const ch of norm(String(n)))h=(h*33^ch.codePointAt(0))>>>0;return "ret-"+h.toString(36)};
 const fixed=f=>{if(!f||f.save)return f;const p=(f.ean&&products.get(f.ean))||products.get(fixId(f.n));return p?prodItem(p):f};
-const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX].map(f=>[f.n.toLowerCase(),f]));
+const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX,...BK].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
  [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<30){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(b?.estimate?{kw:b.kw,portionName:b.portionName,estimate:b.estimate,reference:b.reference}:{}),...(g?{g,ge:b?.ge}:{})})}});
@@ -2502,7 +2639,7 @@ function renderFoods(){
  const edge=(k,v)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")+" ").match(new RegExp("( "+v+"|"+v+" )"));
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>has(k,v))),hit=n=>hitK(norm(n));
- const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
+ const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max|burger king) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
  const best=n=>{const e=en(n);return e===n?score(n):Math.max(score(n),score(e)+.001)};
  const mine=[...recent().map(fixed),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
@@ -2512,7 +2649,7 @@ function renderFoods(){
  const brands=(lim=80)=>{const br=BRANDS.filter(f=>hitK(f.kn)).sort((a,b)=>(score(b.n)-score(a.n))||a.i-b.i);if(br.length>lim)more=Math.max(more,br.length-lim);return br.slice(0,lim)};
  const dtu=()=>{const rank=f=>best(f.n)+(f.n===rawOnion.n&&/^løg(?:[,\s]+rå)?$/.test(q)?5:0);const fr=FRIDA.filter(f=>hit(f.n+" "+en(f.n)+(f.kw?" "+f.kw:""))).sort((a,b)=>(rank(b)-rank(a))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys)(\s|$)/.test(q),rest=qf([...MCD,...FG,...MAX]);
+  const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys|bk|burger king|burgerking|king|whopper)(\s|$)/.test(q),rest=qf([...MCD,...BK,...FG,...MAX]);
   const d2=q.length>=2?dtu():[],b2=q.length>=2?brands(30):[];more=0;
   // fødevarer og mærkevarer flettes, så begge kan ses øverst
   const mix=[];for(let i=0;i<Math.max(d2.length,b2.length);i++){if(i<d2.length&&i<40)mix.push(d2[i]);if(i<b2.length)mix.push(b2[i])}
@@ -3125,7 +3262,7 @@ function eatUnits(n){
  if(/sauce|gravy|ketchup|glaze|syrup/i.test(n))return m("tbsp",16,[1,2,3,5,8]);
  return [];
 }
-let eatD=null,eatW=false,eatM=-1,eatParts=[],eatV={s:1,o:1,a:1};
+let eatP="",eatD=null,eatW=false,eatM=-1,eatParts=[],eatV={s:1,o:1,a:1};
 const eatG=x=>x.set??x.g*eatV.s*(EATC[x.n][5]==="o"?eatV.o:1);
 function eatSum(parts){
  // Tre fejlkilder: mængden af hver del, hele portionen under ét, og at opskrifter er forskellige.
@@ -3142,14 +3279,17 @@ const r10=x=>Math.round(x/10)*10;
 function eatList(){
  const q=norm($("eatq").value.trim()),ws=q.split(/\s+/).filter(Boolean);
  eatV={s:1,o:1,a:1};
- const hit=EAT.filter(d=>{const h=norm(d[0]+" "+d[2]+" "+d[3]+" "+d[4].map(x=>x[0]).join(" "));return ws.every(w=>h.includes(w))})
+ const hit=EAT.filter(d=>{const h=norm(d[0]+" "+d[2]+" "+d[3]+" "+d[4].map(x=>x[0]).join(" "));return ws.every(w=>h.includes(w))&&(eatP?d[2]===eatP:!!q||!PLACES[d[2]])})
   .sort((a,b)=>q?(norm(b[0]).includes(q)-norm(a[0]).includes(q)):0);
  let grp="";
- $("eatlist").innerHTML=hit.map(d=>{const h=!q&&d[2]!==grp?`<h4>${grp=d[2]}</h4>`:"";return `${h}<button type="button" class="erow" data-eat="${esc(d[0])}"><span class="emo" data-art="${d[1]}" aria-hidden="true"></span><b>${esc(d[0])}</b><small>about ${fmt(r10(eatSum(d[4].map(([n,g])=>({n,g}))).k))} kcal</small></button>`}).join("")
-  +`${q&&!hit.length?`<p class="setnote">No dish called that. Pick something close to it, or build the plate yourself.</p>`:""}<button type="button" class="erow" data-eat=""><span class="emo" data-art="🍽️" aria-hidden="true"></span><b>Build my own plate</b><small>Add rice, meat, sauce and so on one at a time</small></button>`;
+ for(const b of $("eatplace").children)b.setAttribute("aria-pressed",b.dataset.pl===eatP);
+ $("eatpn").textContent=PLACES[eatP]||"McDonald's, Burger King, Five Guys and Max have real numbers. Find those in Search food.";
+ $("eatlist").innerHTML=hit.map(d=>{const h=!q&&!eatP&&d[2]!==grp?`<h4>${grp=d[2]}</h4>`:"",n=eatP?d[0].slice(0,-eatP.length-2):d[0];return `${h}<button type="button" class="erow" data-eat="${esc(d[0])}"><span class="emo" data-art="${d[1]}" aria-hidden="true"></span><b>${esc(n)}</b><small>about ${fmt(r10(eatSum(d[4].map(([n,g])=>({n,g}))).k))} kcal</small></button>`}).join("")
+  +`${q&&!hit.length?`<p class="setnote">No dish called that${eatP?` at ${eatP}`:""}. Pick something close to it, or build the plate yourself.</p>`:""}<button type="button" class="erow" data-eat=""><span class="emo" data-art="🍽️" aria-hidden="true"></span><b>Build my own plate</b><small>Add rice, meat, sauce and so on one at a time</small></button>`;
 }
 function eatOpen(){
- eatD=null;$("eatq").value="";$("eatpick").hidden=false;$("eatone").hidden=true;$("eath").textContent="Restaurant meal";
+ eatD=null;eatP="";$("eatq").value="";
+ $("eatplace").innerHTML=["",...Object.keys(PLACES)].map(p=>`<button type="button" data-pl="${p}">${p||"Any restaurant"}</button>`).join("");$("eatplace").scrollLeft=0;$("eatpick").hidden=false;$("eatone").hidden=true;$("eath").textContent="Restaurant meal";
  $("eatmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");
  const h=new Date().getHours();$("eatmeal").value=MEALS[h<11?0:h<16?1:h<22?2:3][0];
  $("eatadd").innerHTML=`<option value="">+ Add something</option>`+Object.keys(EATC).sort().map(n=>`<option>${n}</option>`).join("");
@@ -3175,6 +3315,7 @@ function eatDraw(){
  $("eatc").innerHTML=eatParts.map((x,i)=>`<div class="epart">${eatUnits(x.n).length?`<button type="button" class="epn" data-eu="${i}" aria-expanded="${eatM===i}">${x.n}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`:`<span>${x.n}</span>`}<button type="button" data-em="${i}" aria-label="Less ${x.n}">−</button><label><input type="text" inputmode="numeric" data-ei="${i}" value="${Math.round(eatG(x))}" aria-label="${x.n}, grams">${EATC[x.n][5]==="d"?"ml":"g"}</label><button type="button" data-ep="${i}" aria-label="More ${x.n}">+</button>${eatM===i?`<div class="eunits">${eatUnits(x.n).map(([l,g])=>`<button type="button" data-eg="${g}" aria-pressed="${x.set===g}">${l}<small>${g} ${EATC[x.n][5]==="d"?"ml":"g"}</small></button>`).join("")}</div>`:""}</div>`).join("");
  eatTot();
 }
+$("eatplace").onclick=e=>{const b=e.target.closest("[data-pl]");if(b){eatP=b.dataset.pl;$("eatq").value="";eatList();b.scrollIntoView({block:"nearest",inline:"center"})}};
 $("eatq").oninput=eatList;$("eatback").onclick=()=>{$("eatone").hidden=true;$("eatpick").hidden=false;$("eath").textContent="Restaurant meal";eatList();$("eatsheet").scrollTop=0};
 $("eatlist").onclick=e=>{const b=e.target.closest("[data-eat]");if(b){document.activeElement?.blur?.();eatShow(b.dataset.eat)}};
 for(const [id,k] of [["eats","s"],["eato","o"],["eata","a"]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;
