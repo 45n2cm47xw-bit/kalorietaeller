@@ -1257,7 +1257,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798299573">
+<meta name="kt-build" content="1798316803">
 </head>
 <body>
 <div class="app">
@@ -2681,7 +2681,7 @@ const strandlyst={
 };
 strandlyst.kn=[strandlyst.n.toLowerCase(),strandlyst.kw,strandlyst.ean].join(" ");
 let BRANDS=[strandlyst],BYEAN=new Map([[strandlyst.ean,strandlyst]]),brandState="loading";
-const brandP=fetch("off-dk.json?v=1798068145").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
+const brandP=fetch("off-dk.json?v=1798316803").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
  BRANDS=a.filter(x=>Array.isArray(x)&&x.length>=7).map(([ean,n,b,k,p,c,f,sv,q],i)=>{
   n=String(n);b=String(b||"");const nm=b&&!n.toLowerCase().includes(b.toLowerCase())?`${b} ${n}`:n;
   return {n:nm,k:+k,p:+p,c:+c,f:+f,per100:true,serv:+sv||0,g:+sv||0,tag:q?`brand, ${q}`:"brand",ean:String(ean),i,kn:nm.toLowerCase().normalize("NFC")};
@@ -3733,7 +3733,10 @@ async function offLookup(code,signal){
 
 $("manualProd").onclick=()=>{const code=$("ean").value.replace(/\D/g,"");if(validEAN(code))showProd({ean:code,g:100},"New item")};
 $("ean").oninput=()=>{cancelLookup();stat("")};
-$("eango").onclick=()=>{const c=$("ean").value.replace(/\D/g,"");if(!c){$("ean").focus();return}lookup(c)};
+$("eango").onclick=()=>{const c=$("ean").value.replace(/\D/g,"");if(!c){$("ean").focus();return}
+ // det lille første ciffer glemmes tit: danske varer starter med 5
+ if(c.length===12&&!validEAN(c)&&validEAN("5"+c)){$("ean").value="5"+c;lookup("5"+c);return}
+ lookup(c)};
 $("ean").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("eango").click()}};
 let cur=null;
 const prodClose=()=>{hideA("prod","prodscrim")};
