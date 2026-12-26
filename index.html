@@ -7,13 +7,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalorier">
 <script>
-// Horisont er standard. Gemte valg i designvælgeren har forrang.
+// Enkel er standard. Gemte valg i designvælgeren har forrang.
 (()=>{
- let layout="horizon",color="plum";
+ let layout="enkel",color="plum";
  try{
   const saved=JSON.parse(localStorage.getItem("kt-design")||"null");
   const legacy=localStorage.getItem("kt-look2")&&localStorage.getItem("kt-skin");
-  if(["classic","horizon","tiles","compact","retro","aurora","mono","bento","dusk","journal","orbit"].includes(saved?.layout)&&
+  if(["enkel","classic","horizon","tiles","compact","retro","aurora","mono","bento","dusk","journal","orbit"].includes(saved?.layout)&&
      ["warm","plum","ice","sage","navy","white","red"].includes(saved.color)){
    layout=saved.layout;
    color=saved.color;
@@ -21,9 +21,15 @@
    layout="classic";
    color=legacy;
   }
+  // skift én gang til det nye enkle design; farven beholdes, og de andre kan stadig vælges
+  if(!localStorage.getItem("kt-enkel")){
+   layout="enkel";
+   localStorage.setItem("kt-design",JSON.stringify({layout,color}));
+   localStorage.setItem("kt-enkel","1");
+  }
  }catch{}
  const demo=new URLSearchParams(window.location?.search||"").get("preview");
- if(["bento","dusk","journal","orbit","horizon"].includes(demo))layout=demo;
+ if(["enkel","bento","dusk","journal","orbit","horizon"].includes(demo))layout=demo;
  document.documentElement.dataset.look="horizon";
  document.documentElement.dataset.scene=({classic:"dusk",tiles:"journal",compact:"orbit",retro:"dusk",aurora:"journal",mono:"orbit"})[layout]||layout;
  if(color!=="navy")document.documentElement.dataset.skin=color;
@@ -1229,8 +1235,59 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
 .pkcta{background:var(--pkbg);border-top:.5px solid var(--pkline);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .pkgo2{justify-content:center;min-height:50px;border-radius:12px;font-size:16.5px;font-weight:600;box-shadow:none}
 .pkgo2:active{transform:none;opacity:.8}
+
+/* ---- Enkel: rolig dagbog uden billeder, glød og piller ---- */
+.rk{display:none}
+html[data-scene=enkel] #s-today{gap:0}
+html[data-scene=enkel] #s-today h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
+html[data-scene=enkel] :is(#chooseDesign,#scanNow){background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);width:44px;min-width:44px;height:44px;padding:0;font-size:0;gap:0;display:grid;place-items:center}
+html[data-scene=enkel] :is(#chooseDesign,#scanNow) svg:not(.dusk-date){width:23px;height:23px;margin:0}
+html[data-scene=enkel] #wk{background:none;border:0;border-radius:0;box-shadow:none;margin-top:10px;padding:0}
+html[data-scene=enkel] #wk button,html[data-scene=enkel] #wk button[aria-pressed=true]{background:none;box-shadow:none;border:0;color:var(--ink);gap:3px}
+html[data-scene=enkel] #wk button span{font-size:12px;font-weight:400;color:var(--mute)}
+html[data-scene=enkel] #wk button b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:500;margin:0 auto}
+html[data-scene=enkel] #wk button[aria-pressed=true] b{background:var(--acc);color:#fff;font-weight:600}
+html[data-scene=enkel] #wk button[aria-pressed=true]:after{display:none}html[data-scene=enkel] #wk .has:after{bottom:2px;background:var(--mute)}
+html[data-scene=enkel] #chooseDesign span{display:none}
+html[data-scene=enkel] #kcal{background:none;border:0;border-radius:0;box-shadow:none;margin:16px 0 22px;overflow:visible}
+html[data-scene=enkel] #kcal .summary{padding:0!important;display:block}html[data-scene=enkel] #kcal .summary>div{padding:0;margin:0}
+html[data-scene=enkel] #kcal .summary h2{display:none}
+html[data-scene=enkel] #kcal .energy{font-size:17px;font-weight:400;color:var(--mute);margin:0}
+html[data-scene=enkel] #kcal .energy strong{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+html[data-scene=enkel] #kcal :is(#gedit,.goal-detail,#kburn,.fruit,.nutrients i){display:none!important}
+html[data-scene=enkel] #kcal .nutrients{display:flex;flex-wrap:wrap;gap:4px 18px;padding:6px 0 0;border:0;background:none}
+html[data-scene=enkel] #kcal .nutrients>div{display:flex;align-items:baseline;gap:5px;padding:0;background:none;border:0;font-size:15px;color:var(--mute)}
+html[data-scene=enkel] #kcal .nutrients :is(span,b){font-size:15px;margin:0}
+html[data-scene=enkel] #kcal .nutrients b{font-weight:600;color:var(--ink)}
+html[data-scene=enkel] #findFood,html[data-scene=enkel] .food-diary .section-top{display:none}
+html[data-scene=enkel] #s-today .section-top{margin:26px 0 8px}
+html[data-scene=enkel] #s-today .section-top h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+html[data-scene=enkel] #meals{display:grid;gap:12px;background:none;border:0;box-shadow:none;overflow:visible}
+html[data-scene=enkel] #meals .meal,html[data-scene=enkel] #s-today :is(.lcard,.card){border:0;border-radius:12px;background:var(--card);box-shadow:none}
+html[data-scene=enkel] #meals .meal{overflow:hidden;padding:0}
+html[data-scene=enkel] #meals .meal-art{display:none}
+html[data-scene=enkel] #meals .meal-add{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px 0 16px;background:none}
+html[data-scene=enkel] #meals .meal-add>span:not(.meal-art){flex:1;display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}
+html[data-scene=enkel] #meals .meal-add small{font-size:15px;font-weight:400;color:var(--mute);margin:0}
+html[data-scene=enkel] #meals .plus-icon{width:22px;height:22px;padding:0;background:none;border:0;box-shadow:none;color:var(--label);stroke-width:2}
+html[data-scene=enkel] #meals ul{margin:0;border-top:.5px solid var(--line)}
+html[data-scene=enkel] #meals li.sw>button.it.it2{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:10px 16px;min-height:54px}
+html[data-scene=enkel] #meals li.sw+li.sw>button.it2{box-shadow:inset 0 .5px 0 var(--line)}
+html[data-scene=enkel] #meals .it2 :is(.emo,.sk){display:none}
+html[data-scene=enkel] #meals .it2 .n{grid-column:1;font-size:16px;color:var(--ink)}
+html[data-scene=enkel] #meals .it2 .s{grid-column:1;font-size:13px}
+html[data-scene=enkel] #meals .it2 .s b{font-weight:400}
+html[data-scene=enkel] #meals .it2 .rk{display:block;grid-column:2;grid-row:1/3;align-self:center;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink)}
+html[data-scene=enkel] .daily .rowicon{color:var(--mute)}
+html[data-scene=enkel] .daily .lrow b{font-weight:500}
+html[data-scene=enkel] .tabbar{border-radius:0;border:0;border-top:.5px solid var(--line);box-shadow:none}
+html[data-scene=enkel] .tabbar .pill,html[data-scene=enkel] .tabbar .pill button{background:none!important;box-shadow:none!important;border:0}
+html[data-scene=enkel] .tabbar .fab{border-radius:50%;box-shadow:none!important}
+html[data-scene=enkel][data-skin=white] #s-today{--card:#f4f4f6}
+html[data-scene=enkel] #scanNow{align-self:center;margin:0}html[data-scene=enkel] #chooseDesign{align-self:center;margin:0}
+@media(max-width:859px){html[data-scene=enkel] #kcal{order:0}html[data-scene=enkel] .food-diary{order:1}html[data-scene=enkel] .daily{order:2}html[data-scene=enkel] .weekly{order:3}}
 </style>
-<meta name="kt-build" content="1798260402">
+<meta name="kt-build" content="1798264460">
 </head>
 <body>
 <div class="app">
@@ -1567,6 +1624,7 @@ html[data-scene=bento] #flist .fr{border-radius:19px}
   <span id="colorName" aria-live="polite"></span>
  </div>
  <div id="looks" role="group" aria-label="Layout">
+  <button type="button" data-look="enkel"><svg viewBox="0 0 80 46" aria-hidden="true"><rect width="80" height="46" fill="#17171a"/><path d="M8 11h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M8 24h30m26 0h8M8 34h24m32 0h8" stroke="#a5a5ad" stroke-width="3" stroke-linecap="round"/><path d="M8 29h64M8 39h64" stroke="#3a3a40"/></svg>Enkel</button>
   <button type="button" data-look="dusk"><svg viewBox="0 0 80 46" aria-hidden="true"><path stroke="#fff" stroke-width="2.5" stroke-linecap="round" d="M7 30h26M7 37h10m6 0h10m6 0h10m6 0h10"/></svg>Dusk 3D</button>
   <button type="button" data-look="horizon">
    <svg viewBox="0 0 80 46" aria-hidden="true">
@@ -2201,7 +2259,7 @@ function render(){
     <span>${label}${es.length?`<small>${fmt(mk)} kcal</small>`:""}</span>
     <svg class="plus-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
    </button>
-   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),nm=[sp.t,sp.chain,sp.amt].filter(Boolean).join(", ")+(e.q!==1?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette">${foodPicture(e.n)}<span class="n">${esc(nm)}</span><span class="s">${fmt(e.k*e.q)} kcal<i>•</i><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span></button></li>`}).join("")}</ul>`:""}
+   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),per=/^100 (g|ml)$/.exec(sp.amt||""),nm=[sp.t,sp.chain,per?`${fmt(Math.round(e.q*100))} ${per[1]}`:sp.amt].filter(Boolean).join(", ")+(e.q!==1&&!per?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Slet</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(e.n)}, ${fmt(e.k*e.q)} kcal. Tryk for at ændre eller slette">${foodPicture(e.n)}<span class="n">${esc(nm)}</span><span class="s"><span class="sk">${fmt(e.k*e.q)} kcal<i>•</i></span><b>K</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span><span class="rk">${fmt(e.k*e.q)}</span></button></li>`}).join("")}</ul>`:""}
   </div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
