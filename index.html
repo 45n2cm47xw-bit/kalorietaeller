@@ -1227,7 +1227,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798270939">
+<meta name="kt-build" content="1798271125">
 </head>
 <body>
 <div class="app">
@@ -2285,7 +2285,7 @@ const EAT=[
 const PLACES={
  "Louis Burger":"Dishes from Louis Burger's own menu. They don't publish weights or calories, so the amounts are estimates. Drinks are not included.",
  "Café Vivaldi":"Dishes from the October 2026 menu in Copenhagen. They don't publish calories, so the amounts are estimates. Steak weights on the menu are counted as raw, so 200 g is about 150 g cooked. Dishes with pork are left out.",
- "Al Shami Shawarma":"Al Shami's menu could not be found online, so these are normal shawarma-shop dishes, with calories per 100 g measured by DTU on Danish takeaway. If you can weigh yours once, it gets much closer."
+ "Al Shami Shawarma":"Based on reviews of how they make it: bread dipped in shawarma fat, then fried, with pomegranate syrup instead of dressing. They don't publish weights or calories, so the amounts are estimates. Extra syrup is about 40 kcal per tablespoon."
 };
 {const FD=[["Fries",150],["Mayo or aioli",30]],V=[["Salad and vegetables",45],["Ketchup or BBQ",10]],lb=(m,mayo=20)=>[["Burger bun",75],...m,["Mayo or aioli",mayo],...V],
  vb=m=>[["Burger bun",85],...m,["Mayo or aioli",25],["Salad and vegetables",55]],P="Cooked vegetables",
@@ -2357,21 +2357,21 @@ add("Café Vivaldi",[
  ["Pancake with ice cream","🥞","dessert pandekage",[["Pancakes",120],["Ice cream",70],["Syrup or jam",20]]],
  ["Chocolate fondant with ice cream","🍰","dessert",[["Cake",100],["Ice cream",60],["Chocolate sauce",25],["Fruit",30]]],
  ["Caffè latte or cappuccino","☕","coffee",[["Milk in coffee",220]]]]);
+// brødet dyppes i shawarmafedt og steges, og der er granatæblesirup i stedet for dressing (Euroman, 23. jan. 2025; tallerken: Flavors on the Road, juni 2026)
+const roll=m=>[["Pita or flatbread",90],...m,["Oil or butter",18],["Syrup or jam",16],["Salad and vegetables",25]],
+ plate=m=>[...m,["Fries",150],["Hummus",80],["Pita or flatbread",70],["Salad and vegetables",80],["Oil or butter",12],["Syrup or jam",16]];
 add("Al Shami Shawarma",[
- ["Chicken shawarma in pita","🥙","kylling",[["Pita with chicken",330]]],
- ["Beef or lamb shawarma in pita","🥙","kebab",[["Pita with kebab",330]]],
- ["Falafel in pita","🥙","",[["Pita with falafel",340]]],
- ["Dürüm, chicken","🌯","durum roll shawarma",[["Tortilla",120],["Grilled chicken",150],["Garlic or yoghurt dressing",45],["Salad and vegetables",90]]],
- ["Dürüm, beef or lamb","🌯","durum roll shawarma kebab",[["Dürüm with kebab",430]]],
- ["Dürüm, falafel","🌯","durum roll",[["Tortilla",120],["Falafel",120],["Garlic or yoghurt dressing",45],["Salad and vegetables",90]]],
- ["Shawarma plate with fries","🥙","tallerken kebab",[["Kebab meat",180],["Fries",180],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
- ["Shawarma plate with rice","🥙","tallerken kebab",[["Kebab meat",180],["Pilau rice",220],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
- ["Chicken shawarma plate with fries","🍗","tallerken kylling",[["Grilled chicken",180],["Fries",180],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
- ["Chicken shawarma plate with rice","🍗","tallerken kylling",[["Grilled chicken",180],["Pilau rice",220],["Garlic or yoghurt dressing",50],["Salad and vegetables",90]]],
- ["Falafel plate with hummus and bread","🥙","tallerken",[["Falafel",150],["Hummus",80],["Pita or flatbread",70],["Salad and vegetables",90]]],
+ ["Syrian shawarma roll, chicken","🌯","kylling durum wrap pomegranate",roll([["Grilled chicken",130]])],
+ ["Syrian shawarma roll, beef","🌯","okse durum wrap pomegranate",roll([["Kebab meat",130]])],
+ ["Syrian roll, falafel","🌯","durum wrap",roll([["Falafel",120]])],
+ ["Syrian roll, halloumi","🌯","durum wrap cheese",roll([["Halloumi",100]])],
+ ["Shawarma plate, chicken, with fries and hummus","🍗","tallerken kylling bread",plate([["Grilled chicken",170]])],
+ ["Shawarma plate, beef, with fries and hummus","🥙","tallerken okse bread",plate([["Kebab meat",170]])],
+ ["Falafel plate with fries and hummus","🥙","tallerken bread",plate([["Falafel",140]])],
  ["Fries","🍟","side",[["Fries",170]]],
  ["Hummus with bread","🥙","",[["Hummus",130],["Pita or flatbread",80],["Oil or butter",10]]],
- ["Garlic dressing, 2 tablespoons","🥫","",[["Garlic or yoghurt dressing",30]]]]);
+ ["Tabbouleh","🥗","salad parsley",[["Salad and vegetables",130],["Couscous",30],["Oil or butter",12]]],
+ ["Pomegranate syrup, 1 tablespoon","🍯","granatæble",[["Syrup or jam",16]]]]);
 }
 const EATART=new Map(EAT.map(d=>[d[0],d[1]]));EATART.set("My plate","🍽️");
 const EATKEY=new Map(EAT.map(d=>[d[0].toLowerCase(),d]));
