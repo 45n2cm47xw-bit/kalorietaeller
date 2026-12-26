@@ -1194,6 +1194,11 @@ html[data-style=bars] #s-today .weekly{display:none}
 @media(max-width:365px){html[data-style=ring] #kcal{gap:0 14px;padding:12px}html[data-scene=enkel][data-style=clean] #kcal .nutrients>div{padding-left:8px}}
 @media(min-width:860px){html[data-style=color] :is(#s-today>.journal-head,#s-today>#wk,#kcal){margin-inline:0!important}html[data-style=color] #kcal{border-radius:18px!important}}
 
+/* ---- Makroer som farvede mærker på dashboardet ---- */
+.mps{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:3px;vertical-align:middle}
+.mps em{font-style:normal;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:0;white-space:nowrap;padding:3px 8px;border-radius:7px;color:color-mix(in srgb,var(--mk) 54%,var(--ink));background:color-mix(in srgb,var(--mk) 18%,transparent)}
+.mps .mc{--mk:#2dbf9f}.mps .mf{--mk:#a06be8}.mps .mp{--mk:#f5a531}
+
 /* ---- Restaurant ---- */
 #eatsheet{height:calc(100dvh - 24px - env(safe-area-inset-top));align-content:start}
 #eatone:not([hidden]),#eatpick:not([hidden]){display:grid;gap:14px}
@@ -1228,7 +1233,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798271380">
+<meta name="kt-build" content="1798297031">
 </head>
 <body>
 <div class="app">
@@ -2618,7 +2623,7 @@ function render(){
     <span>${label}${es.length?`<small>${fmt(mk)} kcal</small>`:""}</span>
     <svg class="plus-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
    </button>
-   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),per=/^100 (g|ml)$/.exec(sp.amt||""),nm=[sp.t,sp.chain,per?`${fmt(Math.round(e.q*100))} ${per[1]}`:sp.amt].filter(Boolean).join(", ")+(e.q!==1&&!per?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Delete</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(en(e.n))}, ${fmt(e.k*e.q)} kcal. Tap to edit or delete">${foodPicture(e.n)}<span class="n">${esc(nm)}</span><span class="s"><span class="sk">${fmt(e.k*e.q)} kcal<i>•</i></span><b>C</b> ${g(e.c)}g <b>F</b> ${g(e.f)}g <b>P</b> ${g(e.p)}g</span><span class="rk">${fmt(e.k*e.q)}</span></button></li>`}).join("")}</ul>`:""}
+   ${es.length?`<ul>${es.map(e=>{const sp=splitName(e.n),per=/^100 (g|ml)$/.exec(sp.amt||""),nm=[sp.t,sp.chain,per?`${fmt(Math.round(e.q*100))} ${per[1]}`:sp.amt].filter(Boolean).join(", ")+(e.q!==1&&!per?` × ${r1(e.q)}`:""),g=x=>fmt(Math.round(x*e.q));return `<li class="sw" data-id="${esc(e.id)}"><button type="button" class="sdel" data-del="${esc(e.id)}" tabindex="-1" aria-hidden="true"><span>Delete</span></button><button class="it it2" data-ed="${esc(e.id)}" aria-label="${esc(en(e.n))}, ${fmt(e.k*e.q)} kcal. Tap to edit or delete">${foodPicture(e.n)}<span class="n">${esc(nm)}</span><span class="s"><span class="sk">${fmt(e.k*e.q)} kcal<i>•</i></span><span class="mps"><em class="mc">C ${g(e.c)}g</em><em class="mf">F ${g(e.f)}g</em><em class="mp">P ${g(e.p)}g</em></span></span><span class="rk">${fmt(e.k*e.q)}</span></button></li>`}).join("")}</ul>`:""}
   </div>`}).join("");
  swOpen=null;
  if(swKeep||swDrag)for(const li of $("meals").querySelectorAll("li.sw")){
