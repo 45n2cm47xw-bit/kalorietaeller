@@ -1201,6 +1201,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatpick:not([hidden]){grid-template-columns:minmax(0,1fr)}
 #eatplace{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}#eatplace::-webkit-scrollbar{display:none}
 #eatplace button{flex:none;min-height:38px;padding:0 14px;border-radius:10px;background:color-mix(in srgb,var(--mute) 14%,var(--card));color:var(--ink);font-size:15px;font-weight:500}
+#eatplace .real{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mute) 55%,transparent)}
 #eatplace button[aria-pressed=true]{background:var(--acc);color:#fff}
 #eatlist h4,.eparts h4{margin:18px 0 2px;font-size:13px;font-weight:400;color:var(--mute)}.eparts h4{margin-top:4px}
 .erow{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center;justify-content:start;width:100%;min-height:62px;padding:8px 0;background:none;border-radius:0;border-bottom:.5px solid var(--line);text-align:start;font-weight:400}
@@ -1227,7 +1228,7 @@ html[data-style=bars] #s-today .weekly{display:none}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798271125">
+<meta name="kt-build" content="1798271380">
 </head>
 <body>
 <div class="app">
@@ -1364,6 +1365,8 @@ html[data-style=bars] #s-today .weekly{display:none}
      <button type="button" data-cat="brand" aria-pressed="false">Brands</button>
      <button type="button" data-cat="mcd" aria-pressed="false">McDonald's</button>
      <button type="button" data-cat="bk" aria-pressed="false">Burger King</button>
+     <button type="button" data-cat="cj" aria-pressed="false">Carl's Jr.</button>
+     <button type="button" data-cat="kc" aria-pressed="false">Kcal</button>
      <button type="button" data-cat="fg" aria-pressed="false">Five Guys</button>
      <button type="button" data-cat="max" aria-pressed="false">Max</button>
      <button type="button" data-cat="port" aria-pressed="false">Portions</button>
@@ -2025,7 +2028,28 @@ const BK=[
 ["Creamy Shake chocolate",468,10,70,16],["Creamy Shake strawberry",445,9.8,72,13],["Creamy Shake Oreo",484,12,71,17],["Creamy Shake Biscoff",507,11,79,17],["Creamy Shake espresso caramel",374,9,56,14],
 ["Coca-Cola, small",126,0,32,0],["Coca-Cola, medium",168,0,42.4,0],["Coca-Cola, large",210,0,53,0],["Fanta Orange, small",150,0,36.9,0],["Fanta Orange, medium",200,0,49.2,0],["Fanta Orange, large",250,0,61.5,0],["Coke Zero, any size",0,0,0,0],["Cocio",201,9,28,6],["Mini milk",135,10,15,2],["Smakis juice",88,1.1,21,.1],["Iced Vanilla Latte",202,9,34,4],["Iced Salted Caramel Latte",198,9,33,4],["Vanilla Latte",175,7,31,3],["Salted Caramel Latte",171,7,30,3],["Cappuccino",46,3,5,2],["Latte",50,4,6,2]
 ].map(([n,k,p,c,f])=>({n:"Burger King "+n,k,p,c,f,tag:"Burger King",kw:"bk burgerking fries pommes frites løgringe mælkeshake".split(" ").filter((w,i)=>i<2||(i<4&&/fries/i.test(n))||(i===4&&/onion/i.test(n))||(i===5&&/shake /i.test(n))).join(" ")}));
-const CHAIN={bk:[BK,"Burger King"],mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
+// Carl's Jr. Danmark, pr. portion, fra deres danske næringsliste (28. juli 2026). Listen har ikke kulhydrat,
+// så det er regnet ud af kalorier, fedt og protein. Retter med bacon er udeladt. [navn, kcal, fedt, protein]
+const CJ=[
+["Famous Star with Cheese",522,29,25],["Super Star with Cheese",720,42,42],["The Big Carl",692,41,42],["Carl Ranch Burger",561,33,27],
+["Hamburger",246,8,12],["Cheeseburger",285,11,15],["Double Delicious",394,17,23],["California Cheeseburger",528,29,25],
+["Original Big Angus",648,37,32],["Lettuce Wrap",563,41,39],["Veggie Star Burger",598,27,20],
+["California Chicken Burger",454,22,24],["Chicken Tenders, 3 pcs",351,21,32],["Chicken Tenders, 5 pcs",608,38,53],
+["Kids Fries",153,9.3,1.5],["Fries, medium",263,16,2.5],["Fries, large",431,26,4.1],["Chili Cheese Fries",463,29,17],["CrissCut Fries",442,27,4.9],["Onion Rings",549,34,8.2],["Chili Poppers, 3 pcs",209,12,5.4],["Chili Poppers, 8 pcs",574,32,15],
+["Salad mayo, 17 g",94,9.9,0],["Ketchup, 11 g",11,0,0],["Aioli dip",166,18.5,0],["Bearnaise dip",97,10.1,0],["Chili mayo dip",128,13.4,0],["Ranch dip",129,13.4,0],["Special sauce dip",19,0,0],["BBQ dip",39,0,.5],["Classic sauce dip",90,8.7,0],
+["Vanilla Milkshake",587,27,8.4],["Chocolate Milkshake",591,28,9.4],["Strawberry Milkshake",587,27,8.6],["Oreo Milkshake",683,31,9.4],["Raspberry and Oreo Milkshake",684,31,9.4],["Pistachio and Chocolate Milkshake",664,27,8.9],
+["Sundae chocolate",127,3.4,2.2],["Sundae strawberry",125,3,1.7],["Sundae caramel",131,3.7,2.2],["Sundae, no sauce",72,3,1.6],["Carl's Twist Oreo ice cream",227,7,3.6],["Carl's Twist KitKat ice cream",230,7.5,3.7],["Carl's Twist Daim ice cream",281,11,3.5],["Lava Cake with soft ice",416,22,7.5]
+].map(([n,k,f,p])=>({n:"Carl's Jr. "+n,k,p,c:Math.max(0,Math.round((k-9*f-4*p)/4)),f,tag:"carbs estimated",kw:"carls carlsjr"}));
+// Kcal (København), fra deres egen menu på Wolt, december 2026. Tallene for salater gælder den store. Retter med serrano er udeladt.
+const KC=[
+["Chicken Sesame salad, large",628,34,35,40],["Omega salmon salad, large",563,27,17,43],["Caesar salad with chicken, large",445,32,20,25],["The Mexican chicken salad, large",603,25,55,32],["Nicoise tuna salad, large",600,30,19,44],["Sweet Harvest vegan salad, large",702,20,39,53],["Beef Teriyaki salad, large",717,37,54,38],["Chicken Teriyaki salad, large",734,56,59,36],["Salty Salmon salad, large",705,43,46,44],["Fuel chicken pasta salad, large",985,46,65,60],
+["Classic chicken sandwich",589,26,54,29],["Tuna Treat sandwich",685,25,54,41],["Salmon sandwich",672,20,54,42],["The Beef sandwich",585,27,57,26],["The Green One sandwich",568,15,54,32],
+["Tuna on toast, 1 slice",225,9,14,14],["Avocado on toast, 1 slice",186,3,15,13],["Egg and avocado on toast, 1 slice",219,17,15,15],["Cheese on toast, 1 slice",250,9,13,18],
+["Green Iron juice",194,2,44,4],["Performance juice",160,3,25,4],["Strawberry Glory juice",196,2,44,4],["Sweet & Smooth juice",87,1,14,3],["Vitakick juice",164,2,32,4],["Green Power juice",223,3,42,8],["Spicy Turmeric juice",177,3,29,4],["Reset juice",108,3,16,4],
+["Acai Boost smoothie",170,6,24,7],["Mindful Matcha smoothie",157,9,19,6],["Sweet Beet smoothie",236,6,29,13],["Peanut Punch protein shake",378,28,16,22],["Rebuild protein shake",344,26,16,19],["Tropical protein shake",247,16,46,2],["Pink Protein shake",220,19,24,6],["Choko Protein shake",222,21,13,10],
+["Turmeric shot",25,0,4,1],["Ginger shot",25,0,4,1]
+].map(([n,k,p,c,f])=>({n:"Kcal "+n,k,p,c,f,tag:"Kcal",kw:"kcal factory salat"}));
+const CHAIN={cj:[CJ,"Carl's Jr."],kc:[KC,"Kcal"],bk:[BK,"Burger King"],mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
 // anslåede portionsvægte for varer uden kendt vægt (vises som "ca.")
 const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"Smørrebrød m. æg og rejer":120,"Smørrebrød m. roastbeef og remoulade":120,"Smørrebrød m. fiskefilet og remoulade":150,"Havregrød m. letmælk, 1 skål":300,"Persillesovs, 1 dl":100,"Brun sovs, 1 dl":100,"Biksemad, 1 portion":350,"Lasagne, 1 portion":350,"Spaghetti m. kødsovs, 1 portion":450,"Hotdog med det hele":200,"Fransk hotdog":150,"Pizza, ¼ almindelig":130,"Wienerbrød / spandauer":90,"Kanelsnegl":100,"Tebirkes":80,"Romkugle":60,"Flødebolle":25,"Æbleskiver, 3 stk":90,"Æble":180,"Banan":120,"Pære":180,"Gulerod":75,"Tomat":100,"Kaffe, sort":250,"Kaffe med mælk":250,"Te":250,
 "McDonald's Kanelsnegl":80,"McDonald's Pommes Frites, lille":80,"McDonald's Pommes Frites, mellem":114,"McDonald's Pommes Frites, stor":150,"McDonald's McFlurry Daim":180,"Five Guys BLT":180,"Five Guys Grillet ost (sandwich)":115,"Five Guys Grøn sandwich":220,"Five Guys Grøn sandwich med ost":240};
@@ -2112,7 +2136,7 @@ const PLUS_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 
 // del et gemt navn op i titel, mængde og kæde: "Rugbrød, 1 skive (50 g)" -> Rugbrød / 1 skive · 50 g
 function splitName(n){
  let t=en(n),amt=[],chain="";
- const cm=t.match(/^(McDonald's|Five Guys|Max|Burger King) /);if(cm){chain=cm[1];t=t.slice(cm[0].length)}
+ const cm=t.match(/^(McDonald's|Five Guys|Max|Burger King|Carl's Jr\.|Kcal) /);if(cm){chain=cm[1];t=t.slice(cm[0].length)}
  for(let i=0;i<3;i++){const m=t.match(/(?:,\s*|\s*\()([^,()]*\d[^,()]*?(?:g|ml|cl|l|stk\.?|skive|skiver|kop|portion|glas|st|pcs?|slices?|cup|bowl|glass)\b[^,()]*)\)?$/i);if(!m||m.index<2)break;amt.unshift(m[1].trim());t=t.slice(0,m.index).trim()}
  return {t,amt:amt.join(" · "),chain};
 }
@@ -2513,6 +2537,20 @@ function foodArt(name){
   if(/dip|sweet & sour|sourcream|ranch|hot creole|green & garlic|barbeque|brooklyn tribute/i.test(name))return "🥫";
   if(/crispy supreme|maxoumi|original|grand chicken|grilled chicken|chicken jr|crispy chicken|fish deluxe|cheese 'n' bacon|triple cheese|classic '68/i.test(name))return "🍔";
  }
+ if(/^carl's jr\. /i.test(name)){
+  if(/fries/i.test(name))return "🍟";
+  if(/ dip\b|ketchup|mayo/i.test(name))return "🥫";
+  if(/milkshake/i.test(name))return "shake";
+  if(/sundae|ice cream/i.test(name))return "🍦";
+  if(/tenders|onion rings|poppers/i.test(name))return "🍗";
+  if(/lava/i.test(name))return "🍰";
+  return "🍔";
+ }
+ if(/^kcal /i.test(name)){
+  if(/salad/i.test(name))return "🥗";
+  if(/sandwich|toast/i.test(name))return "🥪";
+  return /protein|shake/i.test(name)?"shake":"🧃";
+ }
  if(/^burger king /i.test(name)){
   if(/fries/i.test(name))return "🍟";
   if(/ dip\b|ketchup/i.test(name))return "🥫";
@@ -2525,7 +2563,7 @@ function foodArt(name){
   if(/brookie/i.test(name))return "brownie";
   if(/whopper|big king|burger$|burger\)|chili cheese|katsu|crispy chicken|chicken king|royale|fish king/i.test(name.slice(12)))return "🍔";
  }
- const text=String(name).toLowerCase().replace(/^(mcdonald's|five guys|max|burger king) /,"");
+ const text=String(name).toLowerCase().replace(/^(mcdonald's|five guys|max|burger king|carl's jr\.|kcal) /,"");
  for(const [icon,pattern] of FOOD_ART)if(pattern.test(text))return icon;
  return "🍽️";
 }
@@ -2595,7 +2633,7 @@ const prodItem=p=>({n:p.n,k:p.k,p:p.p,c:p.c,f:p.f,per100:true,g:p.g,serv:p.g,tag
 // rettelser af varer uden stregkode gemmes under et id ud fra det oprindelige navn
 const fixId=n=>{let h=5381;for(const ch of norm(String(n)))h=(h*33^ch.codePointAt(0))>>>0;return "ret-"+h.toString(36)};
 const fixed=f=>{if(!f||f.save)return f;const p=(f.ean&&products.get(f.ean))||products.get(fixId(f.n));return p?prodItem(p):f};
-const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX,...BK].map(f=>[f.n.toLowerCase(),f]));
+const BYNAME=new Map([...FOODS,...MCD,...FG,...MAX,...BK,...CJ,...KC].map(f=>[f.n.toLowerCase(),f]));
 function recent(){
  const seen=new Map();
  [...entries.values()].sort((a,b)=>b.t-a.t).forEach(e=>{if(!seen.has(e.n.toLowerCase())&&seen.size<30){const b=BYNAME.get(e.n.toLowerCase()),g=b?.g||nameG(e.n);seen.set(e.n.toLowerCase(),{n:e.n,k:e.k,p:e.p,c:e.c,f:e.f,tag:"senest",...(b?.estimate?{kw:b.kw,portionName:b.portionName,estimate:b.estimate,reference:b.reference}:{}),...(g?{g,ge:b?.ge}:{})})}});
@@ -2639,7 +2677,7 @@ function renderFoods(){
  const edge=(k,v)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")+" ").match(new RegExp("( "+v+"|"+v+" )"));
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>has(k,v))),hit=n=>hitK(norm(n));
- const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max|burger king) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
+ const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max|burger king|carl\W?s jr\.?|kcal) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
  const best=n=>{const e=en(n);return e===n?score(n):Math.max(score(n),score(e)+.001)};
  const mine=[...recent().map(fixed),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
@@ -2649,7 +2687,7 @@ function renderFoods(){
  const brands=(lim=80)=>{const br=BRANDS.filter(f=>hitK(f.kn)).sort((a,b)=>(score(b.n)-score(a.n))||a.i-b.i);if(br.length>lim)more=Math.max(more,br.length-lim);return br.slice(0,lim)};
  const dtu=()=>{const rank=f=>best(f.n)+(f.n===rawOnion.n&&/^løg(?:[,\s]+rå)?$/.test(q)?5:0);const fr=FRIDA.filter(f=>hit(f.n+" "+en(f.n)+(f.kw?" "+f.kw:""))).sort((a,b)=>(rank(b)-rank(a))||a.n.length-b.n.length);more=Math.max(0,fr.length-80);return fr.slice(0,80)};
  if(cat==="all"){
-  const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys|bk|burger king|burgerking|king|whopper)(\s|$)/.test(q),rest=qf([...MCD,...BK,...FG,...MAX]);
+  const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys|bk|kcal|carls?|carl.s|burger king|burgerking|king|whopper)(\s|$)/.test(q),rest=qf([...MCD,...BK,...CJ,...FG,...MAX,...KC]);
   const d2=q.length>=2?dtu():[],b2=q.length>=2?brands(30):[];more=0;
   // fødevarer og mærkevarer flettes, så begge kan ses øverst
   const mix=[];for(let i=0;i<Math.max(d2.length,b2.length);i++){if(i<d2.length&&i<40)mix.push(d2[i]);if(i<b2.length)mix.push(b2[i])}
@@ -3282,14 +3320,14 @@ function eatList(){
  const hit=EAT.filter(d=>{const h=norm(d[0]+" "+d[2]+" "+d[3]+" "+d[4].map(x=>x[0]).join(" "));return ws.every(w=>h.includes(w))&&(eatP?d[2]===eatP:!!q||!PLACES[d[2]])})
   .sort((a,b)=>q?(norm(b[0]).includes(q)-norm(a[0]).includes(q)):0);
  let grp="";
- for(const b of $("eatplace").children)b.setAttribute("aria-pressed",b.dataset.pl===eatP);
- $("eatpn").textContent=PLACES[eatP]||"McDonald's, Burger King, Five Guys and Max have real numbers. Find those in Search food.";
+ for(const b of $("eatplace").children)if(b.dataset.ch==null)b.setAttribute("aria-pressed",b.dataset.pl===eatP);
+ $("eatpn").textContent=PLACES[eatP]||"Estimates for places that don't publish calories. The outlined buttons open restaurants with real numbers.";
  $("eatlist").innerHTML=hit.map(d=>{const h=!q&&!eatP&&d[2]!==grp?`<h4>${grp=d[2]}</h4>`:"",n=eatP?d[0].slice(0,-eatP.length-2):d[0];return `${h}<button type="button" class="erow" data-eat="${esc(d[0])}"><span class="emo" data-art="${d[1]}" aria-hidden="true"></span><b>${esc(n)}</b><small>about ${fmt(r10(eatSum(d[4].map(([n,g])=>({n,g}))).k))} kcal</small></button>`}).join("")
   +`${q&&!hit.length?`<p class="setnote">No dish called that${eatP?` at ${eatP}`:""}. Pick something close to it, or build the plate yourself.</p>`:""}<button type="button" class="erow" data-eat=""><span class="emo" data-art="🍽️" aria-hidden="true"></span><b>Build my own plate</b><small>Add rice, meat, sauce and so on one at a time</small></button>`;
 }
 function eatOpen(){
  eatD=null;eatP="";$("eatq").value="";
- $("eatplace").innerHTML=["",...Object.keys(PLACES)].map(p=>`<button type="button" data-pl="${p}">${p||"Any restaurant"}</button>`).join("");$("eatplace").scrollLeft=0;$("eatpick").hidden=false;$("eatone").hidden=true;$("eath").textContent="Restaurant meal";
+ $("eatplace").innerHTML=["",...Object.keys(PLACES)].map(p=>`<button type="button" data-pl="${p}">${p||"Any restaurant"}</button>`).join("")+["mcd","bk","cj","fg","max","kc"].map(k=>`<button type="button" class="real" data-ch="${k}">${CHAIN[k][1]}</button>`).join("");$("eatplace").scrollLeft=0;$("eatpick").hidden=false;$("eatone").hidden=true;$("eath").textContent="Restaurant meal";
  $("eatmeal").innerHTML=MEALS.map(([m,l])=>`<option value="${m}">${l}</option>`).join("");
  const h=new Date().getHours();$("eatmeal").value=MEALS[h<11?0:h<16?1:h<22?2:3][0];
  $("eatadd").innerHTML=`<option value="">+ Add something</option>`+Object.keys(EATC).sort().map(n=>`<option>${n}</option>`).join("");
@@ -3315,7 +3353,7 @@ function eatDraw(){
  $("eatc").innerHTML=eatParts.map((x,i)=>`<div class="epart">${eatUnits(x.n).length?`<button type="button" class="epn" data-eu="${i}" aria-expanded="${eatM===i}">${x.n}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`:`<span>${x.n}</span>`}<button type="button" data-em="${i}" aria-label="Less ${x.n}">−</button><label><input type="text" inputmode="numeric" data-ei="${i}" value="${Math.round(eatG(x))}" aria-label="${x.n}, grams">${EATC[x.n][5]==="d"?"ml":"g"}</label><button type="button" data-ep="${i}" aria-label="More ${x.n}">+</button>${eatM===i?`<div class="eunits">${eatUnits(x.n).map(([l,g])=>`<button type="button" data-eg="${g}" aria-pressed="${x.set===g}">${l}<small>${g} ${EATC[x.n][5]==="d"?"ml":"g"}</small></button>`).join("")}</div>`:""}</div>`).join("");
  eatTot();
 }
-$("eatplace").onclick=e=>{const b=e.target.closest("[data-pl]");if(b){eatP=b.dataset.pl;$("eatq").value="";eatList();b.scrollIntoView({block:"nearest",inline:"center"})}};
+$("eatplace").onclick=e=>{const r=e.target.closest("[data-ch]");if(r){$("meal").value=$("eatmeal").value;$("q").value="";setClose();go("add");const t=document.querySelector(`#filt [data-cat="${r.dataset.ch}"]`);t.click();t.scrollIntoView({block:"nearest",inline:"center"});return}const b=e.target.closest("[data-pl]");if(b){eatP=b.dataset.pl;$("eatq").value="";eatList();b.scrollIntoView({block:"nearest",inline:"center"})}};
 $("eatq").oninput=eatList;$("eatback").onclick=()=>{$("eatone").hidden=true;$("eatpick").hidden=false;$("eath").textContent="Restaurant meal";eatList();$("eatsheet").scrollTop=0};
 $("eatlist").onclick=e=>{const b=e.target.closest("[data-eat]");if(b){document.activeElement?.blur?.();eatShow(b.dataset.eat)}};
 for(const [id,k] of [["eats","s"],["eato","o"],["eata","a"]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;
