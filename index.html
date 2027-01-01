@@ -1289,7 +1289,7 @@ html[data-skin=white] #aura{--a1:#9cc4ff73;--a2:#c9b6ff6b;--a3:#ffc9d96b}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798837421">
+<meta name="kt-build" content="1798837481">
 </head>
 <body>
 <div id="aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2125,7 +2125,7 @@ const KFC=[
 ["Strawberry Milkshake, small",483,8.4,77.4,15],["Strawberry Milkshake, medium",644,11.2,103.2,20],["Strawberry Milkshake, large",805,14,129,25],["Chocolate Milkshake, small",536,9,76.3,21.4],["Chocolate Milkshake, medium",715,12,101.7,28.5],["Chocolate Milkshake, large",894,15,127.1,35.6],["Vanilla Milkshake, small",447,8.4,69,15],["Vanilla Milkshake, medium",596,11.2,92,20],["Vanilla Milkshake, large",745,14,115,25],
 ["KitKat ice cream",292,4,37.1,14],["Smarties ice cream",159,2,23.9,5.9],["Small chocolate ice cream",104,1,11.7,5.8],["Small strawberry ice cream",69,1,12.5,1.5],["Small ice cream",45,1,6.9,1.5],
 ["Sweet & Sour dip",33,.1,7.6,.3],["Mayonnaise dip",166,.2,.8,18],["Smokey BBQ dip",42,.1,10.3,.1],["Garlic dip",86,.2,4,7.8],["Creamy Curry dip",93,.1,4.4,8.3],["Supercharger dip",140,.3,3.2,14],["Original dip",89,.1,2.8,8.5],["Honey Mustard dip",72,.2,4.6,5.8],["Ketchup",20,.2,4.6,0],["Cheese Dip",46,.9,2,3.8]
-].map(([n,k,p,c,f,e])=>({n:"KFC "+n,k,p,c,f,tag:e?"estimate, same as "+e:"KFC Sweden",kw:"kentucky"+(e?" crunchy":"")+(/stacker/i.test(n)?" double dobbelt":"")+(/fries/i.test(n)?" pommes frites":/Wings/.test(n)?" vinger":/shake/.test(n)?" mælkeshake":"")}));
+].map(([n,k,p,c,f,e])=>({n:"KFC "+n,k,p,c,f,tag:e?"estimate, same as "+e:"KFC Sweden",kw:"kentucky"+(e?" crunchy":"")+(/stacker/i.test(n)?" double dobbelt burger":"")+(/fries/i.test(n)?" pommes frites":/Wings/.test(n)?" vinger":/shake/.test(n)?" mælkeshake":"")}));
 const CHAIN={kfc:[KFC,"KFC"],cj:[CJ,"Carl's Jr."],kc:[KC,"Kcal"],bk:[BK,"Burger King"],mcd:[MCD,"McDonald's"],fg:[FG,"Five Guys"],max:[MAX,"Max"]};
 // anslåede portionsvægte for varer uden kendt vægt (vises som "ca.")
 const ESTG={"Æg, kogt (1 stk)":50,"Smørrebrød m. leverpostej og agurk":110,"Smørrebrød m. æg og rejer":120,"Smørrebrød m. roastbeef og remoulade":120,"Smørrebrød m. fiskefilet og remoulade":150,"Havregrød m. letmælk, 1 skål":300,"Persillesovs, 1 dl":100,"Brun sovs, 1 dl":100,"Biksemad, 1 portion":350,"Lasagne, 1 portion":350,"Spaghetti m. kødsovs, 1 portion":450,"Hotdog med det hele":200,"Fransk hotdog":150,"Pizza, ¼ almindelig":130,"Wienerbrød / spandauer":90,"Kanelsnegl":100,"Tebirkes":80,"Romkugle":60,"Flødebolle":25,"Æbleskiver, 3 stk":90,"Æble":180,"Banan":120,"Pære":180,"Gulerod":75,"Tomat":100,"Kaffe, sort":250,"Kaffe med mælk":250,"Te":250,
