@@ -1211,6 +1211,13 @@ html[data-style=bars] #s-today .weekly{display:none}
 .mps .mc{--mk:#2dbf9f}.mps .mf{--mk:#a06be8}.mps .mp{--mk:#f5a531}
 
 #s-weight [hidden]{display:none!important}
+/* ---- Fun facts ---- */
+.fact{border-bottom:.5px solid var(--line)}.fact:last-child{border:0}
+.fact summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:14px;align-items:center;min-height:54px;padding:9px 2px;color:var(--ink);font-size:16.5px;font-weight:500;line-height:1.3}
+.fact summary::-webkit-details-marker{display:none}
+.fact summary:after{content:"";width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.fact[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.fact p{margin:0;padding:0 24px 16px 2px;font-size:15.5px;line-height:1.45;color:var(--mute)}
 /* ---- Levende baggrund ---- */
 body{background:none}
 #aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--a1:color-mix(in srgb,var(--acc) 46%,transparent);--a2:color-mix(in srgb,color-mix(in srgb,var(--acc) 62%,#2f7bff) 38%,transparent);--a3:color-mix(in srgb,color-mix(in srgb,var(--acc) 62%,#ff5a9e) 32%,transparent)}
@@ -1294,7 +1301,7 @@ html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798899445">
+<meta name="kt-build" content="1798899803">
 </head>
 <body>
 <div id="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1512,6 +1519,7 @@ html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}
   <label class="setrow" for="snowOn">Snow<input class="sw3" id="snowOn" type="checkbox" role="switch"></label>
  </div>
  <div class="setgrp">
+  <button type="button" class="setrow" id="openfacts" aria-haspopup="dialog">Fun facts<small>How weight works</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   <button type="button" class="setrow" id="openbk" aria-haspopup="dialog">Backup<small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
  </div>
 </section>
@@ -1609,6 +1617,11 @@ html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}
   <div id="calcout" aria-live="polite"></div>
   <button class="pri" type="submit" id="usecalc">Use as goal</button>
  </form>
+</div>
+<div class="sheet setsheet" id="factsheet" role="dialog" aria-labelledby="factsheeth" hidden>
+ <div class="grab"></div><div class="phd"><h3 id="factsheeth">Fun facts</h3><button type="button" class="pkx" data-setx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+ <div class="facts"><details class="fact"><summary>Can one big meal make you gain fat?</summary><p>Barely. Gaining 1 kg of fat takes roughly 7,000 calories more than your body uses, as a rule of thumb. One burger or one big dinner is only a small part of that. What you eat over weeks and months is what counts.</p></details><details class="fact"><summary>Why do I weigh more the day after eating a lot?</summary><p>Mostly water, salt and food that's still in your stomach. Salty food and carbs make your body hold on to extra water. Going up or down 1–2 kg from day to day is normal, and it isn't fat.</p></details><details class="fact"><summary>So how do you actually gain weight?</summary><p>By eating a bit more than your body uses, again and again over time. Your body stores the extra as muscle, fat or both. If you lift weights, more of it can become muscle.</p></details><details class="fact"><summary>Is gaining weight bad when you're a teenager?</summary><p>No, you're supposed to gain weight. You're getting taller, and your bones, muscles and organs are growing. That's why teenagers often need more food than adults.</p></details><details class="fact"><summary>How do you gain muscle and not only fat?</summary><p>Strength training a few times a week, enough protein, enough food in total and good sleep. Muscle grows slowly, so think months, not days.</p></details><details class="fact"><summary>Do carbs or fat make you gain weight?</summary><p>Not by themselves. It's the total amount of food over time. Your body needs carbs for energy, and fat for hormones and for using some vitamins.</p></details><details class="fact"><summary>Does eating late at night make you gain weight?</summary><p>Your body doesn't turn food into fat just because it's late. How much you eat overall matters much more than the clock.</p></details><details class="fact"><summary>Why can my friend eat more than me?</summary><p>Bodies use different amounts of energy. Height, muscle, growth, genes and how much you move all play a part. Even walking around and not sitting still adds up.</p></details><details class="fact"><summary>What if I eat way over or under my goal one day?</summary><p>Nothing bad happens. One day almost disappears in the average. Just eat normally the next day. You don't have to skip meals to make up for it.</p></details><details class="fact"><summary>Does skipping meals help?</summary><p>Usually not. You often get tired, can't focus and end up extra hungry later. When you're still growing, your body needs food regularly.</p></details><details class="fact"><summary>How often should I weigh myself?</summary><p>Once a week is plenty, for example in the morning before breakfast. Look at the line over several weeks, not one number. You don't have to weigh yourself at all if it stresses you.</p></details><details class="fact"><summary>Are calorie numbers exact?</summary><p>No. Labels can be a bit off, and restaurant food is often a guess. That's fine. Being close most days is good enough.</p></details></div>
+ <p class="setnote">General info, not advice for you personally. If you're worried about your weight or food, talk to your doctor, a school nurse or a parent.</p>
 </div>
 <div class="sheet setsheet" id="bksheet" role="dialog" aria-labelledby="bksheeth" hidden>
  <div class="grab"></div><div class="phd"><h3 id="bksheeth">Backup</h3><button type="button" class="pkx" data-setx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
@@ -3373,7 +3386,7 @@ $("gform").onsubmit=e=>{
  goal=g;render();setClose();
 };
 // ---------- indstillinger: hver række åbner sit eget ark ----------
-const SETS=["goalsheet","calcsheet","bksheet","eatsheet"];let setFrom=null;
+const SETS=["goalsheet","calcsheet","bksheet","factsheet","eatsheet"];let setFrom=null;
 function setOpen(id){
  setFrom=document.activeElement;
  if(id==="goalsheet"){fillGoal_(goal);goalSum()}
@@ -3382,7 +3395,7 @@ function setOpen(id){
  showA(id,"setscrim");$(id).scrollTop=0;$(id).querySelector("[data-setx]").focus({preventScroll:true});
 }
 function setClose(){if($("setscrim").hidden)return;document.activeElement?.blur?.();hideA(...SETS,"setscrim");setFrom?.focus?.({preventScroll:true});setFrom=null}
-$("opengoal").onclick=()=>setOpen("goalsheet");$("opencalc").onclick=()=>setOpen("calcsheet");$("openbk").onclick=()=>setOpen("bksheet");
+$("opengoal").onclick=()=>setOpen("goalsheet");$("opencalc").onclick=()=>setOpen("calcsheet");$("openbk").onclick=()=>setOpen("bksheet");$("openfacts").onclick=()=>setOpen("factsheet");
 $("setscrim").onclick=setClose;for(const b of document.querySelectorAll("[data-setx]"))b.onclick=setClose;
 addEventListener("keydown",e=>{if(e.key==="Escape")setClose()});
 // ---------- restaurant-beregneren ----------
