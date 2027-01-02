@@ -1210,8 +1210,9 @@ html[data-style=bars] #s-today .weekly{display:none}
 .mps em{font-style:normal;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:0;white-space:nowrap;padding:3px 8px;border-radius:7px;color:color-mix(in srgb,var(--mk) 54%,var(--ink));background:color-mix(in srgb,var(--mk) 18%,transparent)}
 .mps .mc{--mk:#2dbf9f}.mps .mf{--mk:#a06be8}.mps .mp{--mk:#f5a531}
 
+#s-weight [hidden]{display:none!important}
 /* ---- Levende baggrund ---- */
-html:not(.still) body{background:none}
+body{background:none}
 #aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--a1:color-mix(in srgb,var(--acc) 46%,transparent);--a2:color-mix(in srgb,color-mix(in srgb,var(--acc) 62%,#2f7bff) 38%,transparent);--a3:color-mix(in srgb,color-mix(in srgb,var(--acc) 62%,#ff5a9e) 32%,transparent)}
 html[data-skin=red] #aura{--a2:#8a2b0d75;--a3:#7a0f3a75}
 html[data-skin=white] #aura{--a1:#9cc4ff73;--a2:#c9b6ff6b;--a3:#ffc9d96b}
@@ -1229,7 +1230,7 @@ html[data-skin=white] #aura{--a1:#9cc4ff73;--a2:#c9b6ff6b;--a3:#ffc9d96b}
 html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}html.move #aura i:nth-child(2){animation:au2 13s ease-in-out infinite!important}html.move #aura i:nth-child(3){animation:au3 9s ease-in-out infinite!important}html.move #aura i:nth-child(4){animation:au4 15s ease-in-out infinite!important}
 
 /* ---- Sne ---- */
-#snow{position:fixed;inset:0;width:100%;height:100%;z-index:13;pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .sw3{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:50px;height:30px;min-height:0;margin:0 0 0 auto;padding:0;border:0;border-radius:15px;background:color-mix(in srgb,var(--mute) 40%,transparent);transition:background-color .2s;cursor:pointer}
 .sw3:after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}
 .sw3:checked{background:#34c759}.sw3:checked:after{transform:translateX(20px)}
@@ -1293,7 +1294,7 @@ html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}
 #eatsheet .eww input:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:translate .2s}
 #eatsheet .eww input:checked{background:var(--acc)}#eatsheet .eww input:checked:after{translate:20px}
 </style>
-<meta name="kt-build" content="1798899316">
+<meta name="kt-build" content="1798899445">
 </head>
 <body>
 <div id="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1488,15 +1489,15 @@ html.move #aura i:nth-child(1){animation:au1 11s ease-in-out infinite!important}
     <button class="pri" type="submit">Save weight</button>
    </form>
  </div>
-   <div class="wkey">
+   <div class="wkey" id="wkey">
     <div><span class="num" id="wnow">–</span><span>latest</span></div>
     <div><span class="num" id="wchg">–</span><span>since start</span></div>
     <div><span class="num" id="w30">–</span><span>last 30 days</span></div>
    </div>
- <div class="card">
+ <div class="card" id="wchartc">
    <svg id="wchart" role="img" aria-label="Weight chart"></svg>
    </div>
- <div class="card"><ul class="wlist" id="wlist"></ul></div>
+ <div class="card" id="wlistc"><ul class="wlist" id="wlist"></ul></div>
 </section>
 
 <section class="screen" id="s-goal" hidden>
@@ -2600,6 +2601,7 @@ const FOOD_ART=[
  ["🥚",/æggehvide|egg/]
 ];
 function foodArt(name){
+ if(/sprite/i.test(name))return "💧";
  if(/^KFC |, KFC\b/.test(name)){const a=[["🌽",/corn/i],["🍔",/stacker|burger/i],["🍗",/strips|filet|wings|nuggets|original recipe/i],["🌯",/quesadilla/i],["🍦",/ice cream/i]].find(x=>x[1].test(name));if(a)return a[0]}
  {const d=EATART.get(String(name).replace(/ \(restaurant\)$/,""));if(d&&/ \(restaurant\)$/.test(name))return d}
  if(String(name).startsWith(curryDip.n))return "🥫";
@@ -2759,7 +2761,7 @@ function renderFoods(){
  const edge=(k,v)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")+" ").match(new RegExp("( "+v+"|"+v+" )"));
  const wb=(k,w)=>(" "+k.replace(/[^a-z0-9æøåéü]+/g," ")).includes(" "+w);
  const hitK=k=>words.every(w=>alts(w).some(v=>has(k,v))),hit=n=>hitK(norm(n));
- const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max|burger king|carl\W?s jr\.?|kcal) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
+ const score=n=>{const k=norm(n),b=k.replace(/^(mcdonald\W?s|five guys|max|burger king|carl\W?s jr\.?|kcal|kfc) /,"");return (k.startsWith(words[0])||b.startsWith(words[0])?2:0)+words.filter(w=>alts(w).some(v=>wb(k,v.replace(/[\^$]/g,"")))).length-b.length/1000};
  const best=n=>{const e=en(n);return e===n?score(n):Math.max(score(n),score(e)+.001)};
  const mine=[...recent().map(fixed),...[...products.values()].map(prodItem)],names=new Set();
  const uniq=a=>a.filter(f=>{const k=f.n.toLowerCase();if(names.has(k))return false;names.add(k);return true});
@@ -2772,6 +2774,9 @@ function renderFoods(){
   const chainQ=/(^|\s)(mc\S*|max\S*|five|5|fiveguys|5guys|guys|bk|kcal|carls?|carl.s|kfc|kentucky|burger king|burgerking|king|whopper)(\s|$)/.test(q),rest=qf([...MCD,...BK,...CJ,...FG,...MAX,...KC,...KFC]);
   const d2=q.length>=2?dtu():[],b2=q.length>=2?brands(30):[];more=0;
   // fødevarer og mærkevarer flettes, så begge kan ses øverst
+  // kun kædens navn: vis menuen i dens egen rækkefølge, så hovedretterne kommer før dip og drikke
+  const only=Object.entries({kfc:/^(kfc|kentucky)$/,mcd:/^(mcd|mcdonald.?s?|mcdonalds)$/,bk:/^(bk|burger ?king)$/,cj:/^carl.?s?( ?jr\.?)?$/,fg:/^(five|5) ?guys$/,max:/^max( burgers?)?$/}).find(([,r])=>r.test(q.trim()));
+  if(only)rest.splice(0,0,...CHAIN[only[0]][0]);
   const mix=[];for(let i=0;i<Math.max(d2.length,b2.length);i++){if(i<d2.length&&i<40)mix.push(d2[i]);if(i<b2.length)mix.push(b2[i])}
   const fv=favs(),mf=[...fv,...mine];
   shown=q?uniq(chainQ?[...qf(mf),...rest,...qf(FOODS),...mix]:[...qf(mf),...qf(FOODS),...mix,...rest]):uniq([...fv,...mine.slice(0,5)]);
@@ -3980,6 +3985,8 @@ function renderWeight(){
  $("wtdate").max=key(new Date());
  const pts=[...weights.entries()].filter(([,k])=>k>0).sort((a,b)=>a[0]<b[0]?-1:1);
  const last=pts.at(-1);
+ // ingen tomme kasser, før der er noget at vise
+ $("wkey").hidden=$("wlistc").hidden=!last;$("wchartc").hidden=pts.length<2;
  $("wnow").textContent=last?r1(last[1])+" kg":"–";
  $("wchg").textContent=pts.length>1?sgn(last[1]-pts[0][1])+" kg":"–";
  const cut=shift(key(new Date()),-30),p30=pts.filter(([d])=>d>=cut);
@@ -4242,7 +4249,7 @@ $("bkfile").onchange=async()=>{
 const chk=()=>{if(busy||document.hidden)return;busy=1;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/name="kt-build" content="(\d+)"/);if(m&&cur&&m[1]>cur&&sessionStorage.getItem("kt-upd")!==m[1]){sessionStorage.setItem("kt-upd",m[1]);return fetch(location.pathname,{cache:"reload"}).then(()=>location.reload())}}).catch(()=>{}).finally(()=>{busy=0})};
 addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",chk)})();</script>
 <script>
-// Sne over appen. Ligger under menuer og ark og tager aldrig imod tryk.
+// Sne bag teksten og kortene, så alt stadig kan læses. Tager aldrig imod tryk.
 (()=>{
  const ab=document.getElementById("auraOn");let av=null;try{av=localStorage.getItem("kt-aura")}catch{}ab.checked=av?av==="1":!matchMedia("(prefers-reduced-motion: reduce)").matches;
  const aura=()=>{document.documentElement.classList.toggle("still",!ab.checked);document.documentElement.classList.toggle("move",ab.checked)};aura();
@@ -4251,13 +4258,13 @@ addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("vis
  let pref=null;try{pref=localStorage.getItem("kt-snow")}catch{}
  let on=pref?pref==="1":!matchMedia("(prefers-reduced-motion: reduce)").matches;
  let cv,cx,W,H,dot,flakes=[],raf=0,last=0;
- const make=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,r:1.3+z*z*3.2,v:16+z*34,a:.35+z*.5,s:6+Math.random()*16,p:Math.random()*6.3,w:.3+Math.random()*.6}};
+ const make=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,r:1.6+z*z*3.6,v:16+z*34,a:.35+z*.5,s:6+Math.random()*16,p:Math.random()*6.3,w:.3+Math.random()*.6}};
  const paint=()=>{ // hvide fnug på mørke farver, blågrå på lyse
   const c=getComputedStyle(document.body).colorScheme==="light"||getComputedStyle(root).colorScheme==="light"?"125,155,195":"255,255,255";
   dot=document.createElement("canvas");dot.width=dot.height=32;const g=dot.getContext("2d"),f=g.createRadialGradient(16,16,0,16,16,16);
   f.addColorStop(0,`rgba(${c},1)`);f.addColorStop(.5,`rgba(${c},.85)`);f.addColorStop(1,`rgba(${c},0)`);g.fillStyle=f;g.fillRect(0,0,32,32)};
  const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=W;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  if(w!==W||!flakes.length)flakes=Array.from({length:Math.min(90,Math.round(W*H/6500))},()=>make())};
+  if(w!==W||!flakes.length)flakes=Array.from({length:Math.min(110,Math.round(W*H/4600))},()=>make())};
  const step=t=>{raf=requestAnimationFrame(step);if(t-last<30)return;const dt=Math.min(.06,(t-last)/1000);last=t;
   cx.clearRect(0,0,W,H);if(!cam.hidden)return;
   for(const f of flakes){f.y+=f.v*dt;f.p+=f.w*dt;if(f.y>H+8)Object.assign(f,make(-8));cx.globalAlpha=f.a;cx.drawImage(dot,f.x+Math.sin(f.p)*f.s-f.r,f.y-f.r,f.r*2,f.r*2)}};
